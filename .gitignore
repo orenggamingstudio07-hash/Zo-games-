@@ -1,0 +1,93 @@
+# ==========================================
+# Environment & Secrets (keep *.env.example)
+# ==========================================
+.env
+.env.*
+!.env.example
+!**/.env.example
+
+# ==========================================
+# Node.js / Vite / React (frontend & admin-panel)
+# ==========================================
+node_modules/
+dist/
+.vite/
+.eslintcache
+coverage/
+.nyc_output/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.local
+
+# ==========================================
+# Java / Maven / Spring Boot (backend)
+# ==========================================
+backend/target/
+target/
+!.mvn/wrapper/maven-wrapper.jar
+*.class
+*.jar
+*.war
+*.ear
+hs_err_pid*
+replay_pid*
+
+# ==========================================
+# Logs & Runtime Files
+# ==========================================
+*.log
+logs/
+
+# ==========================================
+# Unity Project Artifacts (preserve WebGL Build/ exports)
+# ==========================================
+unity-sdk/[Ll]ibrary/
+unity-sdk/[Tt]emp/
+unity-sdk/[Oo]bj/
+unity-sdk/[Bb]uild/
+unity-sdk/[Bb]uilds/
+unity-sdk/[Ll]ogs/
+unity-sdk/[Uu]ser[Ss]ettings/
+frontend/public/games/**/Library/
+frontend/public/games/**/Temp/
+frontend/public/games/**/Logs/
+frontend/public/games/**/Packages/
+frontend/public/games/**/ProjectSettings/
+!frontend/public/games/*/Build/
+*.csproj
+*.unityproj
+*.sln
+*.suo
+*.tmp
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+*.apk
+*.aab
+*.unitypackage
+
+# ==========================================
+# IDEs & OS
+# ==========================================
+.idea/
+*.iml
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ==========================================
+# Test Reports
+# ==========================================
+playwright-report/
+test-results/

@@ -1,0 +1,17 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.rank-outline {
+  -webkit-text-stroke: 2px rgba(255, 255, 255, 0.72);
+  color: rgba(16, 0, 25, 0.45);
+  text-shadow: 0 6px 18px rgba(0, 0, 0, 0.75);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

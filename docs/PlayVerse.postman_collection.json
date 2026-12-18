@@ -1,0 +1,14 @@
+{
+  "info": {
+    "name": "PlayVerse API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    { "name": "Home", "request": { "method": "GET", "url": "http://localhost:5008/api/v1/home" } },
+    { "name": "Register", "request": { "method": "POST", "url": "http://localhost:5008/api/v1/auth/register" } },
+    { "name": "Login", "request": { "method": "POST", "url": "http://localhost:5008/api/v1/auth/login" } },
+    { "name": "Wallet", "request": { "method": "GET", "url": "http://localhost:5008/api/v1/wallet" } },
+    { "name": "Claim Daily Reward", "request": { "method": "POST", "url": "http://localhost:5008/api/v1/rewards/daily/claim" } },
+    { "name": "Complete Match", "request": { "method": "POST", "url": "http://localhost:5008/api/v1/matches/complete" } }
+  ]
+}

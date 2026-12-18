@@ -1,0 +1,134 @@
+const ARTWORK_MAP = {
+  SNAKES_AND_LADDERS: { bg: 'from-amber-500 via-emerald-600 to-purple-900', shape: 'ladders' },
+  LUDO: { bg: 'from-rose-500 via-amber-500 to-indigo-800', shape: 'ludo' },
+  MYSTERY_SPY: { bg: 'from-sky-600 via-indigo-900 to-purple-950', shape: 'spy' },
+  BUBBLE_SHOOTER: { bg: 'from-fuchsia-500 via-purple-600 to-cyan-500', shape: 'bubbles' },
+  CARROM: { bg: 'from-amber-700 via-orange-800 to-stone-900', shape: 'carrom' },
+  CRICKET: { bg: 'from-emerald-500 via-teal-700 to-slate-900', shape: 'cricket' },
+  FRUIT_SLICE: { bg: 'from-red-500 via-orange-500 to-yellow-500', shape: 'slice' },
+  TIC_TAC_TOE: { bg: 'from-violet-500 via-purple-700 to-pink-600', shape: 'ttt' },
+  MEMORY_MATCH: { bg: 'from-cyan-500 via-blue-700 to-purple-900', shape: 'memory' },
+  MONSTER_SURVIVAL: { bg: 'from-purple-900 via-fuchsia-700 to-orange-600', shape: 'monster', img: '/games/monster-survival/banner.jpg' },
+  ROAD_CROSS_ULTRA: { bg: 'from-emerald-600 via-slate-800 to-amber-500', shape: 'road', img: '/games/road-cross-ultra/banner.jpg' },
+  FLY_FOR_FUN: { bg: 'from-sky-500 via-blue-600 to-indigo-900', shape: 'fly', img: '/games/fly-for-fun/banner.jpg' },
+  CAREER_RUSH: { bg: 'from-amber-600 via-rose-700 to-purple-950', shape: 'career', img: '/games/career-rush/banner.jpg' },
+  FRUIT_NINJA: { bg: 'from-red-500 via-orange-500 to-lime-500', shape: 'slice', img: '/games/fruit-ninja/banner.jpg' },
+  BALLOON_POPPING: { bg: 'from-sky-400 via-pink-500 to-purple-700', shape: 'bubbles', img: '/games/balloon-popping/banner.jpg' },
+  ZODIAC_RUNNER: { bg: 'from-sky-500 via-indigo-700 to-purple-900', shape: 'default', img: '/games/zodiac-runner/banner.jpg' },
+  SUBWAY_SURF: { bg: 'from-amber-400 via-sky-500 to-indigo-900', shape: 'default', img: '/games/subway-surf/banner.jpg' },
+  LUDO_ONLINE: { bg: 'from-rose-500 via-amber-500 to-indigo-800', shape: 'ludo', img: '/games/ludo-online/banner.jpg' },
+  LOTTERY_NUMBERS: { bg: 'from-emerald-600 via-amber-500 to-purple-900', shape: 'default', img: '/games/lottery-numbers/banner.jpg' },
+};
+
+export function GameArtwork({ gameCode, name, thumbnail, banner }) {
+  const art = ARTWORK_MAP[gameCode] || { bg: 'from-pv-purple via-pv-card to-pv-bg', shape: 'default' };
+  const imgSrc = art.img || thumbnail || banner;
+
+  if (imgSrc) {
+    return (
+      <div className={`relative h-full w-full bg-gradient-to-br ${art.bg} overflow-hidden`}>
+        <img src={imgSrc} alt={name || gameCode} className="h-full w-full object-cover" />
+      </div>
+    );
+  }
+
+  return (
+    <div className={`relative h-full w-full bg-gradient-to-br ${art.bg} flex items-center justify-center overflow-hidden`}>
+      <svg viewBox="0 0 120 120" className="h-20 w-20 opacity-90 drop-shadow-lg" aria-hidden="true">
+        {art.shape === 'ludo' && (
+          <g>
+            <rect x="14" y="14" width="42" height="42" rx="6" fill="#FF1838" />
+            <rect x="64" y="14" width="42" height="42" rx="6" fill="#65DC00" />
+            <rect x="14" y="64" width="42" height="42" rx="6" fill="#00BFFF" />
+            <rect x="64" y="64" width="42" height="42" rx="6" fill="#FFD700" />
+            <circle cx="60" cy="60" r="14" fill="#FFFFFF" />
+          </g>
+        )}
+        {art.shape === 'bubbles' && (
+          <g>
+            <circle cx="38" cy="40" r="18" fill="#FF1688" stroke="#fff" strokeWidth="2" />
+            <circle cx="78" cy="36" r="16" fill="#00BFFF" stroke="#fff" strokeWidth="2" />
+            <circle cx="58" cy="70" r="19" fill="#FFD700" stroke="#fff" strokeWidth="2" />
+            <circle cx="90" cy="74" r="13" fill="#65DC00" stroke="#fff" strokeWidth="2" />
+          </g>
+        )}
+        {art.shape === 'ttt' && (
+          <g stroke="#fff" strokeWidth="6" strokeLinecap="round">
+            <line x1="42" y1="18" x2="42" y2="102" />
+            <line x1="78" y1="18" x2="78" y2="102" />
+            <line x1="18" y1="42" x2="102" y2="42" />
+            <line x1="18" y1="78" x2="102" y2="78" />
+            <circle cx="28" cy="28" r="7" fill="none" stroke="#FFD700" strokeWidth="4" />
+            <path d="M84 84 L98 98 M98 84 L84 98" stroke="#00BFFF" strokeWidth="4" />
+          </g>
+        )}
+        {art.shape === 'memory' && (
+          <g>
+            <rect x="20" y="22" width="38" height="54" rx="8" fill="#fff" opacity="0.9" />
+            <rect x="62" y="42" width="38" height="54" rx="8" fill="#FFD700" stroke="#fff" strokeWidth="2" />
+            <polygon points="81,56 86,68 98,68 88,75 92,87 81,80 70,87 74,75 64,68 76,68" fill="#581A83" />
+          </g>
+        )}
+        {art.shape === 'ladders' && (
+          <g stroke="#fff" strokeWidth="5" strokeLinecap="round">
+            <line x1="34" y1="20" x2="54" y2="100" />
+            <line x1="56" y1="16" x2="76" y2="96" />
+            <line x1="38" y1="40" x2="60" y2="35" />
+            <line x1="43" y1="60" x2="65" y2="55" />
+            <line x1="48" y1="80" x2="70" y2="75" />
+            <path d="M86 24 C66 44, 102 64, 80 96" fill="none" stroke="#FFD700" strokeWidth="6" />
+          </g>
+        )}
+        {art.shape === 'monster' && (
+          <g>
+            <circle cx="60" cy="60" r="34" fill="#28033E" stroke="#FFD700" strokeWidth="3" />
+            <circle cx="46" cy="52" r="6" fill="#FF1838" />
+            <circle cx="74" cy="52" r="6" fill="#FF1838" />
+            <path d="M42 74 Q60 88 78 74" fill="none" stroke="#65DC00" strokeWidth="4" strokeLinecap="round" />
+            <polygon points="34,36 44,24 48,38" fill="#FFD700" />
+            <polygon points="86,36 76,24 72,38" fill="#FFD700" />
+          </g>
+        )}
+        {art.shape === 'road' && (
+          <g>
+            <rect x="20" y="16" width="80" height="88" rx="10" fill="#1e293b" stroke="#FFD700" strokeWidth="3" />
+            <line x1="60" y1="24" x2="60" y2="38" stroke="#FFFFFF" strokeWidth="4" strokeLinecap="round" />
+            <line x1="60" y1="52" x2="60" y2="66" stroke="#FFFFFF" strokeWidth="4" strokeLinecap="round" />
+            <line x1="60" y1="80" x2="60" y2="94" stroke="#FFFFFF" strokeWidth="4" strokeLinecap="round" />
+            <rect x="28" y="34" width="24" height="14" rx="4" fill="#FF1838" />
+            <rect x="68" y="66" width="24" height="14" rx="4" fill="#65DC00" />
+          </g>
+        )}
+        {art.shape === 'fly' && (
+          <g>
+            <circle cx="60" cy="60" r="40" fill="rgba(255,255,255,0.12)" stroke="#38BDF8" strokeWidth="3" />
+            <polygon points="22,64 96,40 72,64 88,82 54,68" fill="#FFD700" stroke="#FFFFFF" strokeWidth="2.5" strokeLinejoin="round" />
+            <line x1="20" y1="80" x2="46" y2="74" stroke="#65DC00" strokeWidth="4" strokeLinecap="round" />
+          </g>
+        )}
+        {art.shape === 'career' && (
+          <g>
+            <rect x="20" y="20" width="80" height="80" rx="14" fill="#1e1b4b" stroke="#FFD700" strokeWidth="3" />
+            <circle cx="60" cy="60" r="14" fill="#FF1838" stroke="#fff" strokeWidth="2" />
+            <circle cx="40" cy="40" r="8" fill="#FFD700" />
+            <circle cx="80" cy="80" r="8" fill="#65DC00" />
+          </g>
+        )}
+        {art.shape === 'slice' && (
+          <g>
+            <circle cx="56" cy="64" r="28" fill="#65DC00" stroke="#fff" strokeWidth="3" />
+            <circle cx="56" cy="64" r="21" fill="#FF1838" />
+            <line x1="20" y1="92" x2="100" y2="26" stroke="#FFD700" strokeWidth="5" strokeLinecap="round" />
+          </g>
+        )}
+        {!['ludo', 'bubbles', 'ttt', 'memory', 'ladders', 'monster', 'road', 'fly', 'career', 'slice'].includes(art.shape) && (
+          <g>
+            <circle cx="60" cy="60" r="36" fill="rgba(255,255,255,0.18)" stroke="#FFD700" strokeWidth="3" />
+            <polygon points="50,42 84,60 50,78" fill="#FFFFFF" />
+          </g>
+        )}
+      </svg>
+      <span className="sr-only">{name}</span>
+    </div>
+  );
+}

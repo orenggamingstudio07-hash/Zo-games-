@@ -1,0 +1,57 @@
+server:
+  port: ${SERVER_PORT:5008}
+
+spring:
+  config:
+    import: optional:file:.env[.properties]
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+  application:
+    name: playverse-backend
+  servlet:
+    multipart:
+      max-file-size: 150MB
+      max-request-size: 160MB
+  data:
+    mongodb:
+      uri: ${MONGODB_URI:mongodb://localhost:27017/playverse?replicaSet=rs0}
+      database: ${MONGODB_DATABASE:playverse}
+      auto-index-creation: true
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+app:
+  jwt:
+    access-secret: ${JWT_SECRET:dev-only-access-secret-key-must-be-at-least-32-bytes-long}
+    refresh-secret: ${JWT_REFRESH_SECRET:dev-only-refresh-secret-key-must-be-at-least-32-bytes-long}
+    access-expiration-ms: ${JWT_ACCESS_EXPIRATION_MS:900000}
+    refresh-expiration-ms: ${JWT_REFRESH_EXPIRATION_MS:604800000}
+  cors:
+    frontend-url: ${FRONTEND_URL:http://localhost:5173}
+    admin-url: ${ADMIN_URL:http://localhost:5174}
+  cloudinary:
+    cloud-name: ${CLOUDINARY_CLOUD_NAME:}
+    api-key: ${CLOUDINARY_API_KEY:}
+    api-secret: ${CLOUDINARY_API_SECRET:}
+  unity:
+    storage-dir: ${UNITY_STORAGE_DIR:../frontend/public/games}
+    game-origin: ${UNITY_GAME_ORIGIN:}
+
+logging:
+  level:
+    root: INFO
+    com.playverse: INFO

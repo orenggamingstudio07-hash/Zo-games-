@@ -1,0 +1,16 @@
+{
+"companyName": "Ludo",
+"productName": "Ludo Masters",
+"productVersion": "15.1",
+"dataUrl": "Ludo Online.data.unityweb",
+"wasmCodeUrl": "Ludo Online.wasm.code.unityweb",
+"wasmFrameworkUrl": "Ludo Online.wasm.framework.unityweb",
+"graphicsAPI": ["WebGL 2.0"],
+"webglContextAttributes": {"preserveDrawingBuffer": false},
+"splashScreenStyle": "Dark",
+"backgroundColor": "#231F20",
+"cacheControl": {"default": "must-revalidate"},
+"developmentBuild": true,
+"multithreading": false,
+"unityVersion": "2019.4.41f2"
+}

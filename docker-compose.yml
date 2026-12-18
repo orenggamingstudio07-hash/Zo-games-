@@ -1,0 +1,74 @@
+services:
+  mongo:
+    image: mongo:7
+    container_name: playverse-mongo
+    command: ["--replSet", "rs0", "--bind_ip_all"]
+    ports:
+      - "27017:27017"
+    volumes:
+      - playverse_mongo:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "try { rs.status().ok } catch (e) { rs.initiate({_id:'rs0',members:[{_id:0,host:'mongo:27017'}]}).ok }"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+
+  redis:
+    image: redis:7-alpine
+    container_name: playverse-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - playverse_redis:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: playverse-backend
+    depends_on:
+      mongo:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      SERVER_PORT: 5008
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-dev}
+      MONGODB_URI: mongodb://mongo:27017/playverse?replicaSet=rs0
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      JWT_SECRET: ${JWT_SECRET:-replace_with_a_long_random_access_secret_minimum_32_characters}
+      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET:-replace_with_a_long_random_refresh_secret_minimum_32_characters}
+      FRONTEND_URL: http://localhost:5173
+      ADMIN_URL: http://localhost:5174
+    ports:
+      - "5008:5008"
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: playverse-frontend
+    depends_on:
+      - backend
+    ports:
+      - "5173:5173"
+
+  admin-panel:
+    build:
+      context: ./admin-panel
+      dockerfile: Dockerfile
+    container_name: playverse-admin
+    depends_on:
+      - backend
+    ports:
+      - "5174:5174"
+
+volumes:
+  playverse_mongo:
+  playverse_redis:

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en-us">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>Unity WebGL Player | Subway Surf</title>
+    <link rel="shortcut icon" href="TemplateData/favicon.ico" />
+    <link rel="stylesheet" href="TemplateData/style.css" />
+    <script src="TemplateData/UnityProgress.js"></script>
+    <script src="Build/UnityLoader.js"></script>
+  </head>
+  <body>
+    <div class="webgl-content">
+      <div id="unityContainer"></div>
+    </div>
+
+    <script>
+      (function () {
+        var params = new URLSearchParams(window.location.search);
+        var sessionId = params.get('sessionId') || '';
+        var gameCode = params.get('gameCode') || 'SUBWAY_SURF';
+        var parentOrigin = window.location.origin;
+        if (document.referrer) {
+          try {
+            parentOrigin = new URL(document.referrer).origin;
+          } catch (e) {}
+        }
+
+        var readySent = false;
+        var bridgeConnected = false;
+        var unityInstance = null;
+
+        function postToParent(type, extra) {
+          if (!window.parent || window.parent === window) return;
+          var payload = Object.assign({
+            type: type,
+            sessionId: sessionId,
+            gameCode: gameCode,
+            bridgeConnected: bridgeConnected
+          }, extra || {});
+          window.parent.postMessage(payload, parentOrigin);
+        }
+
+        window.PlayVerseEmit = function (jsonString) {
+          try {
+            var parsed = typeof jsonString === 'string' ? JSON.parse(jsonString) : jsonString;
+            if (!parsed || !parsed.type) return;
+            bridgeConnected = true;
+            if (parsed.type === 'GAME_READY') readySent = true;
+            postToParent(parsed.type, parsed);
+          } catch (err) {
+            postToParent('GAME_ERROR', { message: 'Invalid Unity bridge payload' });
+          }
+        };
+
+        function safeSendMessage(method, value) {
+          if (!bridgeConnected || !unityInstance || typeof unityInstance.SendMessage !== 'function') return;
+          try {
+            unityInstance.SendMessage('PlayVerseManager', method, value == null ? '' : String(value));
+          } catch (e) {}
+        }
+
+        window.addEventListener('message', function (event) {
+          if (event.origin !== parentOrigin) return;
+          if (event.source !== window.parent) return;
+          var msg = event.data;
+          if (!msg || typeof msg !== 'object') return;
+          if (sessionId && msg.sessionId !== sessionId) return;
+
+          switch (msg.type) {
+            case 'INITIALIZE_GAME':
+              safeSendMessage('OnInitializeGame', JSON.stringify(msg.payload || {}));
+              break;
+            case 'SET_PLAYER':
+              safeSendMessage('OnSetPlayer', JSON.stringify(msg.payload || {}));
+              break;
+            case 'START_GAME':
+              safeSendMessage('OnStartGame', JSON.stringify(msg.payload || {}));
+              break;
+            case 'PAUSE_GAME':
+              safeSendMessage('OnPauseGame', '');
+              break;
+            case 'RESUME_GAME':
+              safeSendMessage('OnResumeGame', '');
+              break;
+            case 'RESTART_GAME':
+              if (bridgeConnected) {
+                safeSendMessage('OnRestartGame', '');
+              } else {
+                window.location.reload();
+              }
+              break;
+            case 'SET_SOUND':
+              safeSendMessage('OnSetSound', msg.enabled ? '1' : '0');
+              break;
+            case 'EXIT_GAME':
+              safeSendMessage('OnExitGame', '');
+              if (unityInstance && typeof unityInstance.Quit === 'function') {
+                try { unityInstance.Quit(function () {}); } catch (e) {}
+              }
+              break;
+          }
+        });
+
+        window.addEventListener('error', function (ev) {
+          postToParent('GAME_ERROR', {
+            message: ev && ev.message ? ev.message : 'Unity WebGL runtime error'
+          });
+        });
+
+        window.addEventListener('unhandledrejection', function (ev) {
+          var reason = ev && ev.reason;
+          var msg = (reason && reason.message) ? reason.message : (typeof reason === 'string' ? reason : 'Unity WebGL promise rejection');
+          postToParent('GAME_ERROR', { message: msg });
+        });
+
+        document.addEventListener('touchmove', function (e) {
+          e.preventDefault();
+        }, { passive: false });
+
+        if (typeof window.UnityLoader === 'undefined') {
+          postToParent('GAME_ERROR', {
+            code: 'LOADER_MISSING',
+            message: 'UnityLoader.js failed to load.'
+          });
+          return;
+        }
+
+        function markReadyWhenCanvasActive() {
+          if (readySent) return;
+          var canvas = document.querySelector('#unityContainer canvas');
+          if (canvas && canvas.width > 0 && canvas.height > 0) {
+            readySent = true;
+            postToParent('LOAD_PROGRESS', { progress: 100 });
+            postToParent('GAME_READY', { progress: 100, bridgeConnected: bridgeConnected });
+            return;
+          }
+          window.requestAnimationFrame(markReadyWhenCanvasActive);
+        }
+
+        try {
+          var isMobile = Boolean(window.UnityLoader.SystemInfo && window.UnityLoader.SystemInfo.mobile);
+          var cappedDpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2);
+
+          unityInstance = window.UnityLoader.instantiate('unityContainer', 'Build/Subway Surf.json', {
+            Module: {
+              devicePixelRatio: cappedDpr,
+              onAbort: function (what) {
+                postToParent('GAME_ERROR', { message: 'Unity WebGL aborted: ' + (what || 'Out of memory or runtime fault') });
+              }
+            },
+            compatibilityCheck: function (instance, onsuccess, onerror) {
+              var hasWebGL = window.UnityLoader.SystemInfo ? window.UnityLoader.SystemInfo.hasWebGL : 0;
+              if (!hasWebGL) {
+                postToParent('GAME_ERROR', {
+                  code: 'WEBGL_UNSUPPORTED',
+                  message: 'Your browser does not support WebGL.'
+                });
+                if (typeof onerror === 'function') onerror();
+                return;
+              }
+              if (typeof onsuccess === 'function') onsuccess();
+            },
+            onProgress: function (instance, progress) {
+              if (typeof window.UnityProgress === 'function') {
+                window.UnityProgress(instance, progress);
+              }
+              var pct = Math.max(0, Math.min(100, Math.round((progress || 0) * 100)));
+              postToParent('LOAD_PROGRESS', { progress: pct });
+              if (progress >= 1 && !readySent) {
+                unityInstance = instance;
+                window.requestAnimationFrame(markReadyWhenCanvasActive);
+              }
+            }
+          });
+          window.unityInstance = unityInstance;
+        } catch (err) {
+          postToParent('GAME_ERROR', {
+            message: err && err.message ? err.message : 'UnityLoader.instantiate failed.'
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

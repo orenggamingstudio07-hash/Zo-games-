@@ -1,0 +1,17 @@
+{
+"companyName": "DefaultCompany",
+"productName": "carom-billiards-game",
+"productVersion": "0.1",
+"dataUrl": "Career Rush new.data.unityweb",
+"asmCodeUrl": "Career Rush new.asm.code.unityweb",
+"asmMemoryUrl": "Career Rush new.asm.memory.unityweb",
+"asmFrameworkUrl": "Career Rush new.asm.framework.unityweb",
+"TOTAL_MEMORY": 268435456,
+"graphicsAPI": ["WebGL 2.0"],
+"webglContextAttributes": {"preserveDrawingBuffer": false},
+"splashScreenStyle": "Dark",
+"backgroundColor": "#231F20",
+"developmentBuild": true,
+"multithreading": false,
+"unityVersion": "2019.4.41f2"
+}

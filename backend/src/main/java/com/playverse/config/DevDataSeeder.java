@@ -1,0 +1,790 @@
+package com.playverse.config;
+
+import com.playverse.document.*;
+import com.playverse.enums.Role;
+import com.playverse.enums.TournamentStatus;
+import com.playverse.repository.*;
+import org.springframework.boot.CommandLineRunner;
+import org.springframework.context.annotation.Profile;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Component;
+
+import java.time.Instant;
+import java.util.List;
+
+@Component
+@Profile("dev")
+public class DevDataSeeder implements CommandLineRunner {
+
+    private final GameRepository gameRepo;
+    private final GameCategoryRepository catRepo;
+    private final BannerRepository bannerRepo;
+    private final DailyRewardRepository dailyRewardRepo;
+    private final TournamentRepository tournamentRepo;
+    private final UserRepository userRepo;
+    private final WalletRepository walletRepo;
+    private final VideoRepository videoRepo;
+    private final AstroArticleRepository astroRepo;
+    private final PlatformSettingRepository settingRepo;
+    private final DiamondBundleRepository bundleRepo;
+    private final PasswordEncoder encoder;
+
+    public DevDataSeeder(
+            GameRepository gameRepo,
+            GameCategoryRepository catRepo,
+            BannerRepository bannerRepo,
+            DailyRewardRepository dailyRewardRepo,
+            TournamentRepository tournamentRepo,
+            UserRepository userRepo,
+            WalletRepository walletRepo,
+            VideoRepository videoRepo,
+            AstroArticleRepository astroRepo,
+            PlatformSettingRepository settingRepo,
+            DiamondBundleRepository bundleRepo,
+            PasswordEncoder encoder) {
+        this.gameRepo = gameRepo;
+        this.catRepo = catRepo;
+        this.bannerRepo = bannerRepo;
+        this.dailyRewardRepo = dailyRewardRepo;
+        this.tournamentRepo = tournamentRepo;
+        this.userRepo = userRepo;
+        this.walletRepo = walletRepo;
+        this.videoRepo = videoRepo;
+        this.astroRepo = astroRepo;
+        this.settingRepo = settingRepo;
+        this.bundleRepo = bundleRepo;
+        this.encoder = encoder;
+    }
+
+    @Override
+    public void run(String... args) {
+        if (!settingRepo.existsById(PlatformSetting.DEFAULT_ID)) {
+            settingRepo.save(new PlatformSetting());
+        }
+
+        if (catRepo.count() == 0) {
+            List<String[]> cats = List.of(
+                    new String[] { "ALL", "All Games", "#8B20E8" },
+                    new String[] { "BOARD", "Board Games", "#FF1688" },
+                    new String[] { "PUZZLE", "Puzzle Games", "#00BFFF" },
+                    new String[] { "ARCADE", "Arcade Games", "#FF1838" },
+                    new String[] { "SPORTS", "Sports Games", "#65DC00" },
+                    new String[] { "MULTIPLAYER", "Multiplayer", "#7515C4" },
+                    new String[] { "CASUAL", "Casual Games", "#FFD700" },
+                    new String[] { "STRATEGY", "Strategy Games", "#581A83" });
+            for (int i = 0; i < cats.size(); i++) {
+                GameCategory c = new GameCategory();
+                c.setCode(cats.get(i)[0]);
+                c.setName(cats.get(i)[1]);
+                c.setColorHex(cats.get(i)[2]);
+                c.setDisplayOrder(i + 1);
+                catRepo.save(c);
+            }
+        }
+
+        if (catRepo.findAll().stream().noneMatch(c -> "SURVIVAL".equalsIgnoreCase(c.getCode()))) {
+            GameCategory survival = new GameCategory();
+            survival.setCode("SURVIVAL");
+            survival.setName("Survival Games");
+            survival.setColorHex("#FF6B00");
+            survival.setDisplayOrder(9);
+            catRepo.save(survival);
+        }
+
+        if (catRepo.findAll().stream().noneMatch(c -> "ACTION".equalsIgnoreCase(c.getCode()))) {
+            GameCategory action = new GameCategory();
+            action.setCode("ACTION");
+            action.setName("Action Games");
+            action.setColorHex("#FF1838");
+            action.setDisplayOrder(10);
+            catRepo.save(action);
+        }
+
+        if (gameRepo.findByGameCode("SUBWAY_SURF").isEmpty()) {
+            Game ss = new Game();
+            ss.setGameCode("SUBWAY_SURF");
+            ss.setName("Subway Surf");
+            ss.setSlug("subway-surf");
+            ss.setDescription(
+                    "Dash along busy train tracks, dodge oncoming trains, and collect coins in this Unity WebGL endless runner.");
+            ss.setInstructions(
+                    "Swipe or use arrow keys / WASD to switch lanes, jump, and slide past obstacles.");
+            ss.setThumbnail("/games/subway-surf/banner.jpg");
+            ss.setBanner("/games/subway-surf/banner.jpg");
+            ss.setCategory("ARCADE");
+            ss.setEngine("UNITY_WEBGL");
+            ss.setGameUrl("/games/subway-surf/index.html");
+            ss.setOrientation("PORTRAIT");
+            ss.setAspectRatio("9:16");
+            ss.setVersion("1.0.0");
+            ss.setStatus("ACTIVE");
+            ss.setUnityLoaderType("UNITY_2019");
+            ss.setUnityVersion("2019.4.41f2");
+            ss.setPracticeModeOnly(true);
+            ss.setRewardsEnabled(false);
+            ss.setLeaderboardEnabled(false);
+            ss.setMultiplayer(false);
+            ss.setFeatured(true);
+            ss.setTrending(true);
+            ss.setEnabled(true);
+            ss.setEngineImplemented(true);
+            ss.setBadge("NEW");
+            ss.setDisplayOrder(0);
+            ss.setPlayCount(0L);
+            ss.setSupportedModes(List.of("PRACTICE"));
+            ss.setCreatedAt(Instant.now());
+            ss.setUpdatedAt(Instant.now());
+            gameRepo.save(ss);
+        } else {
+            gameRepo.findByGameCode("SUBWAY_SURF").ifPresent(ss -> {
+                ss.setDisplayOrder(0);
+                ss.setOrientation("PORTRAIT");
+                ss.setAspectRatio("9:16");
+                ss.setThumbnail("/games/subway-surf/banner.jpg");
+                ss.setBanner("/games/subway-surf/banner.jpg");
+                ss.setGameUrl("/games/subway-surf/index.html");
+                ss.setUpdatedAt(Instant.now());
+                gameRepo.save(ss);
+            });
+        }
+
+        if (gameRepo.findByGameCode("MONSTER_SURVIVAL").isEmpty()) {
+            Game ms = new Game();
+            ms.setGameCode("MONSTER_SURVIVAL");
+            ms.setName("Monster Survival");
+            ms.setSlug("monster-survival");
+            ms.setDescription(
+                    "Survive endless waves of monsters in this fast-paced portrait Unity WebGL survival shooter.");
+            ms.setInstructions(
+                    "Move and dodge incoming monster waves. Survive as long as possible to beat your personal best!");
+            ms.setThumbnail("/games/monster-survival/banner.jpg");
+            ms.setBanner("/games/monster-survival/banner.jpg");
+            ms.setCategory("SURVIVAL");
+            ms.setEngine("UNITY_WEBGL");
+            ms.setGameUrl("/games/monster-survival/index.html");
+            ms.setOrientation("PORTRAIT");
+            ms.setAspectRatio("9:16");
+            ms.setVersion("1.0.0");
+            ms.setStatus("ACTIVE");
+            ms.setUnityLoaderType("UNITY_2019");
+            ms.setUnityVersion("2019.4.41f2");
+            ms.setPracticeModeOnly(true);
+            ms.setRewardsEnabled(false);
+            ms.setLeaderboardEnabled(false);
+            ms.setMultiplayer(false);
+            ms.setFeatured(true);
+            ms.setTrending(true);
+            ms.setEnabled(true);
+            ms.setEngineImplemented(true);
+            ms.setBadge("NEW");
+            ms.setDisplayOrder(2);
+            ms.setPlayCount(1250L);
+            ms.setSupportedModes(List.of("PRACTICE"));
+            ms.setCreatedAt(Instant.now());
+            ms.setUpdatedAt(Instant.now());
+            gameRepo.save(ms);
+        } else {
+            gameRepo.findByGameCode("MONSTER_SURVIVAL").ifPresent(ms -> {
+                if (ms.getDisplayOrder() < 2) {
+                    ms.setDisplayOrder(2);
+                    ms.setUpdatedAt(Instant.now());
+                    gameRepo.save(ms);
+                }
+            });
+        }
+
+        if (gameRepo.findByGameCode("ROAD_CROSS_ULTRA").isEmpty()) {
+            Game rcu = new Game();
+            rcu.setGameCode("ROAD_CROSS_ULTRA");
+            rcu.setName("Road Cross Ultra");
+            rcu.setSlug("road-cross-ultra");
+            rcu.setDescription(
+                    "Dash across busy highways, dodge speeding traffic, and clear levels in this Unity WebGL arcade hit.");
+            rcu.setInstructions(
+                    "Use arrow keys, WASD, or swipe/tap controls to cross roads safely and advance through levels.");
+            rcu.setThumbnail("/games/road-cross-ultra/banner.jpg");
+            rcu.setBanner("/games/road-cross-ultra/banner.jpg");
+            rcu.setCategory("ARCADE");
+            rcu.setEngine("UNITY_WEBGL");
+            rcu.setGameUrl("/games/road-cross-ultra/index.html");
+            rcu.setOrientation("LANDSCAPE");
+            rcu.setAspectRatio("16:10");
+            rcu.setVersion("1.0.0");
+            rcu.setStatus("ACTIVE");
+            rcu.setUnityLoaderType("UNITY_2019");
+            rcu.setUnityVersion("2019.4.41f2");
+            rcu.setPracticeModeOnly(true);
+            rcu.setRewardsEnabled(false);
+            rcu.setLeaderboardEnabled(false);
+            rcu.setMultiplayer(false);
+            rcu.setFeatured(true);
+            rcu.setTrending(true);
+            rcu.setEnabled(true);
+            rcu.setEngineImplemented(true);
+            rcu.setBadge("NEW");
+            rcu.setDisplayOrder(3);
+            rcu.setPlayCount(1180L);
+            rcu.setSupportedModes(List.of("PRACTICE"));
+            rcu.setCreatedAt(Instant.now());
+            rcu.setUpdatedAt(Instant.now());
+            gameRepo.save(rcu);
+        } else {
+            gameRepo.findByGameCode("ROAD_CROSS_ULTRA").ifPresent(rcu -> {
+                if (rcu.getDisplayOrder() < 3) {
+                    rcu.setDisplayOrder(3);
+                    rcu.setUpdatedAt(Instant.now());
+                    gameRepo.save(rcu);
+                }
+            });
+        }
+
+        if (gameRepo.findByGameCode("FLY_FOR_FUN").isEmpty()) {
+            Game fff = new Game();
+            fff.setGameCode("FLY_FOR_FUN");
+            fff.setName("Fly For Fun");
+            fff.setSlug("fly-for-fun");
+            fff.setDescription(
+                    "Soar through the skies, dodge obstacles, and master aerial flight in this Unity WebGL action game.");
+            fff.setInstructions(
+                    "Use arrow keys, WASD, or touch controls to steer and fly through rings and obstacles.");
+            fff.setThumbnail("/games/fly-for-fun/banner.jpg");
+            fff.setBanner("/games/fly-for-fun/banner.jpg");
+            fff.setCategory("ACTION");
+            fff.setEngine("UNITY_WEBGL");
+            fff.setGameUrl("/games/fly-for-fun/index.html");
+            fff.setOrientation("LANDSCAPE");
+            fff.setAspectRatio("16:9");
+            fff.setVersion("1.0.0");
+            fff.setStatus("ACTIVE");
+            fff.setUnityLoaderType("UNITY_2019");
+            fff.setUnityVersion("2019.4.41f2");
+            fff.setPracticeModeOnly(true);
+            fff.setRewardsEnabled(false);
+            fff.setLeaderboardEnabled(false);
+            fff.setMultiplayer(false);
+            fff.setFeatured(true);
+            fff.setTrending(true);
+            fff.setEnabled(true);
+            fff.setEngineImplemented(true);
+            fff.setBadge("NEW");
+            fff.setDisplayOrder(2);
+            fff.setPlayCount(0L);
+            fff.setSupportedModes(List.of("PRACTICE"));
+            fff.setCreatedAt(Instant.now());
+            fff.setUpdatedAt(Instant.now());
+            gameRepo.save(fff);
+        }
+
+        if (gameRepo.findByGameCode("CAREER_RUSH").isEmpty()) {
+            Game cr = new Game();
+            cr.setGameCode("CAREER_RUSH");
+            cr.setName("Carom Billiards");
+            cr.setSlug("career-rush");
+            cr.setDescription(
+                    "Aim, strike, and pot your way to victory in this Unity WebGL Carom Billiards challenge.");
+            cr.setInstructions("Use mouse or touch controls to aim and shoot. Clear the board to win!");
+            cr.setThumbnail("/games/career-rush/banner.jpg");
+            cr.setBanner("/games/career-rush/banner.jpg");
+            cr.setCategory("ARCADE");
+            cr.setEngine("UNITY_WEBGL");
+            cr.setGameUrl("/games/career-rush/index.html");
+            cr.setOrientation("PORTRAIT");
+            cr.setAspectRatio("9:16");
+            cr.setVersion("1.0.0");
+            cr.setStatus("ACTIVE");
+            cr.setUnityLoaderType("UNITY_2019");
+            cr.setUnityVersion("2019.4.41f2");
+            cr.setPracticeModeOnly(true);
+            cr.setRewardsEnabled(false);
+            cr.setLeaderboardEnabled(false);
+            cr.setMultiplayer(false);
+            cr.setFeatured(true);
+            cr.setTrending(true);
+            cr.setEnabled(true);
+            cr.setEngineImplemented(true);
+            cr.setBadge("NEW");
+            cr.setDisplayOrder(3);
+            cr.setPlayCount(0L);
+            cr.setSupportedModes(List.of("PRACTICE"));
+            cr.setCreatedAt(Instant.now());
+            cr.setUpdatedAt(Instant.now());
+            gameRepo.save(cr);
+        } else {
+            gameRepo.findByGameCode("CAREER_RUSH").ifPresent(cr -> {
+                cr.setName("Carom Billiards");
+                cr.setThumbnail("/games/career-rush/banner.jpg");
+                cr.setBanner("/games/career-rush/banner.jpg");
+                cr.setOrientation("PORTRAIT");
+                cr.setAspectRatio("9:16");
+                cr.setUpdatedAt(Instant.now());
+                gameRepo.save(cr);
+            });
+        }
+
+        if (gameRepo.findByGameCode("FRUIT_NINJA").isEmpty()) {
+            Game fn = new Game();
+            fn.setGameCode("FRUIT_NINJA");
+            fn.setName("Fruit Ninja");
+            fn.setSlug("fruit-ninja");
+            fn.setDescription(
+                    "Slice flying fruit with fast combos while avoiding bombs in this classic Unity WebGL arcade hit.");
+            fn.setInstructions("Swipe with mouse or finger to slice fruit and build combos. Avoid bombs!");
+            fn.setThumbnail("/games/fruit-ninja/banner.jpg");
+            fn.setBanner("/games/fruit-ninja/banner.jpg");
+            fn.setCategory("ARCADE");
+            fn.setEngine("UNITY_WEBGL");
+            fn.setGameUrl("/games/fruit-ninja/index.html");
+            fn.setOrientation("PORTRAIT");
+            fn.setAspectRatio("9:16");
+            fn.setVersion("1.0.0");
+            fn.setStatus("ACTIVE");
+            fn.setUnityLoaderType("UNITY_2019");
+            fn.setUnityVersion("2019.4.41f2");
+            fn.setPracticeModeOnly(true);
+            fn.setRewardsEnabled(false);
+            fn.setLeaderboardEnabled(false);
+            fn.setMultiplayer(false);
+            fn.setFeatured(true);
+            fn.setTrending(true);
+            fn.setEnabled(true);
+            fn.setEngineImplemented(true);
+            fn.setBadge("NEW");
+            fn.setDisplayOrder(4);
+            fn.setPlayCount(0L);
+            fn.setSupportedModes(List.of("PRACTICE"));
+            fn.setCreatedAt(Instant.now());
+            fn.setUpdatedAt(Instant.now());
+            gameRepo.save(fn);
+        } else {
+            gameRepo.findByGameCode("FRUIT_NINJA").ifPresent(fn -> {
+                fn.setOrientation("PORTRAIT");
+                fn.setAspectRatio("9:16");
+                fn.setUpdatedAt(Instant.now());
+                gameRepo.save(fn);
+            });
+        }
+
+        if (gameRepo.findByGameCode("BALLOON_POPPING").isEmpty()) {
+            Game bp = new Game();
+            bp.setGameCode("BALLOON_POPPING");
+            bp.setName("Balloon Popping");
+            bp.setSlug("balloon-popping");
+            bp.setDescription("Pop colorful balloons before they float away in this fun Unity WebGL arcade game.");
+            bp.setInstructions("Tap or click balloons to pop them and score points!");
+            bp.setThumbnail("/games/balloon-popping/banner.jpg");
+            bp.setBanner("/games/balloon-popping/banner.jpg");
+            bp.setCategory("CASUAL");
+            bp.setEngine("UNITY_WEBGL");
+            bp.setGameUrl("/games/balloon-popping/index.html");
+            bp.setOrientation("PORTRAIT");
+            bp.setAspectRatio("9:16");
+            bp.setVersion("1.0.0");
+            bp.setStatus("ACTIVE");
+            bp.setUnityLoaderType("UNITY_2019");
+            bp.setUnityVersion("2019.4.41f2");
+            bp.setPracticeModeOnly(true);
+            bp.setRewardsEnabled(false);
+            bp.setLeaderboardEnabled(false);
+            bp.setMultiplayer(false);
+            bp.setFeatured(true);
+            bp.setTrending(true);
+            bp.setEnabled(true);
+            bp.setEngineImplemented(true);
+            bp.setBadge("NEW");
+            bp.setDisplayOrder(5);
+            bp.setPlayCount(0L);
+            bp.setSupportedModes(List.of("PRACTICE"));
+            bp.setCreatedAt(Instant.now());
+            bp.setUpdatedAt(Instant.now());
+            gameRepo.save(bp);
+        } else {
+            gameRepo.findByGameCode("BALLOON_POPPING").ifPresent(bp -> {
+                bp.setOrientation("PORTRAIT");
+                bp.setAspectRatio("9:16");
+                bp.setUpdatedAt(Instant.now());
+                gameRepo.save(bp);
+            });
+        }
+
+        if (gameRepo.findByGameCode("ZODIAC_RUNNER").isEmpty()) {
+            Game zr = new Game();
+            zr.setGameCode("ZODIAC_RUNNER");
+            zr.setName("Zodiac Runner");
+            zr.setSlug("zodiac-runner");
+            zr.setDescription(
+                    "Choose your zodiac gate, collect star power, and race to the finish in this 3D Unity WebGL runner!");
+            zr.setInstructions("Swipe or drag left/right to steer through zodiac gates and dodge obstacles.");
+            zr.setThumbnail("/games/zodiac-runner/banner.jpg");
+            zr.setBanner("/games/zodiac-runner/banner.jpg");
+            zr.setCategory("ARCADE");
+            zr.setEngine("UNITY_WEBGL");
+            zr.setGameUrl("/games/zodiac-runner/index.html");
+            zr.setOrientation("PORTRAIT");
+            zr.setAspectRatio("9:16");
+            zr.setVersion("1.0.0");
+            zr.setStatus("ACTIVE");
+            zr.setUnityLoaderType("UNITY_2019");
+            zr.setUnityVersion("2019.4.41f2");
+            zr.setPracticeModeOnly(true);
+            zr.setRewardsEnabled(false);
+            zr.setLeaderboardEnabled(false);
+            zr.setMultiplayer(false);
+            zr.setFeatured(true);
+            zr.setTrending(true);
+            zr.setEnabled(true);
+            zr.setEngineImplemented(true);
+            zr.setBadge("NEW");
+            zr.setDisplayOrder(6);
+            zr.setPlayCount(0L);
+            zr.setSupportedModes(List.of("PRACTICE"));
+            zr.setCreatedAt(Instant.now());
+            zr.setUpdatedAt(Instant.now());
+            gameRepo.save(zr);
+        } else {
+            gameRepo.findByGameCode("ZODIAC_RUNNER").ifPresent(zr -> {
+                zr.setOrientation("PORTRAIT");
+                zr.setAspectRatio("9:16");
+                zr.setThumbnail("/games/zodiac-runner/banner.jpg");
+                zr.setBanner("/games/zodiac-runner/banner.jpg");
+                zr.setGameUrl("/games/zodiac-runner/index.html");
+                zr.setUpdatedAt(Instant.now());
+                gameRepo.save(zr);
+            });
+        }
+
+        gameRepo.findByGameCode("LUDO_MASTERS").ifPresent(gameRepo::delete);
+
+        if (gameRepo.findByGameCode("LUDO_ONLINE").isEmpty()) {
+            Game lo = new Game();
+            lo.setGameCode("LUDO_ONLINE");
+            lo.setName("Ludo Online");
+            lo.setSlug("ludo-online");
+            lo.setDescription(
+                    "Roll the dice, race your tokens around the classic Ludo board, and challenge opponents in Ludo Online!");
+            lo.setInstructions(
+                    "Tap the dice to roll and select a highlighted token to move toward the home crown.");
+            lo.setThumbnail("/games/ludo-online/banner.jpg");
+            lo.setBanner("/games/ludo-online/banner.jpg");
+            lo.setCategory("BOARD");
+            lo.setEngine("UNITY_WEBGL");
+            lo.setGameUrl("/games/ludo-online/index.html");
+            lo.setOrientation("PORTRAIT");
+            lo.setAspectRatio("9:16");
+            lo.setVersion("1.0.0");
+            lo.setStatus("ACTIVE");
+            lo.setUnityLoaderType("UNITY_2019");
+            lo.setUnityVersion("2019.4.41f2");
+            lo.setPracticeModeOnly(true);
+            lo.setRewardsEnabled(false);
+            lo.setLeaderboardEnabled(false);
+            lo.setMultiplayer(false);
+            lo.setFeatured(true);
+            lo.setTrending(true);
+            lo.setEnabled(true);
+            lo.setEngineImplemented(true);
+            lo.setBadge("NEW");
+            lo.setDisplayOrder(1);
+            lo.setPlayCount(0L);
+            lo.setSupportedModes(List.of("PRACTICE"));
+            lo.setCreatedAt(Instant.now());
+            lo.setUpdatedAt(Instant.now());
+            gameRepo.save(lo);
+        } else {
+            gameRepo.findByGameCode("LUDO_ONLINE").ifPresent(lo -> {
+                lo.setDisplayOrder(1);
+                lo.setOrientation("PORTRAIT");
+                lo.setAspectRatio("9:16");
+                lo.setThumbnail("/games/ludo-online/banner.jpg");
+                lo.setBanner("/games/ludo-online/banner.jpg");
+                lo.setGameUrl("/games/ludo-online/index.html");
+                lo.setUpdatedAt(Instant.now());
+                gameRepo.save(lo);
+            });
+        }
+
+        if (gameRepo.findByGameCode("LOTTERY_NUMBERS").isEmpty()) {
+            Game ln = new Game();
+            ln.setGameCode("LOTTERY_NUMBERS");
+            ln.setName("Lottery Numbers");
+            ln.setSlug("lottery-numbers");
+            ln.setDescription(
+                    "Pick your lucky lottery numbers, spin the draw sphere, and match winning balls in this HTML5 arcade game!");
+            ln.setInstructions(
+                    "Choose your numbered tickets, press spin to draw random lottery balls, and match numbers to win points.");
+            ln.setThumbnail("/games/lottery-numbers/banner.jpg");
+            ln.setBanner("/games/lottery-numbers/banner.jpg");
+            ln.setCategory("CASUAL");
+            ln.setEngine("HTML5");
+            ln.setGameUrl("/games/lottery-numbers/index.html");
+            ln.setOrientation("LANDSCAPE");
+            ln.setAspectRatio("5:3");
+            ln.setVersion("1.0.0");
+            ln.setStatus("ACTIVE");
+            ln.setUnityLoaderType("HTML5");
+            ln.setPracticeModeOnly(true);
+            ln.setRewardsEnabled(false);
+            ln.setLeaderboardEnabled(false);
+            ln.setMultiplayer(false);
+            ln.setFeatured(true);
+            ln.setTrending(true);
+            ln.setEnabled(true);
+            ln.setEngineImplemented(true);
+            ln.setBadge("NEW");
+            ln.setDisplayOrder(8);
+            ln.setPlayCount(0L);
+            ln.setSupportedModes(List.of("PRACTICE"));
+            ln.setCreatedAt(Instant.now());
+            ln.setUpdatedAt(Instant.now());
+            gameRepo.save(ln);
+        } else {
+            gameRepo.findByGameCode("LOTTERY_NUMBERS").ifPresent(ln -> {
+                ln.setEngine("HTML5");
+                ln.setOrientation("LANDSCAPE");
+                ln.setAspectRatio("5:3");
+                ln.setThumbnail("/games/lottery-numbers/banner.jpg");
+                ln.setBanner("/games/lottery-numbers/banner.jpg");
+                ln.setGameUrl("/games/lottery-numbers/index.html");
+                ln.setUpdatedAt(Instant.now());
+                gameRepo.save(ln);
+            });
+        }
+
+        bannerRepo.deleteAll();
+        Banner ssBanner = new Banner();
+        ssBanner.setTitle("Subway Surf");
+        ssBanner.setSubtitle("Dash along busy tracks and dodge oncoming trains!");
+        ssBanner.setBadgeText("FREE TO PLAY");
+        ssBanner.setCtaText("FREE PLAY");
+        ssBanner.setRedirectPath("/play/SUBWAY_SURF");
+        ssBanner.setDesktopImageUrl("/banners/subway-surf-desktop.jpg");
+        ssBanner.setMobileImageUrl("/banners/subway-surf-mobile.jpg");
+        ssBanner.setDisplayOrder(1);
+        ssBanner.setActive(true);
+        bannerRepo.save(ssBanner);
+
+        Banner bpBanner = new Banner();
+        bpBanner.setTitle("Balloon Popping");
+        bpBanner.setSubtitle("Pop colorful balloons and beat your high score!");
+        bpBanner.setBadgeText("FREE TO PLAY");
+        bpBanner.setCtaText("FREE PLAY");
+        bpBanner.setRedirectPath("/play/BALLOON_POPPING");
+        bpBanner.setDesktopImageUrl("/banners/balloon-popping-desktop.webp");
+        bpBanner.setMobileImageUrl("/banners/balloon-popping-mobile.webp");
+        bpBanner.setDisplayOrder(2);
+        bpBanner.setActive(true);
+        bannerRepo.save(bpBanner);
+
+        Banner fnBanner = new Banner();
+        fnBanner.setTitle("Fruit Ninja");
+        fnBanner.setSubtitle("Slice flying fruit and build combos!");
+        fnBanner.setBadgeText("FREE TO PLAY");
+        fnBanner.setCtaText("FREE PLAY");
+        fnBanner.setRedirectPath("/play/FRUIT_NINJA");
+        fnBanner.setDesktopImageUrl("/banners/fruit-ninja-desktop.jpg");
+        fnBanner.setMobileImageUrl("/banners/fruit-ninja-mobile.jpg");
+        fnBanner.setDisplayOrder(3);
+        fnBanner.setActive(true);
+        bannerRepo.save(fnBanner);
+
+        Banner rcBanner = new Banner();
+        rcBanner.setTitle("Road Cross Ultra");
+        rcBanner.setSubtitle("Dash across busy highways and dodge traffic!");
+        rcBanner.setBadgeText("FREE TO PLAY");
+        rcBanner.setCtaText("FREE PLAY");
+        rcBanner.setRedirectPath("/play/ROAD_CROSS_ULTRA");
+        rcBanner.setDesktopImageUrl("/banners/road-cross-ultra-desktop.png");
+        rcBanner.setMobileImageUrl("/banners/road-cross-ultra-mobile.jpg");
+        rcBanner.setDisplayOrder(4);
+        rcBanner.setActive(true);
+        bannerRepo.save(rcBanner);
+
+        Banner msBanner = new Banner();
+        msBanner.setTitle("Monster Squid");
+        msBanner.setSubtitle("Battle monster waves and survive the arena!");
+        msBanner.setBadgeText("FREE TO PLAY");
+        msBanner.setCtaText("FREE PLAY");
+        msBanner.setRedirectPath("/play/MONSTER_SURVIVAL");
+        msBanner.setDesktopImageUrl("/banners/monster-squid-desktop.jpg");
+        msBanner.setMobileImageUrl("/banners/monster-squid-mobile.jpg");
+        msBanner.setDisplayOrder(5);
+        msBanner.setActive(true);
+        bannerRepo.save(msBanner);
+
+        Banner astroBanner = new Banner();
+        astroBanner.setTitle("Talk to Astrologer");
+        astroBanner.setSubtitle("What's next for you? Talk to an astrologer!");
+        astroBanner.setBadgeText("ASTRO");
+        astroBanner.setCtaText("TALK NOW");
+        astroBanner.setRedirectPath("/astro");
+        astroBanner.setDesktopImageUrl("/banners/astrologer-desktop.jpg");
+        astroBanner.setMobileImageUrl("/banners/astrologer-mobile.jpg");
+        astroBanner.setDisplayOrder(6);
+        astroBanner.setActive(true);
+        bannerRepo.save(astroBanner);
+
+        if (dailyRewardRepo.count() == 0) {
+            long[] amounts = { 10, 15, 20, 25, 30, 40, 100 };
+            for (int i = 0; i < amounts.length; i++) {
+                DailyReward dr = new DailyReward();
+                dr.setDayNumber(i + 1);
+                dr.setDiamonds(amounts[i]);
+                dr.setLabel("Day " + (i + 1));
+                dailyRewardRepo.save(dr);
+            }
+        }
+
+        if (bundleRepo.count() == 0) {
+            seedBundle(1000L, 9L, "", "GEMS", 1);
+            seedBundle(6000L, 49L, "", "BAG", 2);
+            seedBundle(14000L, 99L, "POPULAR", "BAG", 3);
+            seedBundle(30000L, 199L, "BEST VALUE", "BAG", 4);
+            seedBundle(80000L, 499L, "", "BAG", 5);
+            seedBundle(200000L, 999L, "", "BAG", 6);
+        }
+
+        if (tournamentRepo.count() == 0) {
+            String[] games = { "LUDO", "SNAKES_AND_LADDERS", "BUBBLE_SHOOTER", "TIC_TAC_TOE", "MEMORY_MATCH" };
+            for (int i = 0; i < games.length; i++) {
+                Tournament t = new Tournament();
+                t.setName("PlayVerse " + games[i].replace('_', ' ') + " Open #" + (i + 1));
+                t.setGameCode(games[i]);
+                t.setDescription("Free-entry community tournament with virtual diamond rewards.");
+                t.setStartDate(Instant.now().plusSeconds(3600L * (i + 1)));
+                t.setEndDate(Instant.now().plusSeconds(86400L * (i + 2)));
+                t.setMaxPlayers(500);
+                t.setRegisteredPlayers(42 + i * 19);
+                t.setRewardPoolDiamonds(1000L + i * 500L);
+                t.setStatus(TournamentStatus.REGISTRATION_OPEN);
+                tournamentRepo.save(t);
+            }
+        }
+
+        if (userRepo.count() == 0) {
+            for (int i = 1; i <= 20; i++) {
+                User u = new User();
+                u.setPlayerId(String.format("PV%06d", 100000 + i));
+                u.setUsername("demo_player_" + i);
+                u.setDisplayName("StarGamer " + i);
+                u.setEmail("demo" + i + "@playverse.local");
+                u.setPasswordHash(encoder.encode("DemoPass123!"));
+                u.setRole(Role.USER);
+                u.setLevel(1 + (i % 10));
+                u.setXp(i * 180L);
+                u.setTotalGames(i * 4L);
+                u.setTotalWins(i * 2L);
+                u.setOnline(i <= 6);
+                u.setCreatedAt(Instant.now());
+                u.setUpdatedAt(Instant.now());
+                u = userRepo.save(u);
+
+                Wallet w = new Wallet();
+                w.setUserId(u.getId());
+                w.setDiamondBalance(100L + i * 25L);
+                w.setTotalEarned(100L + i * 25L);
+                w.setCreatedAt(Instant.now());
+                w.setUpdatedAt(Instant.now());
+                walletRepo.save(w);
+            }
+        }
+
+        if (userRepo.findByEmailIgnoreCase("admin@playverse.local").isEmpty()) {
+            User admin = new User();
+            admin.setPlayerId("PV000001");
+            admin.setUsername("superadmin");
+            admin.setDisplayName("PlayVerse Super Admin");
+            admin.setEmail("admin@playverse.local");
+            admin.setPasswordHash(encoder.encode("AdminPass123!"));
+            admin.setRole(Role.SUPER_ADMIN);
+            admin.setStatus("ACTIVE");
+            admin.setLevel(99);
+            admin.setXp(10000L);
+            admin.setCreatedAt(Instant.now());
+            admin.setUpdatedAt(Instant.now());
+            admin = userRepo.save(admin);
+
+            Wallet aw = new Wallet();
+            aw.setUserId(admin.getId());
+            aw.setDiamondBalance(10000L);
+            aw.setTotalEarned(10000L);
+            aw.setCreatedAt(Instant.now());
+            aw.setUpdatedAt(Instant.now());
+            walletRepo.save(aw);
+        }
+
+        if (videoRepo.count() == 0) {
+            Video v1 = new Video();
+            v1.setTitle("PlayVerse Ludo Grand Finals");
+            v1.setCategory("Tournaments");
+            v1.setLive(true);
+            v1.setViewers(1240);
+            videoRepo.save(v1);
+
+            Video v2 = new Video();
+            v2.setTitle("Bubble Shooter Pro Tips & Combos");
+            v2.setCategory("Guides");
+            v2.setLive(false);
+            v2.setViewers(540);
+            videoRepo.save(v2);
+        }
+
+        if (astroRepo.count() == 0) {
+            for (String sign : List.of("Aries", "Taurus", "Gemini", "Leo", "Virgo", "Scorpio")) {
+                AstroArticle a = new AstroArticle();
+                a.setZodiacSign(sign);
+                a.setPeriod("DAILY");
+                a.setTitle(sign + " Daily Gaming Vibe");
+                a.setContent("High focus and strategic clarity favor puzzle and board games today.");
+                a.setLuckyColor("Electric Purple");
+                astroRepo.save(a);
+            }
+        }
+    }
+
+    private void seedGame(String code, String name, String slug, String cat, boolean impl, boolean mp, boolean trend,
+            String badge, int order) {
+        Game g = new Game();
+        g.setGameCode(code);
+        g.setName(name);
+        g.setSlug(slug);
+        g.setDescription("Enjoy " + name + " with smooth animations and instant diamond rewards.");
+        g.setInstructions("Play solo or challenge friends. Earn XP and virtual diamonds on completion.");
+        g.setCategory(cat);
+        g.setEngineImplemented(impl);
+        g.setMultiplayer(mp);
+        g.setTrending(trend);
+        g.setFeatured(order <= 7);
+        g.setEnabled(true);
+        g.setBadge(badge);
+        g.setDisplayOrder(order);
+        g.setPlayCount(1000L - order * 50L);
+        g.setSupportedModes(
+                impl ? List.of("PRACTICE", "COMPUTER", "QUICK_MATCH", "PRIVATE_ROOM") : List.of("COMING_SOON"));
+        g.setCreatedAt(Instant.now());
+        g.setUpdatedAt(Instant.now());
+        gameRepo.save(g);
+    }
+
+    private void seedBanner(String title, String sub, String badge, String cta, String path, String grad, int order) {
+        Banner b = new Banner();
+        b.setTitle(title);
+        b.setSubtitle(sub);
+        b.setBadgeText(badge);
+        b.setCtaText(cta);
+        b.setRedirectPath(path);
+        b.setGradientCss(grad);
+        b.setDisplayOrder(order);
+        b.setActive(true);
+        bannerRepo.save(b);
+    }
+
+    private void seedBundle(long diamonds, long priceInr, String badge, String iconType, int order) {
+        DiamondBundle db = new DiamondBundle();
+        db.setDiamonds(diamonds);
+        db.setPriceInr(priceInr);
+        db.setBadge(badge);
+        db.setIconType(iconType);
+        db.setActive(true);
+        db.setDisplayOrder(order);
+        bundleRepo.save(db);
+    }
+}
