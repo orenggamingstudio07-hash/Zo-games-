@@ -1,0 +1,308 @@
+{
+  "viewports": [
+    {
+      "name": "320x568",
+      "width": 320,
+      "height": 568,
+      "group": "mobile",
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "overflow": false,
+      "headerHeight": 57,
+      "bottomNavHeight": 69,
+      "shellControlsCount": 9,
+      "smallShellTargets": 0
+    },
+    {
+      "name": "360x800",
+      "width": 360,
+      "height": 800,
+      "group": "mobile",
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "overflow": false,
+      "headerHeight": 57,
+      "bottomNavHeight": 69,
+      "shellControlsCount": 9,
+      "smallShellTargets": 0
+    },
+    {
+      "name": "375x812",
+      "width": 375,
+      "height": 812,
+      "group": "mobile",
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "overflow": false,
+      "headerHeight": 57,
+      "bottomNavHeight": 69,
+      "shellControlsCount": 9,
+      "smallShellTargets": 0
+    },
+    {
+      "name": "390x844",
+      "width": 390,
+      "height": 844,
+      "group": "mobile",
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "overflow": false,
+      "headerHeight": 57,
+      "bottomNavHeight": 69,
+      "shellControlsCount": 9,
+      "smallShellTargets": 0
+    },
+    {
+      "name": "393x852",
+      "width": 393,
+      "height": 852,
+      "group": "mobile",
+      "scrollWidth": 393,
+      "innerWidth": 393,
+      "overflow": false,
+      "headerHeight": 57,
+      "bottomNavHeight": 69,
+      "shellControlsCount": 9,
+      "smallShellTargets": 0
+    },
+    {
+      "name": "412x915",
+      "width": 412,
+      "height": 915,
+      "group": "mobile",
+      "scrollWidth": 412,
+      "innerWidth": 412,
+      "overflow": false,
+      "headerHeight": 57,
+      "bottomNavHeight": 69,
+      "shellControlsCount": 9,
+      "smallShellTargets": 0
+    },
+    {
+      "name": "430x932",
+      "width": 430,
+      "height": 932,
+      "group": "mobile",
+      "scrollWidth": 430,
+      "innerWidth": 430,
+      "overflow": false,
+      "headerHeight": 57,
+      "bottomNavHeight": 69,
+      "shellControlsCount": 9,
+      "smallShellTargets": 0
+    },
+    {
+      "name": "768x1024",
+      "width": 768,
+      "height": 1024,
+      "group": "tablet",
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "overflow": false,
+      "headerHeight": 57,
+      "bottomNavHeight": 69,
+      "shellControlsCount": 9,
+      "smallShellTargets": 0
+    },
+    {
+      "name": "1024x768",
+      "width": 1024,
+      "height": 768,
+      "group": "tablet",
+      "scrollWidth": 1024,
+      "innerWidth": 1024,
+      "overflow": false,
+      "headerHeight": 64,
+      "bottomNavHeight": 0,
+      "shellControlsCount": 10,
+      "smallShellTargets": 0
+    },
+    {
+      "name": "1440x900",
+      "width": 1440,
+      "height": 900,
+      "group": "desktop",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "overflow": false,
+      "headerHeight": 64,
+      "bottomNavHeight": 0,
+      "shellControlsCount": 10,
+      "smallShellTargets": 0
+    },
+    {
+      "name": "1920x1080",
+      "width": 1920,
+      "height": 1080,
+      "group": "desktop",
+      "scrollWidth": 1920,
+      "innerWidth": 1920,
+      "overflow": false,
+      "headerHeight": 64,
+      "bottomNavHeight": 0,
+      "shellControlsCount": 10,
+      "smallShellTargets": 0
+    }
+  ],
+  "interactions": {
+    "guestWalletText": true,
+    "drawerOpenGuest": true,
+    "bodyLocked": true,
+    "drawerClosedEsc": true,
+    "authWalletVisible": true,
+    "gamesActiveBlue": true,
+    "walletPageOk": true,
+    "backOk": true,
+    "searchOk": true,
+    "longNameNoOverflow": true,
+    "desktopNoOverflow": true,
+    "backToMobileNoOverflow": true,
+    "logoutOk": true
+  },
+  "performance": {
+    "mobile_375x812": {
+      "loadMs": 939,
+      "lcpMs": 548,
+      "cls": 0.2275,
+      "imgKB": 5588,
+      "consoleErrorsCount": 0,
+      "failedReqsCount": 0
+    },
+    "desktop_1440x900": {
+      "loadMs": 917,
+      "lcpMs": 824,
+      "cls": 0.2451,
+      "imgKB": 5588,
+      "consoleErrorsCount": 0,
+      "failedReqsCount": 0
+    }
+  },
+  "games": [
+    {
+      "code": "TIC_TAC_TOE",
+      "type": "REACT",
+      "elapsedMs": 704,
+      "hasIframe": false,
+      "hasErrorText": false,
+      "overflow": false
+    },
+    {
+      "code": "MEMORY_MATCH",
+      "type": "REACT",
+      "elapsedMs": 671,
+      "hasIframe": false,
+      "hasErrorText": false,
+      "overflow": false
+    },
+    {
+      "code": "SNAKES_AND_LADDERS",
+      "type": "REACT",
+      "elapsedMs": 671,
+      "hasIframe": false,
+      "hasErrorText": false,
+      "overflow": false
+    },
+    {
+      "code": "LUDO",
+      "type": "REACT",
+      "elapsedMs": 679,
+      "hasIframe": false,
+      "hasErrorText": false,
+      "overflow": false
+    },
+    {
+      "code": "BUBBLE_SHOOTER",
+      "type": "REACT",
+      "elapsedMs": 668,
+      "hasIframe": false,
+      "hasErrorText": false,
+      "overflow": false
+    },
+    {
+      "code": "SUBWAY_SURF",
+      "type": "UNITY_WEBGL",
+      "elapsedMs": 1875,
+      "hasIframe": true,
+      "hasErrorText": false,
+      "overflow": false
+    },
+    {
+      "code": "LUDO_ONLINE",
+      "type": "UNITY_WEBGL",
+      "elapsedMs": 1953,
+      "hasIframe": true,
+      "hasErrorText": false,
+      "overflow": false
+    },
+    {
+      "code": "MONSTER_SURVIVAL",
+      "type": "UNITY_WEBGL",
+      "elapsedMs": 1936,
+      "hasIframe": true,
+      "hasErrorText": false,
+      "overflow": false
+    },
+    {
+      "code": "FLY_FOR_FUN",
+      "type": "UNITY_WEBGL",
+      "elapsedMs": 2717,
+      "hasIframe": true,
+      "hasErrorText": false,
+      "overflow": false
+    },
+    {
+      "code": "ROAD_CROSS_ULTRA",
+      "type": "UNITY_WEBGL",
+      "elapsedMs": 1952,
+      "hasIframe": true,
+      "hasErrorText": false,
+      "overflow": false
+    },
+    {
+      "code": "CAREER_RUSH",
+      "type": "UNITY_WEBGL",
+      "elapsedMs": 2080,
+      "hasIframe": true,
+      "hasErrorText": false,
+      "overflow": false
+    },
+    {
+      "code": "FRUIT_NINJA",
+      "type": "UNITY_WEBGL",
+      "elapsedMs": 2039,
+      "hasIframe": true,
+      "hasErrorText": false,
+      "overflow": false
+    },
+    {
+      "code": "BALLOON_POPPING",
+      "type": "UNITY_WEBGL",
+      "elapsedMs": 2065,
+      "hasIframe": true,
+      "hasErrorText": false,
+      "overflow": false
+    },
+    {
+      "code": "ZODIAC_RUNNER",
+      "type": "UNITY_WEBGL",
+      "elapsedMs": 1951,
+      "hasIframe": true,
+      "hasErrorText": false,
+      "overflow": false
+    },
+    {
+      "code": "LOTTERY_NUMBERS",
+      "type": "HTML5",
+      "elapsedMs": 1961,
+      "hasIframe": true,
+      "hasErrorText": false,
+      "overflow": false
+    }
+  ],
+  "screenshotCount": 27,
+  "recordings": [
+    "E:\\Zo-games-\\docs\\ui-redesign\\phase-02\\recordings\\phase-02-mobile-navigation.webm",
+    "E:\\Zo-games-\\docs\\ui-redesign\\phase-02\\recordings\\phase-02-mobile-game-launch.webm",
+    "E:\\Zo-games-\\docs\\ui-redesign\\phase-02\\recordings\\phase-02-desktop-navigation.webm"
+  ]
+}

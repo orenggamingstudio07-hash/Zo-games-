@@ -255,7 +255,7 @@ export function ChatPage() {
   return (
     <MainLayout>
       <div className="grid lg:grid-cols-3 gap-4 min-h-[460px]">
-        <div className="rounded-2xl bg-pv-surface border border-pv-border p-4">
+        <div className="rounded-2xl bg-pv-surface text-white border border-pv-border p-4">
           <h2 className="font-gaming text-xl font-bold mb-3">Conversations</h2>
           {convs.length === 0 ? <p className="text-xs text-pv-muted">No conversations yet.</p> : convs.map((c) => (
             <button key={c.id} type="button" onClick={() => setActiveId(c.id)} className={`w-full text-left rounded-xl p-3 mb-2 text-xs ${activeId === c.id ? 'bg-pv-active' : 'bg-pv-card'}`}>
@@ -265,7 +265,7 @@ export function ChatPage() {
           ))}
         </div>
 
-        <div className="lg:col-span-2 rounded-2xl bg-pv-surface border border-pv-border p-4 flex flex-col justify-between">
+        <div className="lg:col-span-2 rounded-2xl bg-pv-surface text-white border border-pv-border p-4 flex flex-col justify-between">
           <div className="space-y-2 overflow-y-auto max-h-80">
             {msgs.map((m) => (
               <div key={m.id} className="rounded-xl bg-pv-card px-3.5 py-2 text-xs">{m.content}</div>
@@ -301,7 +301,7 @@ export function TournamentsPage() {
       </h1>
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {items.map((t) => (
-          <div key={t.id} className="rounded-2xl bg-pv-surface border border-pv-border p-5 space-y-3">
+          <div key={t.id} className="rounded-2xl bg-pv-surface text-white border border-pv-border p-5 space-y-3">
             <div className="text-xs font-bold text-pv-gold">{t.gameCode} • {t.status}</div>
             <div className="font-gaming text-xl font-bold">{t.name}</div>
             <div className="text-xs text-pv-muted">{t.description}</div>
@@ -324,7 +324,7 @@ export function AstroPage() {
       <h1 className="font-gaming text-3xl font-extrabold uppercase mb-4 flex items-center gap-2"><Sparkles className="h-7 w-7 text-pv-pink" /> Astro Zone</h1>
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {articles.map((a) => (
-          <div key={a.id} className="rounded-2xl bg-pv-surface border border-pv-border p-5 space-y-2">
+          <div key={a.id} className="rounded-2xl bg-pv-surface text-white border border-pv-border p-5 space-y-2">
             <div className="text-xs font-bold text-pv-gold">{a.zodiacSign} • {a.period}</div>
             <div className="font-bold">{a.title}</div>
             <p className="text-xs text-pv-muted">{a.content}</p>
@@ -344,7 +344,7 @@ export function LiveTvPage() {
       <h1 className="font-gaming text-3xl font-extrabold uppercase mb-4 flex items-center gap-2"><Tv className="h-7 w-7 text-pv-red" /> Live TV</h1>
       <div className="grid sm:grid-cols-2 gap-4">
         {videos.map((v) => (
-          <div key={v.id} className="rounded-2xl bg-pv-surface border border-pv-border p-5 space-y-2">
+          <div key={v.id} className="rounded-2xl bg-pv-surface text-white border border-pv-border p-5 space-y-2">
             <div className="flex justify-between text-xs">
               <span className="font-bold text-pv-gold">{v.category}</span>
               {v.live && <span className="rounded bg-pv-red px-2 py-0.5 font-bold">LIVE • {v.viewers}</span>}
@@ -363,7 +363,7 @@ export function SimpleInfoPage({ title, endpoint }) {
   return (
     <MainLayout>
       <h1 className="font-gaming text-3xl font-extrabold uppercase mb-4 flex items-center gap-2"><Bell className="h-6 w-6 text-pv-gold" /> {title}</h1>
-      <div className="rounded-2xl bg-pv-surface border border-pv-border p-5 space-y-2 text-xs">
+      <div className="rounded-2xl bg-pv-surface text-white border border-pv-border p-5 space-y-2 text-xs">
         {items.length === 0 ? <p className="text-pv-muted">Everything is up to date.</p> : items.map((it, i) => (
           <div key={it.id || i} className="rounded-xl bg-pv-card p-3">{it.title || it.username || it.displayName || JSON.stringify(it)}</div>
         ))}
@@ -376,7 +376,7 @@ export function ProfilePage() {
   const user = useSelector((s) => s.auth.user);
   return (
     <MainLayout>
-      <div className="rounded-3xl bg-pv-surface border border-pv-border p-6 space-y-4">
+      <div className="rounded-3xl bg-pv-surface text-white border border-pv-border p-6 space-y-4">
         <div className="flex items-center gap-4">
           <div className="h-16 w-16 rounded-full bg-gradient-to-br from-pv-purple to-pv-pink flex items-center justify-center text-2xl font-black border-2 border-pv-gold">
             {user?.username?.[0]?.toUpperCase() || 'P'}

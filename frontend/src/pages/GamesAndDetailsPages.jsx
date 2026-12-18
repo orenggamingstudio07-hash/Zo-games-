@@ -59,7 +59,7 @@ export function GamesPage() {
           return (
             <div
               key={g.id || g.gameCode}
-              className="rounded-2xl bg-pv-card border border-pv-border overflow-hidden hover:border-pv-purple transition flex flex-col"
+              className="rounded-2xl bg-pv-card text-white border border-pv-border overflow-hidden hover:border-pv-purple transition flex flex-col"
             >
               <Link to={`/games/${g.slug}`} className="relative aspect-[4/3] block">
                 <GameArtwork gameCode={g.gameCode} name={g.name} />
@@ -157,7 +157,7 @@ export function GameDetailsPage() {
 
   return (
     <MainLayout>
-      <div className="rounded-3xl bg-pv-surface border border-pv-border overflow-hidden shadow-2xl">
+      <div className="rounded-3xl bg-pv-surface text-white border border-pv-border overflow-hidden shadow-2xl">
         <div className="h-56 sm:h-72 relative">
           <GameArtwork gameCode={game.gameCode} name={game.name} />
           <div className="absolute inset-0 bg-gradient-to-t from-pv-surface via-transparent to-transparent" />

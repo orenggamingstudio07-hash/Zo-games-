@@ -5,6 +5,7 @@ import { ArrowRight, Play, MessageCircle, Clock } from 'lucide-react';
 import { useSelector } from 'react-redux';
 import { api } from '../services/api';
 import { MainLayout } from '../components/layout/MainLayout';
+import { WalletPreview } from '../components/layout/WalletPreview';
 import { HeroCarousel } from '../components/home/HeroCarousel';
 import { GameArtwork } from '../components/game/GameArtwork';
 import { requestAppFullscreen } from '../components/unity/GameFullscreen';
@@ -31,7 +32,7 @@ export function HomePage() {
   const [selectedCat, setSelectedCat] = useState('ALL');
   const [catGames, setCatGames] = useState([]);
   const [recentSessions, setRecentSessions] = useState([]);
-  const token = useSelector((s) => s.auth.token);
+  const { token, diamondBalance } = useSelector((s) => s.auth);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -86,8 +87,9 @@ export function HomePage() {
 
   return (
     <MainLayout>
-      <div className="space-y-10">
+      <div className="space-y-8">
         <HeroCarousel banners={home?.banners || []} />
+        <WalletPreview authenticated={Boolean(token)} diamondBalance={diamondBalance} />
 
         {/* TOP GAMES (7 cards in 1 desktop row, horizontal scroll on mobile) */}
         <section>
@@ -104,7 +106,7 @@ export function HomePage() {
                   <div className="relative aspect-[4/5] rounded-2xl overflow-hidden border border-pv-border bg-pv-card group-hover:shadow-[0_0_24px_rgba(139,32,232,0.65)] transition">
                     <GameArtwork gameCode={g.gameCode} name={g.name} />
                     {g.badge && (
-                      <span className="absolute top-1.5 right-1.5 rounded-full bg-pv-pink px-2 py-0.5 text-[9px] font-extrabold uppercase">
+                      <span className="absolute top-1.5 right-1.5 rounded-full bg-pv-pink text-white px-2 py-0.5 text-[9px] font-extrabold uppercase">
                         {g.badge.replace('_', ' ')}
                       </span>
                     )}
@@ -133,7 +135,7 @@ export function HomePage() {
             {socialUsers.map((u) => (
               <div
                 key={u.id}
-                className="shrink-0 w-[32%] sm:w-[24%] lg:w-auto rounded-2xl bg-gradient-to-b from-[#3d0e63] to-[#23063c] border border-[#6c28a8]/60 p-3 hover:border-pv-purple transition flex flex-col items-center gap-2"
+                className="shrink-0 w-[32%] sm:w-[24%] lg:w-auto rounded-2xl bg-gradient-to-b from-[#3d0e63] to-[#23063c] text-white border border-[#6c28a8]/60 p-3 hover:border-pv-purple transition flex flex-col items-center gap-2"
               >
                 <div className="flex w-full items-center justify-between gap-2">
                   <div className="relative h-14 w-14 sm:h-16 sm:w-16 mx-auto rounded-xl bg-gradient-to-br from-pv-purple to-pv-pink flex items-center justify-center text-lg font-black border-2 border-pv-gold shadow">
@@ -203,7 +205,7 @@ export function HomePage() {
                   key={s.sessionId}
                   to={`/play/${s.gameCode}`}
                   onClick={() => requestAppFullscreen()}
-                  className="rounded-2xl bg-pv-surface border border-pv-border p-3 flex items-center gap-3 hover:border-pv-gold transition"
+                  className="rounded-2xl bg-pv-surface text-white border border-pv-border p-3 flex items-center gap-3 hover:border-pv-gold transition"
                 >
                   <div className="h-12 w-12 rounded-xl overflow-hidden shrink-0 border border-pv-border">
                     <GameArtwork gameCode={s.gameCode} name={s.gameCode} />
