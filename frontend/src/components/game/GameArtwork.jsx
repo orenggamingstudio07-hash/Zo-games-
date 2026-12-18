@@ -20,20 +20,46 @@ const ARTWORK_MAP = {
   LOTTERY_NUMBERS: { bg: 'from-emerald-600 via-amber-500 to-purple-900', shape: 'default', img: '/games/lottery-numbers/banner.jpg' },
 };
 
-export function GameArtwork({ gameCode, name, thumbnail, banner }) {
+export const ARTWORK_PRESETS = {
+  hero: 'aspect-[16/9] sm:aspect-[21/9]',
+  cover: 'aspect-[4/3]',
+  thumb: 'aspect-square',
+  promo: 'aspect-video',
+};
+
+export function GameArtwork({
+  gameCode,
+  name,
+  thumbnail,
+  banner,
+  preset,
+  objectPosition = 'center',
+  className = '',
+}) {
   const art = ARTWORK_MAP[gameCode] || { bg: 'from-pv-purple via-pv-card to-pv-bg', shape: 'default' };
   const imgSrc = art.img || thumbnail || banner;
+  const presetCls = preset ? ARTWORK_PRESETS[preset] || '' : 'h-full';
 
   if (imgSrc) {
     return (
-      <div className={`relative h-full w-full bg-gradient-to-br ${art.bg} overflow-hidden`}>
-        <img src={imgSrc} alt={name || gameCode} className="h-full w-full object-cover" />
+      <div className={`relative w-full ${presetCls} bg-gradient-to-br ${art.bg} overflow-hidden ${className}`}>
+        <img
+          src={imgSrc}
+          alt={name || gameCode}
+          loading="lazy"
+          decoding="async"
+          onError={(e) => {
+            e.currentTarget.style.display = 'none';
+          }}
+          style={{ objectPosition }}
+          className="h-full w-full object-cover"
+        />
       </div>
     );
   }
 
   return (
-    <div className={`relative h-full w-full bg-gradient-to-br ${art.bg} flex items-center justify-center overflow-hidden`}>
+    <div className={`relative w-full ${presetCls} bg-gradient-to-br ${art.bg} flex items-center justify-center overflow-hidden ${className}`}>
       <svg viewBox="0 0 120 120" className="h-20 w-20 opacity-90 drop-shadow-lg" aria-hidden="true">
         {art.shape === 'ludo' && (
           <g>

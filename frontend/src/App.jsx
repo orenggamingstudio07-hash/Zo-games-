@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
 import { useSelector } from 'react-redux';
@@ -14,6 +15,10 @@ import {
   SimpleInfoPage,
   ProfilePage,
 } from './pages/FeaturePages';
+
+const DesignSystemPreview = import.meta.env.DEV
+  ? lazy(() => import('./pages/DesignSystemPreview'))
+  : null;
 
 function Protected({ children }) {
   const token = useSelector((s) => s.auth.token);
@@ -43,6 +48,16 @@ export default function App() {
         <Route path="/friends" element={<Protected><SimpleInfoPage title="Friends" endpoint="/friends" /></Protected>} />
         <Route path="/notifications" element={<Protected><SimpleInfoPage title="Notifications" endpoint="/notifications" /></Protected>} />
         <Route path="/profile" element={<Protected><ProfilePage /></Protected>} />
+        {import.meta.env.DEV && DesignSystemPreview && (
+          <Route
+            path="/dev/design-system"
+            element={
+              <Suspense fallback={<div className="min-h-screen bg-zo-bg" />}>
+                <DesignSystemPreview />
+              </Suspense>
+            }
+          />
+        )}
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>
