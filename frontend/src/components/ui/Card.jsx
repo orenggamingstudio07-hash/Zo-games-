@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { ChevronRight, Gem, Trophy } from 'lucide-react';
 
 /**
@@ -27,6 +28,7 @@ export function Card({
  */
 export function GameCardFoundation({
   title,
+  titleLinkTo,
   category,
   badge,
   artwork,
@@ -37,9 +39,9 @@ export function GameCardFoundation({
   return (
     <Card
       padding="p-0"
-      className={`overflow-hidden transition-shadow duration-zo-std ease-zo-ease hover:shadow-zo-elevated ${className}`}
+      className={`h-full flex flex-col overflow-hidden transition-shadow duration-zo-std ease-zo-ease hover:shadow-zo-elevated ${className}`}
     >
-      <div className="relative w-full aspect-[4/3] bg-zo-surfaceMuted overflow-hidden">
+      <div className="relative w-full aspect-[4/3] bg-zo-surfaceMuted overflow-hidden shrink-0">
         {artwork}
         {badge && (
           <span className="absolute top-2.5 left-2.5 rounded-full bg-zo-navy px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-white shadow-sm">
@@ -47,17 +49,23 @@ export function GameCardFoundation({
           </span>
         )}
       </div>
-      <div className="p-3 space-y-2.5">
+      <div className="p-3 flex-1 flex flex-col justify-between gap-2.5">
         <div className="min-w-0">
-          <h3 className="zo-card-title text-zo-text truncate">{title}</h3>
+          {titleLinkTo ? (
+            <Link to={titleLinkTo} className="block zo-card-title text-zo-text hover:text-zo-primary truncate transition-colors duration-zo-fast">
+              {title}
+            </Link>
+          ) : (
+            <h3 className="zo-card-title text-zo-text truncate">{title}</h3>
+          )}
           {category && <p className="zo-caption text-zo-textMuted truncate mt-0.5">{category}</p>}
         </div>
-        {action && <div>{action}</div>}
+        {action && <div className="mt-auto">{action}</div>}
         {!action && onClick && (
           <button
             type="button"
             onClick={onClick}
-            className="w-full min-h-[44px] rounded-zo-md bg-zo-primary text-white text-[13px] font-semibold hover:bg-zo-primaryHover transition-colors duration-zo-fast zo-focus-ring"
+            className="mt-auto w-full min-h-[44px] rounded-zo-md bg-zo-primary text-white text-[13px] font-semibold hover:bg-zo-primaryHover transition-colors duration-zo-fast zo-focus-ring"
           >
             Play
           </button>
@@ -113,8 +121,8 @@ export function TournamentInfoCard({
     <Card className={`space-y-3 ${className}`}>
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
-          <div className="zo-caption text-zo-primary font-semibold uppercase truncate">{gameCode}</div>
-          <h3 className="zo-card-title text-zo-text truncate mt-0.5">{title}</h3>
+          <div className="zo-caption text-zo-primary font-semibold truncate">{gameCode}</div>
+          <h3 className="zo-card-title text-zo-text line-clamp-2 mt-0.5">{title}</h3>
         </div>
         {status && (
           <span className="shrink-0 rounded-full bg-zo-emeraldSoft text-zo-emerald px-2.5 py-1 text-[11px] font-semibold">

@@ -24,7 +24,7 @@ export function HeroCarousel({ banners = [] }) {
 
   if (!count) {
     return (
-      <div className="h-[196px] min-[360px]:h-[216px] sm:h-[260px] lg:h-[320px] rounded-zo-lg sm:rounded-zo-hero bg-zo-navy text-white p-5 sm:p-8 flex flex-col justify-end border border-zo-border">
+      <div className="h-[212px] min-[360px]:h-[228px] sm:h-[272px] lg:h-[320px] rounded-zo-lg sm:rounded-zo-hero bg-zo-navy text-white p-5 sm:p-8 flex flex-col justify-end border border-zo-border">
         <div className="zo-label text-zo-gold mb-1.5">ZO GAMES STUDIO</div>
         <h1 className="zo-display text-white">Competitive WebGL &amp; Arcade</h1>
         <p className="zo-secondary text-white/75 mt-1 max-w-md">
@@ -67,9 +67,9 @@ export function HeroCarousel({ banners = [] }) {
   const hasImg = Boolean(banner.desktopImageUrl || banner.mobileImageUrl);
 
   return (
-    <section aria-label="Featured showcase" className="space-y-2.5">
+    <section aria-label="Featured showcase" className="space-y-2">
       <div
-        className="relative h-[196px] min-[360px]:h-[216px] sm:h-[260px] lg:h-[320px] w-full overflow-hidden rounded-zo-lg sm:rounded-zo-hero bg-zo-navy border border-zo-border shadow-zo-elevated select-none touch-pan-y"
+        className="relative w-full overflow-hidden rounded-zo-lg sm:rounded-zo-hero bg-zo-navy border border-zo-border shadow-zo-surface select-none touch-pan-y"
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
         onFocus={() => setPaused(true)}
@@ -89,67 +89,71 @@ export function HeroCarousel({ banners = [] }) {
               requestAppFullscreen();
             }
           }}
-          className="relative block h-full w-full zo-focus-ring"
+          className="block w-full zo-focus-ring"
         >
-          {hasImg ? (
-            <>
-              <img
-                src={banner.desktopImageUrl || banner.mobileImageUrl}
-                alt={banner.title || 'Featured game'}
-                loading="eager"
-                decoding="async"
-                className="hidden lg:block h-full w-full object-cover object-center"
+          {/* Zone 1: Clean Artwork Stage (upper focal region avoids baked-in bottom poster text) */}
+          <div className="relative h-[144px] min-[360px]:h-[160px] sm:h-[208px] lg:h-[248px] w-full overflow-hidden bg-zo-navy">
+            {hasImg ? (
+              <>
+                <img
+                  src={banner.desktopImageUrl || banner.mobileImageUrl}
+                  alt={banner.title || 'Featured game'}
+                  loading="eager"
+                  decoding="async"
+                  className="hidden lg:block h-full w-full object-cover object-[center_22%]"
+                />
+                <img
+                  src={banner.mobileImageUrl || banner.desktopImageUrl}
+                  alt={banner.title || 'Featured game'}
+                  loading="eager"
+                  decoding="async"
+                  className="lg:hidden h-full w-full object-cover object-[center_20%]"
+                />
+              </>
+            ) : (
+              <div
+                className="h-full w-full"
+                style={{
+                  background:
+                    banner.gradientCss ||
+                    'linear-gradient(120deg, #0D192B 0%, #172740 55%, #2454D6 100%)',
+                }}
               />
-              <img
-                src={banner.mobileImageUrl || banner.desktopImageUrl}
-                alt={banner.title || 'Featured game'}
-                loading="eager"
-                decoding="async"
-                className="lg:hidden h-full w-full object-cover object-center"
-              />
-            </>
-          ) : (
+            )}
+
+            {/* Subtle top/bottom fade into the Midnight Navy footer strip */}
             <div
-              className="h-full w-full"
+              aria-hidden="true"
+              className="absolute inset-0"
               style={{
                 background:
-                  banner.gradientCss ||
-                  'linear-gradient(120deg, #0D192B 0%, #172740 55%, #2454D6 100%)',
+                  'linear-gradient(180deg, rgba(13, 25, 43, 0.25) 0%, rgba(13, 25, 43, 0.05) 48%, rgba(13, 25, 43, 0.92) 100%)',
               }}
             />
-          )}
 
-          {/* Cinematic Navy Scrim for Guaranteed Contrast */}
-          <div
-            aria-hidden="true"
-            className="absolute inset-0"
-            style={{
-              background:
-                'linear-gradient(90deg, rgba(13, 25, 43, 0.92) 0%, rgba(13, 25, 43, 0.68) 52%, rgba(13, 25, 43, 0.22) 100%), linear-gradient(0deg, rgba(13, 25, 43, 0.88) 0%, rgba(13, 25, 43, 0.15) 60%)',
-            }}
-          />
-
-          {/* Foreground Copy & Single Primary Action */}
-          <div className={`absolute inset-0 flex flex-col justify-end sm:justify-center p-4 sm:py-8 lg:py-10 ${count > 1 ? 'sm:px-16 lg:px-20' : 'sm:px-8 lg:px-10'} max-w-xl`}>
             {banner.badgeText && (
-              <span className="self-start rounded-full bg-zo-gold text-zo-navy px-2.5 py-0.5 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider mb-1.5 shadow-sm">
+              <span className="absolute top-3 left-3 sm:top-4 sm:left-4 rounded-full bg-zo-navy border border-white/15 text-zo-gold px-2.5 py-0.5 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider shadow-sm">
                 {banner.badgeText}
               </span>
             )}
-            <h1 className="font-sans text-[20px] min-[360px]:text-[22px] sm:text-[28px] lg:text-[32px] font-extrabold text-white leading-tight tracking-tight line-clamp-1">
-              {banner.title}
-            </h1>
-            {banner.subtitle && (
-              <p className="text-[12px] sm:text-[14px] text-white/80 mt-0.5 line-clamp-1 sm:line-clamp-2">
-                {banner.subtitle}
-              </p>
-            )}
-            <div className="mt-3">
-              <span className="inline-flex items-center gap-1.5 min-h-[38px] sm:min-h-[44px] rounded-zo-std bg-zo-primary hover:bg-zo-primaryHover px-4 sm:px-5 py-2 text-[13px] font-semibold text-white shadow-zo-surface transition-colors duration-zo-fast">
-                <Play className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
-                <span>{banner.ctaText || 'Play Now'}</span>
-              </span>
+          </div>
+
+          {/* Zone 2: Text-Safe Midnight Navy Footer Strip (zero overlap with artwork) */}
+          <div className="bg-zo-navy px-3.5 py-3 sm:px-6 sm:py-3.5 flex items-center justify-between gap-3">
+            <div className="min-w-0 flex-1">
+              <h1 className="font-sans text-[17px] min-[360px]:text-[19px] sm:text-[22px] font-extrabold text-white leading-tight tracking-tight truncate">
+                {banner.title}
+              </h1>
+              {banner.subtitle && (
+                <p className="text-[12px] sm:text-[13px] text-white/75 mt-0.5 truncate">
+                  {banner.subtitle}
+                </p>
+              )}
             </div>
+            <span className="shrink-0 inline-flex items-center gap-1.5 min-h-[44px] rounded-zo-std bg-zo-primary hover:bg-zo-primaryHover px-4 sm:px-5 text-[13px] font-semibold text-white transition-colors duration-zo-fast whitespace-nowrap">
+              <Play className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
+              <span>{banner.ctaText || 'Play'}</span>
+            </span>
           </div>
         </Link>
 
@@ -163,7 +167,7 @@ export function HeroCarousel({ banners = [] }) {
                 e.stopPropagation();
                 prev();
               }}
-              className="hidden sm:flex absolute left-3 top-1/2 -translate-y-1/2 h-[44px] w-[44px] items-center justify-center rounded-full bg-[#0D192B]/80 text-white hover:bg-zo-navy border border-white/25 zo-focus-ring z-10"
+              className="hidden sm:flex absolute left-3 top-[104px] lg:top-[124px] -translate-y-1/2 h-[44px] w-[44px] items-center justify-center rounded-full bg-[#0D192B]/80 text-white hover:bg-zo-navy border border-white/20 zo-focus-ring z-10"
             >
               <ChevronLeft className="h-5 w-5" aria-hidden="true" />
             </button>
@@ -175,7 +179,7 @@ export function HeroCarousel({ banners = [] }) {
                 e.stopPropagation();
                 next();
               }}
-              className="hidden sm:flex absolute right-3 top-1/2 -translate-y-1/2 h-[44px] w-[44px] items-center justify-center rounded-full bg-[#0D192B]/80 text-white hover:bg-zo-navy border border-white/25 zo-focus-ring z-10"
+              className="hidden sm:flex absolute right-3 top-[104px] lg:top-[124px] -translate-y-1/2 h-[44px] w-[44px] items-center justify-center rounded-full bg-[#0D192B]/80 text-white hover:bg-zo-navy border border-white/20 zo-focus-ring z-10"
             >
               <ChevronRight className="h-5 w-5" aria-hidden="true" />
             </button>
@@ -184,7 +188,7 @@ export function HeroCarousel({ banners = [] }) {
       </div>
 
       {count > 1 && (
-        <div className="flex items-center justify-center gap-1.5" role="tablist" aria-label="Featured banners">
+        <div className="flex items-center justify-center gap-1" role="tablist" aria-label="Featured banners">
           {banners.map((b, i) => {
             const active = i === activeIdx;
             return (
@@ -195,7 +199,7 @@ export function HeroCarousel({ banners = [] }) {
                 aria-selected={active}
                 aria-label={`Show banner ${i + 1}: ${b.title || 'Featured'}`}
                 onClick={() => setIdx(i)}
-                className="min-h-[28px] px-1 flex items-center justify-center zo-focus-ring rounded-full"
+                className="min-h-[24px] px-1 flex items-center justify-center zo-focus-ring rounded-full"
               >
                 <span
                   className={`block h-1.5 rounded-full transition-all duration-zo-std ${

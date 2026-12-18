@@ -54,11 +54,12 @@ export function DesktopHeader({
         {/* Left: Brand + Primary Nav */}
         <div className="flex items-center gap-4 min-w-0">
           <Link to="/" className="flex items-center gap-2.5 min-h-[44px] shrink-0 zo-focus-ring rounded-zo-md px-1">
-            <span className="flex h-9 w-9 items-center justify-center rounded-zo-md bg-zo-navy text-white font-sans text-[14px] font-extrabold tracking-tight">
-              ZO
+            <span className="flex h-9 w-9 items-center justify-center rounded-zo-md bg-zo-navy text-white font-sans text-[13px] font-extrabold tracking-tight ring-1 ring-zo-primary/40">
+              <span className="text-white">Z</span>
+              <span className="text-zo-gold">O</span>
             </span>
             <span className="font-sans text-[18px] font-extrabold tracking-tight text-zo-navy whitespace-nowrap">
-              ZO Games
+              ZO <span className="text-zo-primary">Games</span>
             </span>
           </Link>
 

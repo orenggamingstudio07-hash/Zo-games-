@@ -4,6 +4,11 @@ import { GameArtwork } from '../game/GameArtwork';
 import { CategoryChip, EmptyState, GameCardFoundation, SectionHeading, Skeleton } from '../ui';
 import { requestAppFullscreen } from '../unity/GameFullscreen';
 
+function formatCategory(cat) {
+  if (!cat) return '';
+  return cat.charAt(0).toUpperCase() + cat.slice(1).toLowerCase();
+}
+
 export function CategoryDiscoverSection({
   categories = [],
   selectedCat = 'ALL',
@@ -58,18 +63,22 @@ export function CategoryDiscoverSection({
             <GameCardFoundation
               key={g.id || g.gameCode}
               title={g.name}
-              category={g.category}
-              badge={g.practiceModeOnly ? 'Practice' : undefined}
+              category={
+                g.practiceModeOnly
+                  ? `${formatCategory(g.category)} • Practice`
+                  : formatCategory(g.category)
+              }
               artwork={
                 <Link to={`/games/${g.slug}`} className="block h-full w-full">
                   <GameArtwork gameCode={g.gameCode} name={g.name} preset="cover" />
                 </Link>
               }
+              titleLinkTo={`/games/${g.slug}`}
               action={
                 <Link
                   to={`/play/${g.gameCode}`}
                   onClick={() => requestAppFullscreen()}
-                  className="w-full min-h-[44px] inline-flex items-center justify-center rounded-zo-md bg-zo-surface border border-zo-border text-zo-text text-[13px] font-semibold hover:bg-zo-primary hover:text-white hover:border-zo-primary transition-colors duration-zo-fast zo-focus-ring"
+                  className="w-full min-h-[44px] inline-flex items-center justify-center rounded-zo-md border border-zo-border bg-zo-surface text-zo-text text-[13px] font-semibold hover:bg-zo-primary hover:text-white hover:border-zo-primary transition-colors duration-zo-fast zo-focus-ring"
                 >
                   Play Now
                 </Link>

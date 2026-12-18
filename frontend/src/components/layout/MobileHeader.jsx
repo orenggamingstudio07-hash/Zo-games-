@@ -35,11 +35,12 @@ export function MobileHeader({ user, onOpenMenu, menuButtonRef }) {
             to="/"
             className="flex items-center gap-2 min-h-[44px] min-w-0 zo-focus-ring rounded-zo-md px-1"
           >
-            <span className="flex h-8 w-8 items-center justify-center rounded-zo-md bg-zo-navy text-white font-sans text-[13px] font-extrabold tracking-tight shrink-0">
-              ZO
+            <span className="flex h-8 w-8 items-center justify-center rounded-zo-md bg-zo-navy text-white font-sans text-[12px] font-extrabold tracking-tight ring-1 ring-zo-primary/40 shrink-0">
+              <span className="text-white">Z</span>
+              <span className="text-zo-gold">O</span>
             </span>
             <span className="font-sans text-[16px] font-extrabold tracking-tight text-zo-navy truncate">
-              ZO Games
+              ZO <span className="text-zo-primary">Games</span>
             </span>
           </Link>
         </div>

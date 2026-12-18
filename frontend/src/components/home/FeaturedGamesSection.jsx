@@ -1,7 +1,12 @@
 import { Link } from 'react-router-dom';
 import { GameArtwork } from '../game/GameArtwork';
-import { Badge, GameCardFoundation, SectionHeading } from '../ui';
+import { GameCardFoundation, SectionHeading } from '../ui';
 import { requestAppFullscreen } from '../unity/GameFullscreen';
+
+function formatCategory(cat) {
+  if (!cat) return '';
+  return cat.charAt(0).toUpperCase() + cat.slice(1).toLowerCase();
+}
 
 export function FeaturedGamesSection({ games = [] }) {
   if (!games.length) return null;
@@ -14,30 +19,25 @@ export function FeaturedGamesSection({ games = [] }) {
           <GameCardFoundation
             key={g.id || g.gameCode}
             title={g.name}
-            category={g.category}
-            badge={g.practiceModeOnly ? 'Practice' : g.badge ? g.badge.replace('_', ' ') : undefined}
+            category={
+              g.practiceModeOnly
+                ? `${formatCategory(g.category)} • Practice`
+                : formatCategory(g.category)
+            }
             artwork={
               <Link to={`/games/${g.slug}`} className="block h-full w-full">
                 <GameArtwork gameCode={g.gameCode} name={g.name} preset="cover" />
               </Link>
             }
+            titleLinkTo={`/games/${g.slug}`}
             action={
-              <div className="flex items-center gap-2">
-                <Link
-                  to={`/play/${g.gameCode}`}
-                  onClick={() => requestAppFullscreen()}
-                  className="flex-1 min-h-[44px] inline-flex items-center justify-center rounded-zo-md bg-zo-primary text-white text-[13px] font-semibold hover:bg-zo-primaryHover transition-colors duration-zo-fast zo-focus-ring"
-                >
-                  Play
-                </Link>
-                <Link
-                  to={`/games/${g.slug}`}
-                  aria-label={`Details for ${g.name}`}
-                  className="min-h-[44px] px-3 inline-flex items-center justify-center rounded-zo-md border border-zo-border bg-zo-surface text-[12px] font-semibold text-zo-textMuted hover:text-zo-text hover:bg-zo-surfaceMuted zo-focus-ring"
-                >
-                  Info
-                </Link>
-              </div>
+              <Link
+                to={`/play/${g.gameCode}`}
+                onClick={() => requestAppFullscreen()}
+                className="w-full min-h-[44px] inline-flex items-center justify-center rounded-zo-md bg-zo-primary text-white text-[13px] font-semibold hover:bg-zo-primaryHover transition-colors duration-zo-fast zo-focus-ring"
+              >
+                Play
+              </Link>
             }
           />
         ))}

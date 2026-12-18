@@ -2,6 +2,33 @@ import { Link } from 'react-router-dom';
 import { Calendar, Trophy } from 'lucide-react';
 import { EmptyState, SectionHeading, TournamentInfoCard } from '../ui';
 
+const GAME_LABELS = {
+  LUDO: 'Ludo',
+  SNAKES_AND_LADDERS: 'Snakes & Ladders',
+  BUBBLE_SHOOTER: 'Bubble Shooter',
+  TIC_TAC_TOE: 'Tic Tac Toe',
+  MEMORY_MATCH: 'Memory Match',
+  SUBWAY_SURF: 'Subway Surf',
+  LUDO_ONLINE: 'Ludo Online',
+  MONSTER_SURVIVAL: 'Monster Survival',
+  FLY_FOR_FUN: 'Fly For Fun',
+  ROAD_CROSS_ULTRA: 'Road Cross Ultra',
+  CAREER_RUSH: 'Carom Billiards',
+  FRUIT_NINJA: 'Fruit Ninja',
+  BALLOON_POPPING: 'Balloon Popping',
+  ZODIAC_RUNNER: 'Zodiac Runner',
+  LOTTERY_NUMBERS: 'Lottery Numbers',
+};
+
+function formatStatus(status) {
+  if (!status) return 'Open';
+  if (status === 'REGISTRATION_OPEN') return 'Registration Open';
+  return status
+    .split('_')
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())
+    .join(' ');
+}
+
 function formatEventDate(iso) {
   if (!iso) return 'Schedule TBA';
   try {
@@ -21,7 +48,7 @@ export function TournamentSection({ tournaments = [] }) {
     <section aria-label="Available tournaments" className="zo-section">
       <SectionHeading
         title="Competitive Events"
-        subtitle="Open virtual-diamond tournaments"
+        subtitle="Virtual-diamond community tournaments"
         viewAllTo="/tournaments"
       />
 
@@ -37,8 +64,8 @@ export function TournamentSection({ tournaments = [] }) {
             <TournamentInfoCard
               key={t.id}
               title={t.name}
-              gameCode={t.gameCode}
-              status={t.status ? t.status.replace(/_/g, ' ') : 'OPEN'}
+              gameCode={GAME_LABELS[t.gameCode] || t.gameCode?.replace(/_/g, ' ')}
+              status={formatStatus(t.status)}
               rewardPoolDiamonds={t.rewardPoolDiamonds}
               registeredPlayers={t.registeredPlayers}
               maxPlayers={t.maxPlayers}

@@ -67,13 +67,9 @@ export function HomePage() {
     return (
       <MainLayout>
         <div className="space-y-5 lg:space-y-6">
-          <Skeleton className="h-[196px] min-[360px]:h-[216px] sm:h-[260px] lg:h-[320px] w-full rounded-zo-lg sm:rounded-zo-hero" />
-          <Skeleton className="h-[74px] w-full rounded-zo-lg" />
-          <div className="grid grid-cols-4 gap-2 sm:gap-3">
-            {[1, 2, 3, 4].map((i) => (
-              <Skeleton key={i} className="h-[68px] rounded-zo-std" />
-            ))}
-          </div>
+          <Skeleton className="h-[212px] min-[360px]:h-[228px] sm:h-[272px] lg:h-[320px] w-full rounded-zo-lg sm:rounded-zo-hero" />
+          <Skeleton className="h-[60px] w-full rounded-zo-std" />
+          <Skeleton className="h-[64px] w-full rounded-zo-std" />
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
             {[1, 2, 3, 4].map((i) => (
               <Skeleton key={i} className="aspect-[4/3] w-full rounded-zo-lg" />
