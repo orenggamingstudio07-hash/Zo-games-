@@ -5,6 +5,9 @@ import { MemoryRouter } from 'react-router-dom';
 import { store } from '../redux/store';
 import { MainLayout } from './layout/MainLayout';
 import { HeroCarousel } from './home/HeroCarousel';
+import { QuickAccess } from './home/QuickAccess';
+import { FeaturedGamesSection } from './home/FeaturedGamesSection';
+import { TournamentSection } from './home/TournamentSection';
 import { TicTacToeGame } from '../games/tic-tac-toe/TicTacToeGame';
 import { validateUnityMessage } from './unity/UnityBridge';
 import { GameResultModal } from './unity/GameResultModal';
@@ -107,5 +110,35 @@ describe('PlayVerse UI & Games', () => {
     expect(screen.getByText('VICTORY!')).toBeInTheDocument();
     expect(screen.getByText('1250')).toBeInTheDocument();
     expect(screen.getByText(/Practice Mode/i)).toBeInTheDocument();
+  });
+
+  it('renders HeroCarousel empty studio fallback when banners are empty', () => {
+    render(
+      <MemoryRouter>
+        <HeroCarousel banners={[]} />
+      </MemoryRouter>
+    );
+    expect(screen.getByText('ZO GAMES STUDIO')).toBeInTheDocument();
+  });
+
+  it('renders QuickAccess, FeaturedGamesSection, and TournamentSection with real props', () => {
+    render(
+      <MemoryRouter>
+        <QuickAccess />
+        <FeaturedGamesSection
+          games={[
+            { id: 'g1', gameCode: 'MONSTER_SURVIVAL', name: 'Monster Survival', slug: 'monster-survival', category: 'SURVIVAL', practiceModeOnly: true },
+          ]}
+        />
+        <TournamentSection
+          tournaments={[
+            { id: 't1', name: 'ZO Open #1', gameCode: 'LUDO', status: 'REGISTRATION_OPEN', rewardPoolDiamonds: 1000, registeredPlayers: 10, maxPlayers: 500 },
+          ]}
+        />
+      </MemoryRouter>
+    );
+    expect(screen.getByText('All Games')).toBeInTheDocument();
+    expect(screen.getByText('Monster Survival')).toBeInTheDocument();
+    expect(screen.getByText('ZO Open #1')).toBeInTheDocument();
   });
 });

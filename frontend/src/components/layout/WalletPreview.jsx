@@ -52,8 +52,8 @@ export function WalletPreview({
           <div className="text-[12px] font-semibold uppercase tracking-wide text-white/70">
             Virtual Diamond Wallet
           </div>
-          <div className="text-[14px] font-medium text-white/90 truncate mt-0.5">
-            Sign in to view your virtual diamonds
+          <div className="text-[13px] min-[360px]:text-[14px] font-medium text-white/90 truncate mt-0.5">
+            Sign in for virtual diamonds
           </div>
         </div>
         <Link

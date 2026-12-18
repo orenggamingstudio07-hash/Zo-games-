@@ -42,7 +42,7 @@ export function GameCardFoundation({
       <div className="relative w-full aspect-[4/3] bg-zo-surfaceMuted overflow-hidden">
         {artwork}
         {badge && (
-          <span className="absolute top-2.5 left-2.5 rounded-full bg-zo-navy/90 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-white">
+          <span className="absolute top-2.5 left-2.5 rounded-full bg-zo-navy px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-white shadow-sm">
             {badge}
           </span>
         )}
