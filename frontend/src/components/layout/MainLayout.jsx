@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { logout, toggleSound } from '../../redux/store';
@@ -12,7 +12,32 @@ export function MainLayout({ children }) {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [headerHidden, setHeaderHidden] = useState(false);
   const menuBtnRef = useRef(null);
+  const lastScrollY = useRef(0);
+
+  useEffect(() => {
+    let ticking = false;
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(() => {
+        const y = Math.max(0, window.scrollY || 0);
+        const delta = y - lastScrollY.current;
+        if (y <= 48) {
+          setHeaderHidden(false);
+        } else if (delta > 6 && y > 72) {
+          setHeaderHidden(true);
+        } else if (delta < -6) {
+          setHeaderHidden(false);
+        }
+        lastScrollY.current = y;
+        ticking = false;
+      });
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   const handleLogout = () => {
     dispatch(logout());
@@ -20,11 +45,12 @@ export function MainLayout({ children }) {
   };
 
   return (
-    <div className="min-h-screen bg-zo-bg text-zo-text flex flex-col">
+    <div className="min-h-screen w-full min-w-0 bg-zo-bg text-zo-text flex flex-col">
       <MobileHeader
         user={user}
         onOpenMenu={() => setDrawerOpen(true)}
         menuButtonRef={menuBtnRef}
+        hidden={headerHidden && !drawerOpen}
       />
 
       <DesktopHeader
@@ -34,6 +60,7 @@ export function MainLayout({ children }) {
         onToggleSound={() => dispatch(toggleSound())}
         onLogout={handleLogout}
         onOpenMenu={() => setDrawerOpen(true)}
+        hidden={headerHidden && !drawerOpen}
       />
 
       <NavigationDrawer
@@ -44,7 +71,7 @@ export function MainLayout({ children }) {
         returnFocusRef={menuBtnRef}
       />
 
-      <main className="mx-auto w-full max-w-[1280px] flex-1 px-3 min-[360px]:px-4 lg:px-6 py-4 lg:py-6 pb-24 lg:pb-10">
+      <main className="mx-auto w-full min-w-0 max-w-[1280px] flex-1 px-3 min-[360px]:px-4 lg:px-6 py-4 lg:py-6 pb-24 lg:pb-10">
         {children}
       </main>
 

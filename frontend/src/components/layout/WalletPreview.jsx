@@ -12,12 +12,9 @@ export function WalletPreview({
 }) {
   if (loading) {
     return (
-      <div className={`h-[64px] rounded-zo-std bg-zo-surface border border-zo-border px-4 flex items-center justify-between gap-3 ${className}`}>
-        <div className="space-y-1.5 flex-1">
-          <Skeleton className="h-3 w-28" />
-          <Skeleton className="h-4 w-20" />
-        </div>
-        <Skeleton className="h-9 w-24 rounded-zo-md" />
+      <div className={`h-[46px] rounded-2xl bg-white/[0.04] px-4 flex items-center justify-between gap-3 ${className}`}>
+        <Skeleton className="h-4 w-28" />
+        <Skeleton className="h-6 w-20 rounded-full" />
       </div>
     );
   }
@@ -26,16 +23,16 @@ export function WalletPreview({
     return (
       <div
         role="alert"
-        className={`rounded-zo-std bg-zo-surface border border-zo-error/30 px-3.5 py-2.5 flex items-center justify-between gap-3 ${className}`}
+        className={`h-[46px] rounded-2xl bg-zo-errorSoft px-4 flex items-center justify-between gap-3 ${className}`}
       >
         <span className="zo-secondary text-zo-error truncate">{error}</span>
         {onRetry && (
           <button
             type="button"
             onClick={onRetry}
-            className="min-h-[44px] px-3 inline-flex items-center gap-1.5 rounded-zo-md border border-zo-border text-[13px] font-semibold text-zo-text hover:bg-zo-surfaceMuted zo-focus-ring shrink-0"
+            className="min-h-[38px] px-3 inline-flex items-center gap-1.5 rounded-full bg-white/[0.08] text-[12px] font-semibold text-white hover:bg-white/[0.14] zo-focus-ring shrink-0"
           >
-            <RefreshCw className="h-4 w-4" aria-hidden="true" />
+            <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Retry</span>
           </button>
         )}
@@ -43,30 +40,21 @@ export function WalletPreview({
     );
   }
 
-  // Guest: subtle compact surface bar without duplicating a primary Sign In button
   if (!authenticated) {
     return (
       <div
-        className={`rounded-zo-std bg-zo-surface border border-zo-border px-3.5 py-2 flex items-center justify-between gap-3 ${className}`}
+        className={`min-h-[46px] rounded-2xl px-4 py-2 flex items-center justify-between gap-3 ${className}`}
+        style={{ background: 'linear-gradient(90deg, rgba(79,70,229,0.16) 0%, rgba(255,255,255,0.04) 100%)' }}
       >
         <div className="flex items-center gap-2.5 min-w-0">
-          <span className="flex h-8 w-8 items-center justify-center rounded-zo-md bg-zo-goldSoft shrink-0">
-            <Gem className="h-4 w-4 text-zo-gold" aria-hidden="true" />
-          </span>
-          <div className="min-w-0">
-            <div className="text-[12px] font-semibold text-zo-text truncate">
-              Virtual Diamond Wallet
-            </div>
-            <div className="text-[11px] text-zo-textMuted truncate">
-              Track rewards &amp; match history
-            </div>
-          </div>
+          <Gem className="h-[18px] w-[18px] text-sky-400 shrink-0" strokeWidth={1.85} aria-hidden="true" />
+          <span className="text-[13px] font-semibold text-slate-200 truncate">Virtual Diamonds</span>
         </div>
         <Link
           to="/login"
-          className="min-h-[44px] px-2.5 inline-flex items-center gap-1 text-[12px] font-semibold text-zo-primary hover:text-zo-primaryHover zo-focus-ring rounded-zo-md shrink-0 whitespace-nowrap"
+          className="min-h-[36px] px-2 inline-flex items-center gap-1 text-zo-gold hover:text-white text-[13px] font-semibold zo-focus-ring shrink-0 whitespace-nowrap transition-colors"
         >
-          <span>Account</span>
+          <span>Sign In</span>
           <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
         </Link>
       </div>
@@ -75,27 +63,22 @@ export function WalletPreview({
 
   return (
     <div
-      className={`rounded-zo-std bg-zo-navy text-white px-4 py-2.5 flex items-center justify-between gap-3 shadow-zo-surface ${className}`}
+      className={`min-h-[46px] rounded-2xl px-4 py-2 flex items-center justify-between gap-3 ${className}`}
+      style={{ background: 'linear-gradient(90deg, rgba(79,70,229,0.20) 0%, rgba(255,255,255,0.04) 100%)' }}
     >
-      <div className="flex items-center gap-3 min-w-0">
-        <span className="flex h-9 w-9 items-center justify-center rounded-zo-md bg-white/10 shrink-0">
-          <Gem className="h-4 w-4 text-zo-gold" aria-hidden="true" />
+      <div className="flex items-center gap-2 min-w-0">
+        <Gem className="h-[18px] w-[18px] text-sky-400 shrink-0" strokeWidth={1.85} aria-hidden="true" />
+        <span className="text-[18px] font-bold leading-none zo-numeric text-white shrink-0">
+          {Number(diamondBalance || 0).toLocaleString()}
         </span>
-        <div className="min-w-0">
-          <div className="text-[11px] font-semibold uppercase tracking-wider text-white/65">
-            Virtual Diamonds
-          </div>
-          <div className="text-[20px] font-extrabold leading-tight zo-numeric text-white truncate">
-            {Number(diamondBalance || 0).toLocaleString()}
-          </div>
-        </div>
+        <span className="hidden min-[360px]:inline text-[12px] text-slate-400 truncate">Diamonds</span>
       </div>
 
       <Link
         to="/wallet"
-        className="min-h-[44px] px-3.5 inline-flex items-center gap-1.5 rounded-zo-md bg-white/10 hover:bg-white/15 text-white text-[12px] font-semibold transition-colors duration-zo-fast zo-focus-ring shrink-0 whitespace-nowrap"
+        className="min-h-[36px] px-2 inline-flex items-center gap-1 text-zo-gold hover:text-white text-[13px] font-semibold transition-colors duration-zo-fast zo-focus-ring shrink-0 whitespace-nowrap"
       >
-        <span>View Wallet</span>
+        <span>Wallet</span>
         <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
       </Link>
     </div>

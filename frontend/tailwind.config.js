@@ -5,7 +5,7 @@ export default {
     extend: {
       fontFamily: {
         sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'sans-serif'],
-        display: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+        display: ['Rajdhani', '"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
         gaming: ['Rajdhani', '"Plus Jakarta Sans"', 'sans-serif'],
       },
       colors: {
@@ -40,23 +40,23 @@ export default {
           overlay: 'var(--zo-overlay)',
           skeleton: 'var(--zo-skeleton)',
         },
-        /* Legacy tokens preserved for pre-Phase 2 pages */
+        /* Legacy tokens preserved for secondary pages */
         pv: {
-          bg: '#100019',
-          surface: '#190525',
-          headerStart: '#581A83',
-          headerEnd: '#28033E',
-          card: '#310C49',
-          cardHover: '#531483',
-          active: '#7515C4',
-          purple: '#8B20E8',
+          bg: '#101426',
+          surface: '#191B40',
+          headerStart: '#191B40',
+          headerEnd: '#101426',
+          card: '#191B40',
+          cardHover: '#30216B',
+          active: '#635BFF',
+          purple: '#635BFF',
           pink: '#FF1688',
           red: '#FF1838',
-          diamond: '#00BFFF',
-          green: '#65DC00',
-          gold: '#FFD700',
-          muted: '#C9B8D8',
-          border: '#63238C',
+          diamond: '#38BDF8',
+          green: '#FFC43D',
+          gold: '#FFC43D',
+          muted: '#A7ACC8',
+          border: '#262D55',
         },
       },
       spacing: {
@@ -78,10 +78,10 @@ export default {
         'zo-hero': '20px',
       },
       boxShadow: {
-        'zo-surface': '0 1px 2px rgba(16, 24, 40, 0.05)',
-        'zo-elevated': '0 4px 12px rgba(16, 24, 40, 0.08), 0 1px 3px rgba(16, 24, 40, 0.05)',
-        'zo-nav': '0 -2px 12px rgba(13, 25, 43, 0.08)',
-        'zo-modal': '0 20px 40px -12px rgba(13, 25, 43, 0.24)',
+        'zo-surface': '0 4px 14px rgba(6, 8, 22, 0.28)',
+        'zo-elevated': '0 10px 26px rgba(6, 8, 22, 0.42)',
+        'zo-nav': '0 -6px 24px rgba(6, 8, 22, 0.35)',
+        'zo-modal': '0 24px 48px -12px rgba(6, 8, 22, 0.65)',
       },
       transitionDuration: {
         'zo-fast': '120ms',

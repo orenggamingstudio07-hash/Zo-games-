@@ -4,11 +4,11 @@ import { Button } from './Button';
 
 const BADGE_VARIANTS = {
   neutral: 'bg-zo-surfaceMuted text-zo-textMuted border-zo-border',
-  primary: 'bg-zo-selected text-zo-primary border-zo-primary/20',
-  emerald: 'bg-zo-emeraldSoft text-zo-emerald border-zo-emerald/20',
-  gold: 'bg-zo-goldSoft text-[#8A6518] border-zo-gold/30',
-  error: 'bg-zo-errorSoft text-zo-error border-zo-error/20',
-  navy: 'bg-zo-navy text-white border-zo-navy',
+  primary: 'bg-zo-selected text-white border-zo-primary/40',
+  emerald: 'bg-zo-emeraldSoft text-zo-emerald border-zo-emerald/30',
+  gold: 'bg-zo-goldSoft text-zo-gold border-zo-gold/35',
+  error: 'bg-zo-errorSoft text-zo-error border-zo-error/30',
+  navy: 'bg-zo-navy text-white border-zo-border',
 };
 
 export function Badge({ variant = 'neutral', children, className = '' }) {

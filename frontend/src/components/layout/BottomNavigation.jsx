@@ -13,7 +13,7 @@ export function BottomNavigation() {
   return (
     <nav
       aria-label="Mobile navigation"
-      className="lg:hidden fixed inset-x-0 bottom-0 z-40 bg-zo-surface border-t border-zo-border shadow-zo-nav zo-safe-bottom"
+      className="lg:hidden fixed inset-x-0 bottom-0 z-40 bg-[#0B0E14]/[0.96] backdrop-blur-xl border-t border-white/[0.08] zo-safe-bottom"
     >
       <div className="grid grid-cols-5">
         {TABS.map((tab) => {
@@ -24,14 +24,24 @@ export function BottomNavigation() {
               to={tab.to}
               end={tab.end}
               className={({ isActive }) =>
-                `min-h-[56px] flex flex-col items-center justify-center gap-0.5 px-1 pt-1.5 pb-1 text-[11px] font-semibold transition-colors duration-zo-fast zo-focus-ring ${
-                  isActive ? 'text-zo-primary' : 'text-zo-textMuted hover:text-zo-text'
+                `relative min-h-[56px] flex flex-col items-center justify-center gap-1 px-1 pt-2 pb-1.5 text-[10.5px] font-medium transition-colors duration-zo-fast zo-focus-ring ${
+                  isActive ? 'text-white' : 'text-slate-400 hover:text-slate-200'
                 }`
               }
             >
               {({ isActive }) => (
                 <>
-                  <Icon className="h-5 w-5 shrink-0" strokeWidth={isActive ? 2.25 : 1.75} aria-hidden="true" />
+                  {isActive && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute top-0 left-1/2 -translate-x-1/2 h-[2px] w-7 rounded-full bg-zo-gold"
+                    />
+                  )}
+                  <Icon
+                    className={`h-[19px] w-[19px] shrink-0 ${isActive ? 'text-zo-gold' : ''}`}
+                    strokeWidth={isActive ? 2.1 : 1.65}
+                    aria-hidden="true"
+                  />
                   <span className="truncate max-w-full">{tab.label}</span>
                 </>
               )}

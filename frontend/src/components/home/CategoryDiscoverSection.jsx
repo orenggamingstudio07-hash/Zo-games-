@@ -1,31 +1,32 @@
 import { Link } from 'react-router-dom';
 import { Gamepad2 } from 'lucide-react';
 import { GameArtwork } from '../game/GameArtwork';
-import { CategoryChip, EmptyState, GameCardFoundation, SectionHeading, Skeleton } from '../ui';
-import { requestAppFullscreen } from '../unity/GameFullscreen';
-
-function formatCategory(cat) {
-  if (!cat) return '';
-  return cat.charAt(0).toUpperCase() + cat.slice(1).toLowerCase();
-}
+import { CategoryChip, EmptyState, SectionHeading, Skeleton } from '../ui';
 
 export function CategoryDiscoverSection({
   categories = [],
   selectedCat = 'ALL',
   onSelectCategory,
   games = [],
+  featuredCodes = [],
   loading = false,
 }) {
+  const featuredSet = new Set(featuredCodes);
+  const displayGames =
+    selectedCat === 'ALL' && games.length > 6
+      ? games.filter((g) => !featuredSet.has(g.gameCode)).slice(0, 8)
+      : games.slice(0, 8);
+
   return (
     <section aria-label="Discover games by category" className="zo-section">
-      <SectionHeading title="Discover Games" subtitle="Browse by genre" viewAllTo="/games" />
+      <SectionHeading title="Discover" viewAllTo="/games" />
 
       {categories.length > 0 && (
         <div className="zo-scroll-row pb-1" role="tablist" aria-label="Game categories">
           {categories.map((c) => (
             <CategoryChip
               key={c.code}
-              label={c.name}
+              label={c.name.replace(' Games', '')}
               active={selectedCat === c.code}
               onClick={() => onSelectCategory(c.code)}
             />
@@ -36,54 +37,34 @@ export function CategoryDiscoverSection({
       {loading ? (
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
           {[1, 2, 3, 4].map((i) => (
-            <div key={i} className="rounded-zo-lg bg-zo-surface border border-zo-border p-3 space-y-2.5">
-              <Skeleton className="w-full aspect-[4/3] rounded-zo-md" />
-              <Skeleton className="h-4 w-3/4 rounded-zo-sm" />
-              <Skeleton className="h-[44px] w-full rounded-zo-md" />
-            </div>
+            <Skeleton key={i} className="w-full aspect-[4/3] rounded-2xl" />
           ))}
         </div>
-      ) : games.length === 0 ? (
+      ) : displayGames.length === 0 ? (
         <EmptyState
           icon={<Gamepad2 className="h-6 w-6" />}
-          title="No Games in This Category"
-          description="Select another category or view the full game catalogue."
+          title="No Games Found"
           action={
             <Link
               to="/games"
-              className="min-h-[44px] px-4 inline-flex items-center justify-center rounded-zo-std border border-zo-border bg-zo-surface text-[13px] font-semibold text-zo-text hover:bg-zo-surfaceMuted zo-focus-ring"
+              className="min-h-[44px] px-4 inline-flex items-center justify-center rounded-xl border border-white/[0.08] bg-zo-surface text-[13px] font-semibold text-zo-text hover:bg-zo-surfaceMuted zo-focus-ring"
             >
-              Browse All Games
+              All Games
             </Link>
           }
         />
       ) : (
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
-          {games.slice(0, 8).map((g) => (
-            <GameCardFoundation
+          {displayGames.map((g) => (
+            <Link
               key={g.id || g.gameCode}
-              title={g.name}
-              category={
-                g.practiceModeOnly
-                  ? `${formatCategory(g.category)} • Practice`
-                  : formatCategory(g.category)
-              }
-              artwork={
-                <Link to={`/games/${g.slug}`} className="block h-full w-full">
-                  <GameArtwork gameCode={g.gameCode} name={g.name} preset="cover" />
-                </Link>
-              }
-              titleLinkTo={`/games/${g.slug}`}
-              action={
-                <Link
-                  to={`/play/${g.gameCode}`}
-                  onClick={() => requestAppFullscreen()}
-                  className="w-full min-h-[44px] inline-flex items-center justify-center rounded-zo-md border border-zo-border bg-zo-surface text-zo-text text-[13px] font-semibold hover:bg-zo-primary hover:text-white hover:border-zo-primary transition-colors duration-zo-fast zo-focus-ring"
-                >
-                  Play Now
-                </Link>
-              }
-            />
+              to={`/games/${g.slug}`}
+              aria-label={g.name}
+              className="group relative block aspect-[4/3] w-full rounded-2xl overflow-hidden bg-zo-surface shadow-sm hover:scale-[1.02] active:scale-[0.98] transition-transform duration-zo-fast zo-focus-ring"
+            >
+              <GameArtwork gameCode={g.gameCode} name={g.name} preset="cover" />
+              <span className="sr-only">{g.name}</span>
+            </Link>
           ))}
         </div>
       )}

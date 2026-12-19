@@ -4,16 +4,18 @@ import { Loader2 } from 'lucide-react';
 const VARIANT_CLASSES = {
   primary:
     'bg-zo-primary text-white hover:bg-zo-primaryHover active:bg-zo-primaryPressed shadow-zo-surface',
+  cta:
+    'bg-zo-gold text-[#101426] hover:brightness-105 active:brightness-95 shadow-zo-surface font-bold',
   secondary:
-    'bg-zo-navy text-white hover:bg-zo-navySoft active:opacity-95 shadow-zo-surface',
+    'bg-zo-surfaceMuted text-zo-text border border-zo-border hover:border-zo-primary/50',
   outline:
-    'bg-zo-surface text-zo-text border border-zo-border hover:bg-zo-surfaceMuted hover:border-zo-borderStrong active:bg-zo-selected',
+    'bg-zo-surface text-zo-text border border-zo-border hover:bg-zo-surfaceMuted hover:border-zo-borderStrong',
   ghost:
-    'bg-transparent text-zo-text hover:bg-zo-surfaceMuted active:bg-zo-selected',
+    'bg-transparent text-zo-text hover:bg-zo-surfaceMuted',
   destructive:
-    'bg-zo-error text-white hover:brightness-95 active:brightness-90 shadow-zo-surface',
+    'bg-zo-error text-white hover:brightness-95 shadow-zo-surface',
   emerald:
-    'bg-zo-emerald text-white hover:brightness-95 active:brightness-90 shadow-zo-surface',
+    'bg-zo-emerald text-white hover:brightness-95 shadow-zo-surface',
 };
 
 const SIZE_CLASSES = {
@@ -23,9 +25,6 @@ const SIZE_CLASSES = {
   icon: 'h-[44px] w-[44px] min-h-[44px] min-w-[44px] p-0 rounded-zo-std',
 };
 
-/**
- * Standardized ZO Fusion button primitive with WCAG-compliant 44px minimum touch target.
- */
 export const Button = forwardRef(function Button(
   {
     variant = 'primary',
@@ -52,7 +51,7 @@ export const Button = forwardRef(function Button(
       type={type}
       disabled={isDisabled}
       aria-busy={loading || undefined}
-      className={`inline-flex items-center justify-center font-sans font-semibold select-none transition-colors duration-zo-fast ease-zo-ease zo-focus-ring ${sizeCls} ${variantCls} ${
+      className={`inline-flex items-center justify-center font-sans font-semibold select-none transition-all duration-zo-fast ease-zo-ease active:scale-[0.98] zo-focus-ring ${sizeCls} ${variantCls} ${
         fullWidth ? 'w-full' : ''
       } ${className}`}
       {...props}

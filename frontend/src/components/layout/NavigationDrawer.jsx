@@ -21,16 +21,16 @@ const PRIMARY_ITEMS = [
   { to: '/', label: 'Home', icon: Home },
   { to: '/games', label: 'All Games', icon: Gamepad2 },
   { to: '/tournaments', label: 'Tournaments', icon: Trophy },
-  { to: '/wallet', label: 'Virtual Wallet', icon: Wallet, auth: true },
-  { to: '/profile', label: 'Profile', icon: User, auth: true },
+  { to: '/wallet', label: 'Virtual Wallet', icon: Wallet },
+  { to: '/profile', label: 'Profile', icon: User },
 ];
 
 const SECONDARY_ITEMS = [
-  { to: '/rewards', label: 'Rewards', icon: Gift, auth: true, note: 'Legacy' },
+  { to: '/rewards', label: 'Rewards', icon: Gift, note: 'Legacy' },
   { to: '/leaderboard', label: 'Leaderboards', icon: Trophy, note: 'Basic' },
-  { to: '/friends', label: 'Friends', icon: Users, auth: true, note: 'Basic' },
-  { to: '/chat', label: 'Chat', icon: MessageSquare, auth: true },
-  { to: '/notifications', label: 'Notifications', icon: Bell, auth: true },
+  { to: '/friends', label: 'Friends', icon: Users, note: 'Basic' },
+  { to: '/chat', label: 'Chat', icon: MessageSquare },
+  { to: '/notifications', label: 'Notifications', icon: Bell },
   { to: '/support', label: 'Help & Support', icon: HelpCircle, note: 'Static' },
 ];
 
@@ -39,7 +39,6 @@ export function NavigationDrawer({ open, onClose, user, onLogout, returnFocusRef
   const location = useLocation();
   const prevPathRef = useRef(location.pathname);
 
-  // Close drawer automatically on route navigation
   useEffect(() => {
     if (prevPathRef.current !== location.pathname) {
       prevPathRef.current = location.pathname;
@@ -47,7 +46,6 @@ export function NavigationDrawer({ open, onClose, user, onLogout, returnFocusRef
     }
   }, [location.pathname, open, onClose]);
 
-  // Escape key, focus management & scroll lock
   useEffect(() => {
     if (!open) return;
     const prevOverflow = document.body.style.overflow;
@@ -78,12 +76,12 @@ export function NavigationDrawer({ open, onClose, user, onLogout, returnFocusRef
         aria-current={active ? 'page' : undefined}
         className={`min-h-[44px] px-3 py-2 rounded-zo-std flex items-center justify-between gap-2 text-[14px] font-medium transition-colors duration-zo-fast zo-focus-ring ${
           active
-            ? 'bg-zo-selected text-zo-primary font-semibold'
-            : 'text-zo-text hover:bg-zo-surfaceMuted'
+            ? 'bg-zo-surfaceMuted text-white border border-zo-primary/40 font-semibold'
+            : 'text-zo-textMuted hover:text-zo-text hover:bg-zo-surface'
         }`}
       >
         <span className="flex items-center gap-3 min-w-0">
-          <Icon className={`h-4 w-4 shrink-0 ${active ? 'text-zo-primary' : 'text-zo-textMuted'}`} aria-hidden="true" />
+          <Icon className={`h-4 w-4 shrink-0 ${active ? 'text-zo-gold' : 'text-zo-textMuted'}`} aria-hidden="true" />
           <span className="truncate">{item.label}</span>
         </span>
         {item.note && <Badge variant="neutral">{item.note}</Badge>}
@@ -100,17 +98,19 @@ export function NavigationDrawer({ open, onClose, user, onLogout, returnFocusRef
       onClick={onClose}
     >
       <aside
-        className="h-full w-[84%] max-w-[320px] bg-zo-surface text-zo-text border-r border-zo-border shadow-zo-modal flex flex-col"
+        className="h-full w-[84%] max-w-[320px] bg-zo-bg text-zo-text border-r border-zo-border shadow-zo-modal flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Drawer Header */}
-        <div className="bg-zo-navy text-white px-4 py-4 flex items-center justify-between gap-3 shrink-0">
+        <div
+          className="px-4 py-4 flex items-center justify-between gap-3 shrink-0 border-b border-zo-border"
+          style={{ background: 'linear-gradient(135deg, #191B40 0%, #30216B 100%)' }}
+        >
           <div className="flex items-center gap-3 min-w-0">
-            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-zo-primary text-white text-[15px] font-bold shrink-0">
+            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-zo-primary text-white text-[15px] font-bold border border-white/20 shrink-0">
               {user ? (user.displayName || user.username || 'P')[0].toUpperCase() : 'G'}
             </span>
             <div className="min-w-0">
-              <div className="text-[14px] font-bold truncate">
+              <div className="text-[14px] font-bold text-white truncate">
                 {user ? user.displayName || user.username : 'Guest Player'}
               </div>
               <div className="text-[12px] text-white/70 truncate zo-numeric">
@@ -130,7 +130,6 @@ export function NavigationDrawer({ open, onClose, user, onLogout, returnFocusRef
           </button>
         </div>
 
-        {/* Scrollable Navigation Links */}
         <div className="flex-1 overflow-y-auto p-3 space-y-4">
           <div className="space-y-1">
             <div className="px-3 py-1 zo-label text-zo-textMuted">Platform</div>
@@ -143,8 +142,7 @@ export function NavigationDrawer({ open, onClose, user, onLogout, returnFocusRef
           </div>
         </div>
 
-        {/* Sticky Footer Auth Action */}
-        <div className="shrink-0 border-t border-zo-border p-3 zo-safe-bottom bg-zo-surface">
+        <div className="shrink-0 border-t border-zo-border p-3 zo-safe-bottom bg-zo-bg">
           {user ? (
             <button
               type="button"
@@ -152,7 +150,7 @@ export function NavigationDrawer({ open, onClose, user, onLogout, returnFocusRef
                 onClose();
                 onLogout();
               }}
-              className="w-full min-h-[44px] px-3.5 rounded-zo-std flex items-center justify-center gap-2 bg-zo-errorSoft text-zo-error text-[14px] font-semibold hover:brightness-95 zo-focus-ring"
+              className="w-full min-h-[44px] px-3.5 rounded-zo-std flex items-center justify-center gap-2 bg-zo-errorSoft text-zo-error text-[14px] font-semibold hover:brightness-110 zo-focus-ring"
             >
               <LogOut className="h-4 w-4" aria-hidden="true" />
               <span>Sign Out</span>

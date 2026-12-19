@@ -1,45 +1,24 @@
 import { Link } from 'react-router-dom';
 import { GameArtwork } from '../game/GameArtwork';
-import { GameCardFoundation, SectionHeading } from '../ui';
-import { requestAppFullscreen } from '../unity/GameFullscreen';
-
-function formatCategory(cat) {
-  if (!cat) return '';
-  return cat.charAt(0).toUpperCase() + cat.slice(1).toLowerCase();
-}
+import { SectionHeading } from '../ui';
 
 export function FeaturedGamesSection({ games = [] }) {
   if (!games.length) return null;
 
   return (
     <section aria-label="Featured games" className="zo-section">
-      <SectionHeading title="Featured Games" subtitle="Instant browser play" viewAllTo="/games" />
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
+      <SectionHeading title="Featured Games" viewAllTo="/games" />
+      <div className="zo-scroll-row pb-1">
         {games.slice(0, 6).map((g) => (
-          <GameCardFoundation
+          <Link
             key={g.id || g.gameCode}
-            title={g.name}
-            category={
-              g.practiceModeOnly
-                ? `${formatCategory(g.category)} • Practice`
-                : formatCategory(g.category)
-            }
-            artwork={
-              <Link to={`/games/${g.slug}`} className="block h-full w-full">
-                <GameArtwork gameCode={g.gameCode} name={g.name} preset="cover" />
-              </Link>
-            }
-            titleLinkTo={`/games/${g.slug}`}
-            action={
-              <Link
-                to={`/play/${g.gameCode}`}
-                onClick={() => requestAppFullscreen()}
-                className="w-full min-h-[44px] inline-flex items-center justify-center rounded-zo-md bg-zo-primary text-white text-[13px] font-semibold hover:bg-zo-primaryHover transition-colors duration-zo-fast zo-focus-ring"
-              >
-                Play
-              </Link>
-            }
-          />
+            to={`/games/${g.slug}`}
+            aria-label={g.name}
+            className="group relative shrink-0 w-[68%] sm:w-[240px] lg:w-[260px] aspect-[16/10] rounded-2xl overflow-hidden bg-zo-surface shadow-lg hover:scale-[1.02] active:scale-[0.98] transition-transform duration-zo-fast zo-focus-ring"
+          >
+            <GameArtwork gameCode={g.gameCode} name={g.name} preset="cover" />
+            <span className="sr-only">{g.name}</span>
+          </Link>
         ))}
       </div>
     </section>

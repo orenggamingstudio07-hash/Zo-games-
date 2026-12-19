@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
-import { Calendar, Trophy } from 'lucide-react';
-import { EmptyState, SectionHeading, TournamentInfoCard } from '../ui';
+import { ChevronRight, Trophy } from 'lucide-react';
+import { EmptyState, SectionHeading } from '../ui';
 
 const GAME_LABELS = {
   LUDO: 'Ludo',
@@ -8,82 +8,41 @@ const GAME_LABELS = {
   BUBBLE_SHOOTER: 'Bubble Shooter',
   TIC_TAC_TOE: 'Tic Tac Toe',
   MEMORY_MATCH: 'Memory Match',
-  SUBWAY_SURF: 'Subway Surf',
-  LUDO_ONLINE: 'Ludo Online',
-  MONSTER_SURVIVAL: 'Monster Survival',
-  FLY_FOR_FUN: 'Fly For Fun',
-  ROAD_CROSS_ULTRA: 'Road Cross Ultra',
-  CAREER_RUSH: 'Carom Billiards',
-  FRUIT_NINJA: 'Fruit Ninja',
-  BALLOON_POPPING: 'Balloon Popping',
-  ZODIAC_RUNNER: 'Zodiac Runner',
-  LOTTERY_NUMBERS: 'Lottery Numbers',
 };
-
-function formatStatus(status) {
-  if (!status) return 'Open';
-  if (status === 'REGISTRATION_OPEN') return 'Registration Open';
-  return status
-    .split('_')
-    .map((w) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())
-    .join(' ');
-}
-
-function formatEventDate(iso) {
-  if (!iso) return 'Schedule TBA';
-  try {
-    return new Intl.DateTimeFormat('en-IN', {
-      month: 'short',
-      day: 'numeric',
-      hour: '2-digit',
-      minute: '2-digit',
-    }).format(new Date(iso));
-  } catch {
-    return 'Upcoming';
-  }
-}
 
 export function TournamentSection({ tournaments = [] }) {
   return (
     <section aria-label="Available tournaments" className="zo-section">
-      <SectionHeading
-        title="Competitive Events"
-        subtitle="Virtual-diamond community tournaments"
-        viewAllTo="/tournaments"
-      />
+      <SectionHeading title="Events" viewAllTo="/tournaments" />
 
       {!tournaments.length ? (
-        <EmptyState
-          icon={<Trophy className="h-6 w-6" />}
-          title="No Active Tournaments"
-          description="Check back soon for upcoming community events."
-        />
+        <EmptyState icon={<Trophy className="h-6 w-6" />} title="No Active Events" />
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
+        <div className="divide-y divide-white/[0.06]">
           {tournaments.slice(0, 3).map((t) => (
-            <TournamentInfoCard
+            <Link
               key={t.id}
-              title={t.name}
-              gameCode={GAME_LABELS[t.gameCode] || t.gameCode?.replace(/_/g, ' ')}
-              status={formatStatus(t.status)}
-              rewardPoolDiamonds={t.rewardPoolDiamonds}
-              registeredPlayers={t.registeredPlayers}
-              maxPlayers={t.maxPlayers}
-              action={
-                <div className="flex items-center justify-between gap-2 pt-1">
-                  <span className="inline-flex items-center gap-1.5 text-[12px] text-zo-textMuted truncate">
-                    <Calendar className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                    <span className="truncate">{formatEventDate(t.startDate)}</span>
-                  </span>
-                  <Link
-                    to="/tournaments"
-                    className="min-h-[44px] px-4 inline-flex items-center justify-center rounded-zo-md bg-zo-navy text-white text-[13px] font-semibold hover:bg-zo-navySoft transition-colors duration-zo-fast zo-focus-ring shrink-0"
-                  >
-                    View
-                  </Link>
+              to="/tournaments"
+              className="min-h-[60px] px-1 py-3 flex items-center justify-between gap-3 hover:opacity-85 transition-opacity duration-zo-fast zo-focus-ring"
+            >
+              <div className="flex items-center gap-3 min-w-0">
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white/[0.05] shrink-0">
+                  <Trophy className="h-4 w-4 text-zo-gold" aria-hidden="true" />
+                </span>
+                <div className="min-w-0">
+                  <div className="text-[14px] font-semibold text-zo-text truncate">
+                    {(t.name || '').replace(/^PlayVerse\s+/i, 'ZO ')}
+                  </div>
+                  <div className="text-[12px] text-zo-textMuted truncate">
+                    {GAME_LABELS[t.gameCode] || t.gameCode} ·{' '}
+                    <span className="text-zo-gold font-medium zo-numeric">
+                      {Number(t.rewardPoolDiamonds || 0).toLocaleString()} Diamonds
+                    </span>
+                  </div>
                 </div>
-              }
-            />
+              </div>
+              <ChevronRight className="h-4 w-4 text-zo-textMuted shrink-0" aria-hidden="true" />
+            </Link>
           ))}
         </div>
       )}

@@ -2,13 +2,10 @@ import { useCallback, useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { api, getApiError } from '../services/api';
 import { MainLayout } from '../components/layout/MainLayout';
-import { WalletPreview } from '../components/layout/WalletPreview';
 import { HeroCarousel } from '../components/home/HeroCarousel';
-import { QuickAccess } from '../components/home/QuickAccess';
 import { ContinuePlaying } from '../components/home/ContinuePlaying';
-import { FeaturedGamesSection } from '../components/home/FeaturedGamesSection';
+import { BentoGameShowcase } from '../components/home/BentoGameShowcase';
 import { TournamentSection } from '../components/home/TournamentSection';
-import { CategoryDiscoverSection } from '../components/home/CategoryDiscoverSection';
 import { ErrorState, Skeleton } from '../components/ui';
 
 export function HomePage() {
@@ -19,7 +16,7 @@ export function HomePage() {
   const [catGames, setCatGames] = useState([]);
   const [catLoading, setCatLoading] = useState(false);
   const [recentSessions, setRecentSessions] = useState([]);
-  const { token, diamondBalance } = useSelector((s) => s.auth);
+  const { token } = useSelector((s) => s.auth);
 
   const loadHome = useCallback(() => {
     setLoading(true);
@@ -46,7 +43,7 @@ export function HomePage() {
       return;
     }
     api.get('/game-sessions/history')
-      .then((res) => setRecentSessions((res.data?.data || []).slice(0, 4)))
+      .then((res) => setRecentSessions((res.data?.data || []).slice(0, 6)))
       .catch(() => setRecentSessions([]));
   }, [token]);
 
@@ -66,13 +63,17 @@ export function HomePage() {
   if (loading) {
     return (
       <MainLayout>
-        <div className="space-y-5 lg:space-y-6">
-          <Skeleton className="h-[212px] min-[360px]:h-[228px] sm:h-[272px] lg:h-[320px] w-full rounded-zo-lg sm:rounded-zo-hero" />
-          <Skeleton className="h-[60px] w-full rounded-zo-std" />
-          <Skeleton className="h-[64px] w-full rounded-zo-std" />
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div className="space-y-4 lg:space-y-6">
+          <Skeleton className="aspect-[4/3] lg:aspect-[3/1] w-full rounded-2xl lg:rounded-3xl" />
+          <div className="flex gap-2">
             {[1, 2, 3, 4].map((i) => (
-              <Skeleton key={i} className="aspect-[4/3] w-full rounded-zo-lg" />
+              <Skeleton key={i} className="h-9 w-20 rounded-full" />
+            ))}
+          </div>
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3.5">
+            <Skeleton className="col-span-2 lg:row-span-2 aspect-[16/10] lg:aspect-auto lg:h-full rounded-2xl" />
+            {[1, 2, 3, 4].map((i) => (
+              <Skeleton key={i} className="aspect-[4/3] w-full rounded-2xl" />
             ))}
           </div>
         </div>
@@ -90,26 +91,21 @@ export function HomePage() {
 
   return (
     <MainLayout>
-      <div className="space-y-6 lg:space-y-8">
+      <div className="min-w-0 w-full space-y-5 lg:space-y-7">
         <HeroCarousel banners={home?.banners || []} />
-
-        <WalletPreview authenticated={Boolean(token)} diamondBalance={diamondBalance} />
-
-        <QuickAccess />
 
         <ContinuePlaying sessions={recentSessions} />
 
-        <FeaturedGamesSection games={home?.topGames || []} />
-
-        <TournamentSection tournaments={home?.tournaments || []} />
-
-        <CategoryDiscoverSection
+        <BentoGameShowcase
           categories={home?.categories || []}
           selectedCat={selectedCat}
           onSelectCategory={handleCategory}
           games={catGames}
+          firstBannerPath={home?.banners?.[0]?.redirectPath || ''}
           loading={catLoading}
         />
+
+        <TournamentSection tournaments={home?.tournaments || []} />
       </div>
     </MainLayout>
   );

@@ -1,9 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ChevronRight, Gem, Trophy } from 'lucide-react';
 
-/**
- * Base surface card for ZO Fusion.
- */
 export function Card({
   elevated = false,
   padding = 'p-4',
@@ -23,9 +20,6 @@ export function Card({
   );
 }
 
-/**
- * Game card foundation reserving artwork space and displaying restrained metadata.
- */
 export function GameCardFoundation({
   title,
   titleLinkTo,
@@ -37,47 +31,44 @@ export function GameCardFoundation({
   className = '',
 }) {
   return (
-    <Card
-      padding="p-0"
-      className={`h-full flex flex-col overflow-hidden transition-shadow duration-zo-std ease-zo-ease hover:shadow-zo-elevated ${className}`}
+    <div
+      className={`group h-full flex flex-col rounded-2xl bg-zo-surface border border-white/[0.08] overflow-hidden hover:border-white/[0.18] transition-all duration-zo-std ease-zo-ease ${className}`}
     >
       <div className="relative w-full aspect-[4/3] bg-zo-surfaceMuted overflow-hidden shrink-0">
         {artwork}
         {badge && (
-          <span className="absolute top-2.5 left-2.5 rounded-full bg-zo-navy px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-white shadow-sm">
+          <span className="absolute top-2 left-2 rounded-md bg-[#101426]/80 backdrop-blur-sm px-2 py-0.5 text-[10px] font-medium text-zo-textMuted">
             {badge}
           </span>
         )}
       </div>
-      <div className="p-3 flex-1 flex flex-col justify-between gap-2.5">
-        <div className="min-w-0">
+
+      <div className="px-3 py-2.5 flex items-center justify-between gap-2 flex-1">
+        <div className="min-w-0 flex-1">
           {titleLinkTo ? (
-            <Link to={titleLinkTo} className="block zo-card-title text-zo-text hover:text-zo-primary truncate transition-colors duration-zo-fast">
+            <Link to={titleLinkTo} className="block zo-card-title text-zo-text hover:text-zo-gold truncate transition-colors duration-zo-fast">
               {title}
             </Link>
           ) : (
             <h3 className="zo-card-title text-zo-text truncate">{title}</h3>
           )}
-          {category && <p className="zo-caption text-zo-textMuted truncate mt-0.5">{category}</p>}
+          {category && <p className="text-[11px] font-medium text-zo-textMuted truncate mt-0.5">{category}</p>}
         </div>
-        {action && <div className="mt-auto">{action}</div>}
+        {action && <div className="shrink-0">{action}</div>}
         {!action && onClick && (
           <button
             type="button"
             onClick={onClick}
-            className="mt-auto w-full min-h-[44px] rounded-zo-md bg-zo-primary text-white text-[13px] font-semibold hover:bg-zo-primaryHover transition-colors duration-zo-fast zo-focus-ring"
+            className="shrink-0 min-h-[44px] px-3 rounded-zo-md bg-zo-gold text-[#101426] text-[12px] font-bold hover:brightness-105 active:scale-95 transition-all duration-zo-fast zo-focus-ring"
           >
             Play
           </button>
         )}
       </div>
-    </Card>
+    </div>
   );
 }
 
-/**
- * Virtual diamond wallet summary card foundation (no INR or real-money claims).
- */
 export function WalletSummaryCard({
   diamondBalance = 0,
   label = 'Virtual Diamond Balance',
@@ -87,7 +78,8 @@ export function WalletSummaryCard({
 }) {
   return (
     <div
-      className={`min-w-0 rounded-zo-lg bg-zo-navy text-white p-4 sm:p-5 shadow-zo-elevated flex items-center justify-between gap-4 ${className}`}
+      className={`min-w-0 rounded-zo-lg text-white p-4 sm:p-5 border border-zo-primary/30 shadow-zo-surface flex items-center justify-between gap-4 ${className}`}
+      style={{ background: 'linear-gradient(135deg, #1E1B52 0%, #30216B 65%, #412C8E 100%)' }}
     >
       <div className="min-w-0 space-y-1">
         <div className="zo-label text-white/70">{label}</div>
@@ -97,16 +89,13 @@ export function WalletSummaryCard({
             {Number(diamondBalance || 0).toLocaleString()}
           </span>
         </div>
-        <p className="zo-caption text-white/65 truncate">{sublabel}</p>
+        <p className="zo-caption text-white/70 truncate">{sublabel}</p>
       </div>
       {action && <div className="shrink-0">{action}</div>}
     </div>
   );
 }
 
-/**
- * Tournament information card foundation.
- */
 export function TournamentInfoCard({
   title,
   gameCode,
@@ -120,9 +109,14 @@ export function TournamentInfoCard({
   return (
     <Card className={`space-y-3 ${className}`}>
       <div className="flex items-start justify-between gap-2">
-        <div className="min-w-0">
-          <div className="zo-caption text-zo-primary font-semibold truncate">{gameCode}</div>
-          <h3 className="zo-card-title text-zo-text line-clamp-2 mt-0.5">{title}</h3>
+        <div className="min-w-0 flex items-start gap-2.5">
+          <span className="flex h-9 w-9 items-center justify-center rounded-zo-md bg-zo-goldSoft border border-zo-gold/25 shrink-0 mt-0.5">
+            <Trophy className="h-4 w-4 text-zo-gold" aria-hidden="true" />
+          </span>
+          <div className="min-w-0">
+            <div className="zo-caption text-zo-primary font-semibold truncate">{gameCode}</div>
+            <h3 className="zo-card-title text-zo-text line-clamp-2 mt-0.5">{title}</h3>
+          </div>
         </div>
         {status && (
           <span className="shrink-0 rounded-full bg-zo-emeraldSoft text-zo-emerald px-2.5 py-1 text-[11px] font-semibold">
@@ -131,8 +125,7 @@ export function TournamentInfoCard({
         )}
       </div>
       <div className="flex items-center justify-between text-[13px] text-zo-textMuted border-t border-zo-border pt-2.5">
-        <span className="inline-flex items-center gap-1.5 font-medium text-zo-text zo-numeric">
-          <Trophy className="h-4 w-4 text-zo-gold shrink-0" aria-hidden="true" />
+        <span className="inline-flex items-center gap-1.5 font-semibold text-zo-gold zo-numeric">
           {Number(rewardPoolDiamonds || 0).toLocaleString()} Diamonds
         </span>
         {typeof registeredPlayers === 'number' && typeof maxPlayers === 'number' && (
@@ -146,9 +139,6 @@ export function TournamentInfoCard({
   );
 }
 
-/**
- * Standardized list row with 44px minimum height.
- */
 export function ListItem({ title, subtitle, leading, trailing, onClick, className = '' }) {
   const Tag = onClick ? 'button' : 'div';
   return (
@@ -174,9 +164,6 @@ export function ListItem({ title, subtitle, leading, trailing, onClick, classNam
   );
 }
 
-/**
- * Compact numeric statistics card.
- */
 export function StatCard({ label, value, tone = 'default', className = '' }) {
   const toneCls =
     tone === 'emerald'

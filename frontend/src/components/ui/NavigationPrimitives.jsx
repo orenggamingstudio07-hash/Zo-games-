@@ -42,10 +42,10 @@ export function CategoryChip({ label, active = false, onClick, className = '' })
       type="button"
       onClick={onClick}
       aria-pressed={active}
-      className={`shrink-0 min-h-[44px] px-4 py-2 rounded-full text-[13px] font-semibold border transition-colors duration-zo-fast zo-focus-ring ${
+      className={`shrink-0 min-h-[38px] px-4 py-1.5 rounded-full text-[13px] font-medium transition-all duration-zo-fast active:scale-95 zo-focus-ring ${
         active
-          ? 'bg-zo-primary text-white border-zo-primary'
-          : 'bg-zo-surface text-zo-textMuted border-zo-border hover:text-zo-text hover:border-zo-borderStrong'
+          ? 'bg-white text-[#0B0E14] font-semibold'
+          : 'bg-white/[0.06] text-slate-300 hover:text-white hover:bg-white/[0.11]'
       } ${className}`}
     >
       {label}
@@ -70,17 +70,20 @@ export function TabItem({ label, active = false, onClick, className = '' }) {
   );
 }
 
-export function SectionHeading({ title, subtitle, viewAllTo, viewAllLabel = 'View All', onViewAll, className = '' }) {
+export function SectionHeading({ title, icon, subtitle, viewAllTo, viewAllLabel = 'View All', onViewAll, className = '' }) {
   return (
-    <div className={`flex items-end justify-between gap-3 ${className}`}>
-      <div className="min-w-0">
-        <h2 className="zo-section-title text-zo-text truncate">{title}</h2>
-        {subtitle && <p className="zo-secondary text-zo-textMuted truncate mt-0.5">{subtitle}</p>}
+    <div className={`flex items-center justify-between gap-3 ${className}`}>
+      <div className="min-w-0 flex items-center gap-1.5">
+        {icon && <span className="shrink-0">{icon}</span>}
+        <div className="min-w-0">
+          <h2 className="zo-section-title text-zo-text truncate">{title}</h2>
+          {subtitle && <p className="zo-secondary text-zo-textMuted truncate mt-0.5">{subtitle}</p>}
+        </div>
       </div>
       {viewAllTo && (
         <Link
           to={viewAllTo}
-          className="shrink-0 min-h-[44px] inline-flex items-center gap-1 text-[13px] font-semibold text-zo-primary hover:text-zo-primaryHover zo-focus-ring rounded-zo-md px-2"
+          className="shrink-0 min-h-[38px] inline-flex items-center gap-1 text-[12.5px] font-medium text-slate-400 hover:text-white transition-colors zo-focus-ring rounded-lg px-1"
         >
           <span>{viewAllLabel}</span>
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -90,7 +93,7 @@ export function SectionHeading({ title, subtitle, viewAllTo, viewAllLabel = 'Vie
         <button
           type="button"
           onClick={onViewAll}
-          className="shrink-0 min-h-[44px] inline-flex items-center gap-1 text-[13px] font-semibold text-zo-primary hover:text-zo-primaryHover zo-focus-ring rounded-zo-md px-2"
+          className="shrink-0 min-h-[38px] inline-flex items-center gap-1 text-[12.5px] font-medium text-slate-400 hover:text-white transition-colors zo-focus-ring rounded-lg px-1"
         >
           <span>{viewAllLabel}</span>
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
