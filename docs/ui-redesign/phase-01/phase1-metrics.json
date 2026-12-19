@@ -1,0 +1,375 @@
+{
+  "designSystemViewports": [
+    {
+      "name": "320x568",
+      "width": 320,
+      "height": 568,
+      "group": "mobile",
+      "scrollWidth": 474,
+      "innerWidth": 320,
+      "overflow": true,
+      "smallTargetsCount": 0,
+      "interactiveCount": 41,
+      "fontLoaded": true,
+      "consoleErrorsCount": 1
+    },
+    {
+      "name": "360x800",
+      "width": 360,
+      "height": 800,
+      "group": "mobile",
+      "scrollWidth": 478,
+      "innerWidth": 360,
+      "overflow": true,
+      "smallTargetsCount": 0,
+      "interactiveCount": 41,
+      "fontLoaded": true,
+      "consoleErrorsCount": 1
+    },
+    {
+      "name": "375x812",
+      "width": 375,
+      "height": 812,
+      "group": "mobile",
+      "scrollWidth": 478,
+      "innerWidth": 375,
+      "overflow": true,
+      "smallTargetsCount": 0,
+      "interactiveCount": 41,
+      "fontLoaded": true,
+      "consoleErrorsCount": 1
+    },
+    {
+      "name": "390x844",
+      "width": 390,
+      "height": 844,
+      "group": "mobile",
+      "scrollWidth": 478,
+      "innerWidth": 390,
+      "overflow": true,
+      "smallTargetsCount": 0,
+      "interactiveCount": 41,
+      "fontLoaded": true,
+      "consoleErrorsCount": 1
+    },
+    {
+      "name": "393x852",
+      "width": 393,
+      "height": 852,
+      "group": "mobile",
+      "scrollWidth": 478,
+      "innerWidth": 393,
+      "overflow": true,
+      "smallTargetsCount": 0,
+      "interactiveCount": 41,
+      "fontLoaded": true,
+      "consoleErrorsCount": 1
+    },
+    {
+      "name": "412x915",
+      "width": 412,
+      "height": 915,
+      "group": "mobile",
+      "scrollWidth": 478,
+      "innerWidth": 412,
+      "overflow": true,
+      "smallTargetsCount": 0,
+      "interactiveCount": 41,
+      "fontLoaded": true,
+      "consoleErrorsCount": 1
+    },
+    {
+      "name": "430x932",
+      "width": 430,
+      "height": 932,
+      "group": "mobile",
+      "scrollWidth": 478,
+      "innerWidth": 430,
+      "overflow": true,
+      "smallTargetsCount": 0,
+      "interactiveCount": 41,
+      "fontLoaded": true,
+      "consoleErrorsCount": 1
+    },
+    {
+      "name": "768x1024",
+      "width": 768,
+      "height": 1024,
+      "group": "tablet",
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "overflow": false,
+      "smallTargetsCount": 0,
+      "interactiveCount": 41,
+      "fontLoaded": true,
+      "consoleErrorsCount": 1
+    },
+    {
+      "name": "1024x768",
+      "width": 1024,
+      "height": 768,
+      "group": "tablet",
+      "scrollWidth": 1024,
+      "innerWidth": 1024,
+      "overflow": false,
+      "smallTargetsCount": 0,
+      "interactiveCount": 41,
+      "fontLoaded": true,
+      "consoleErrorsCount": 1
+    },
+    {
+      "name": "1440x900",
+      "width": 1440,
+      "height": 900,
+      "group": "desktop",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "overflow": false,
+      "smallTargetsCount": 0,
+      "interactiveCount": 41,
+      "fontLoaded": true,
+      "consoleErrorsCount": 1
+    },
+    {
+      "name": "1920x1080",
+      "width": 1920,
+      "height": 1080,
+      "group": "desktop",
+      "scrollWidth": 1920,
+      "innerWidth": 1920,
+      "overflow": false,
+      "smallTargetsCount": 0,
+      "interactiveCount": 41,
+      "fontLoaded": true,
+      "consoleErrorsCount": 1
+    }
+  ],
+  "existingPages": [
+    {
+      "route": "/",
+      "group": "mobile",
+      "overflow": false
+    },
+    {
+      "route": "/login",
+      "group": "mobile",
+      "overflow": false
+    },
+    {
+      "route": "/games",
+      "group": "mobile",
+      "overflow": false
+    },
+    {
+      "route": "/",
+      "group": "tablet",
+      "overflow": false
+    },
+    {
+      "route": "/login",
+      "group": "tablet",
+      "overflow": false
+    },
+    {
+      "route": "/games",
+      "group": "tablet",
+      "overflow": false
+    },
+    {
+      "route": "/",
+      "group": "desktop",
+      "overflow": false
+    },
+    {
+      "route": "/login",
+      "group": "desktop",
+      "overflow": false
+    },
+    {
+      "route": "/games",
+      "group": "desktop",
+      "overflow": false
+    }
+  ],
+  "smokeTests": {
+    "authLogin": true,
+    "walletPage": true
+  },
+  "games": [
+    {
+      "code": "TIC_TAC_TOE",
+      "type": "REACT",
+      "elapsedMs": 747,
+      "hasIframe": false,
+      "hasErrorText": false,
+      "standaloneMode": false,
+      "overflow": false,
+      "consoleErrorsCount": 0
+    },
+    {
+      "code": "MEMORY_MATCH",
+      "type": "REACT",
+      "elapsedMs": 688,
+      "hasIframe": false,
+      "hasErrorText": false,
+      "standaloneMode": false,
+      "overflow": false,
+      "consoleErrorsCount": 0
+    },
+    {
+      "code": "SNAKES_AND_LADDERS",
+      "type": "REACT",
+      "elapsedMs": 684,
+      "hasIframe": false,
+      "hasErrorText": false,
+      "standaloneMode": false,
+      "overflow": false,
+      "consoleErrorsCount": 0
+    },
+    {
+      "code": "LUDO",
+      "type": "REACT",
+      "elapsedMs": 687,
+      "hasIframe": false,
+      "hasErrorText": false,
+      "standaloneMode": false,
+      "overflow": false,
+      "consoleErrorsCount": 0
+    },
+    {
+      "code": "BUBBLE_SHOOTER",
+      "type": "REACT",
+      "elapsedMs": 674,
+      "hasIframe": false,
+      "hasErrorText": false,
+      "standaloneMode": false,
+      "overflow": false,
+      "consoleErrorsCount": 0
+    },
+    {
+      "code": "SUBWAY_SURF",
+      "type": "UNITY_WEBGL",
+      "elapsedMs": 1897,
+      "hasIframe": true,
+      "hasErrorText": false,
+      "standaloneMode": true,
+      "overflow": false,
+      "consoleErrorsCount": 0
+    },
+    {
+      "code": "LUDO_ONLINE",
+      "type": "UNITY_WEBGL",
+      "elapsedMs": 1980,
+      "hasIframe": true,
+      "hasErrorText": false,
+      "standaloneMode": true,
+      "overflow": false,
+      "consoleErrorsCount": 1
+    },
+    {
+      "code": "MONSTER_SURVIVAL",
+      "type": "UNITY_WEBGL",
+      "elapsedMs": 1931,
+      "hasIframe": true,
+      "hasErrorText": false,
+      "standaloneMode": true,
+      "overflow": false,
+      "consoleErrorsCount": 1
+    },
+    {
+      "code": "FLY_FOR_FUN",
+      "type": "UNITY_WEBGL",
+      "elapsedMs": 2849,
+      "hasIframe": true,
+      "hasErrorText": false,
+      "standaloneMode": true,
+      "overflow": false,
+      "consoleErrorsCount": 1
+    },
+    {
+      "code": "ROAD_CROSS_ULTRA",
+      "type": "UNITY_WEBGL",
+      "elapsedMs": 1931,
+      "hasIframe": true,
+      "hasErrorText": false,
+      "standaloneMode": true,
+      "overflow": false,
+      "consoleErrorsCount": 0
+    },
+    {
+      "code": "CAREER_RUSH",
+      "type": "UNITY_WEBGL",
+      "elapsedMs": 1983,
+      "hasIframe": true,
+      "hasErrorText": false,
+      "standaloneMode": true,
+      "overflow": false,
+      "consoleErrorsCount": 1
+    },
+    {
+      "code": "FRUIT_NINJA",
+      "type": "UNITY_WEBGL",
+      "elapsedMs": 1978,
+      "hasIframe": true,
+      "hasErrorText": false,
+      "standaloneMode": true,
+      "overflow": false,
+      "consoleErrorsCount": 2
+    },
+    {
+      "code": "BALLOON_POPPING",
+      "type": "UNITY_WEBGL",
+      "elapsedMs": 2002,
+      "hasIframe": true,
+      "hasErrorText": false,
+      "standaloneMode": true,
+      "overflow": false,
+      "consoleErrorsCount": 0
+    },
+    {
+      "code": "ZODIAC_RUNNER",
+      "type": "UNITY_WEBGL",
+      "elapsedMs": 2037,
+      "hasIframe": true,
+      "hasErrorText": false,
+      "standaloneMode": true,
+      "overflow": false,
+      "consoleErrorsCount": 1
+    },
+    {
+      "code": "LOTTERY_NUMBERS",
+      "type": "HTML5",
+      "elapsedMs": 1925,
+      "hasIframe": true,
+      "hasErrorText": false,
+      "standaloneMode": false,
+      "overflow": false,
+      "consoleErrorsCount": 1
+    }
+  ],
+  "performance": {
+    "home_mobile_375": {
+      "loadMs": 981,
+      "lcpMs": 596,
+      "cls": 0.2215,
+      "imgKB": 5588,
+      "consoleErrorsCount": 0
+    },
+    "home_desktop_1440": {
+      "loadMs": 909,
+      "lcpMs": 736,
+      "cls": 0.105,
+      "imgKB": 5588,
+      "consoleErrorsCount": 0
+    },
+    "ds_mobile_375": {
+      "loadMs": 930,
+      "lcpMs": 356,
+      "cls": 0,
+      "imgKB": 0,
+      "consoleErrorsCount": 0
+    }
+  },
+  "screenshotCount": 28,
+  "recordingPath": "E:\\Zo-games-\\docs\\ui-redesign\\phase-01\\recordings\\phase-01-mobile-design-system.webm"
+}

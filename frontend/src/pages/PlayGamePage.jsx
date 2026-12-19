@@ -252,7 +252,7 @@ export function PlayGamePage() {
         <div className="mx-auto max-w-md rounded-3xl bg-pv-surface border border-pv-border p-8 text-center space-y-4">
           <h1 className="font-gaming text-2xl font-extrabold text-pv-gold">Sign In to Play</h1>
           <p className="text-xs text-pv-muted">
-            Sign in to your PlayVerse account to start a verified game session and track your scores.
+            Sign in to your ZO Games account to start a verified game session and track your scores.
           </p>
           <div className="flex gap-3 justify-center">
             <Link to="/login" className="rounded-xl bg-pv-green px-6 py-2.5 text-xs font-extrabold text-pv-bg">

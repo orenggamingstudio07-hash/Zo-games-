@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "1.0.0",
+  "project": "ZO Games (PlayVerse)",
+  "designSystem": "ZO Fusion — Competitive Edition",
+  "assetRoot": "/assets/zo-games",
+  "totals": {
+    "brand": 3,
+    "heroes": 10,
+    "gameCovers": 15,
+    "gameThumbnails": 15,
+    "tournaments": 5,
+    "fallbacks": 2,
+    "totalAssets": 50
+  },
+  "brand": [
+    { "filename": "zo-mark.svg", "role": "brand-mark", "dimensions": "scalable", "destinationPath": "/assets/zo-games/brand/zo-mark.svg", "usageLocations": ["MobileHeader", "DesktopHeader", "NavigationDrawer"] },
+    { "filename": "zo-wordmark.svg", "role": "brand-wordmark", "dimensions": "scalable", "destinationPath": "/assets/zo-games/brand/zo-wordmark.svg", "usageLocations": ["DesktopHeader", "AuthPages"] },
+    { "filename": "favicon.ico", "role": "favicon", "dimensions": "32x32", "destinationPath": "/favicon.ico", "usageLocations": ["index.html"] }
+  ],
+  "heroes": [
+    { "bannerId": "6b2500c8e1b1b050adce6801", "gameCode": "SUBWAY_SURF", "filenameMobile": "subway-surf-hero.webp", "dimensionsMobile": "1080x720", "filenameDesktop": "subway-surf-hero.webp", "dimensionsDesktop": "1920x800", "destinationMobile": "/assets/zo-games/heroes/mobile/subway-surf-hero.webp", "destinationDesktop": "/assets/zo-games/heroes/desktop/subway-surf-hero.webp", "budgetKB": { "mobile": "100-180", "desktop": "180-300" } },
+    { "bannerId": "6b2500c8e1b1b050adce6802", "gameCode": "BALLOON_POPPING", "filenameMobile": "balloon-popping-hero.webp", "dimensionsMobile": "1080x720", "filenameDesktop": "balloon-popping-hero.webp", "dimensionsDesktop": "1920x800", "destinationMobile": "/assets/zo-games/heroes/mobile/balloon-popping-hero.webp", "destinationDesktop": "/assets/zo-games/heroes/desktop/balloon-popping-hero.webp", "budgetKB": { "mobile": "100-180", "desktop": "180-300" } },
+    { "bannerId": "6b2500c8e1b1b050adce6803", "gameCode": "FRUIT_NINJA", "filenameMobile": "fruit-ninja-hero.webp", "dimensionsMobile": "1080x720", "filenameDesktop": "fruit-ninja-hero.webp", "dimensionsDesktop": "1920x800", "destinationMobile": "/assets/zo-games/heroes/mobile/fruit-ninja-hero.webp", "destinationDesktop": "/assets/zo-games/heroes/desktop/fruit-ninja-hero.webp", "budgetKB": { "mobile": "100-180", "desktop": "180-300" } },
+    { "bannerId": "6b2500c8e1b1b050adce6804", "gameCode": "ROAD_CROSS_ULTRA", "filenameMobile": "road-cross-ultra-hero.webp", "dimensionsMobile": "1080x720", "filenameDesktop": "road-cross-ultra-hero.webp", "dimensionsDesktop": "1920x800", "destinationMobile": "/assets/zo-games/heroes/mobile/road-cross-ultra-hero.webp", "destinationDesktop": "/assets/zo-games/heroes/desktop/road-cross-ultra-hero.webp", "budgetKB": { "mobile": "100-180", "desktop": "180-300" } },
+    { "bannerId": "6b2500c8e1b1b050adce6805", "gameCode": "MONSTER_SURVIVAL", "filenameMobile": "monster-survival-hero.webp", "dimensionsMobile": "1080x720", "filenameDesktop": "monster-survival-hero.webp", "dimensionsDesktop": "1920x800", "destinationMobile": "/assets/zo-games/heroes/mobile/monster-survival-hero.webp", "destinationDesktop": "/assets/zo-games/heroes/desktop/monster-survival-hero.webp", "budgetKB": { "mobile": "100-180", "desktop": "180-300" } }
+  ],
+  "games": [
+    { "gameId": "6b2500c8e1b1b050adce67f7", "gameCode": "SUBWAY_SURF", "slug": "subway-surf", "cover": "/assets/zo-games/game-covers/subway-surf-cover.webp", "thumb": "/assets/zo-games/game-thumbnails/subway-surf-thumb.webp", "coverDims": "800x600", "thumbDims": "256x256", "usageLocations": ["HomePage", "GamesPage", "GameDetailsPage", "ContinuePlaying"] },
+    { "gameId": "6b2500c8e1b1b050adce67ff", "gameCode": "LUDO_ONLINE", "slug": "ludo-online", "cover": "/assets/zo-games/game-covers/ludo-online-cover.webp", "thumb": "/assets/zo-games/game-thumbnails/ludo-online-thumb.webp", "coverDims": "800x600", "thumbDims": "256x256", "usageLocations": ["HomePage", "GamesPage", "GameDetailsPage", "ContinuePlaying"] },
+    { "gameId": "6b2500c8e1b1b050adce67f8", "gameCode": "MONSTER_SURVIVAL", "slug": "monster-survival", "cover": "/assets/zo-games/game-covers/monster-survival-cover.webp", "thumb": "/assets/zo-games/game-thumbnails/monster-survival-thumb.webp", "coverDims": "800x600", "thumbDims": "256x256", "usageLocations": ["HomePage", "GamesPage", "GameDetailsPage", "ContinuePlaying"] },
+    { "gameId": "6b2500c8e1b1b050adce67fa", "gameCode": "FLY_FOR_FUN", "slug": "fly-for-fun", "cover": "/assets/zo-games/game-covers/fly-for-fun-cover.webp", "thumb": "/assets/zo-games/game-thumbnails/fly-for-fun-thumb.webp", "coverDims": "800x600", "thumbDims": "256x256", "usageLocations": ["HomePage", "GamesPage", "GameDetailsPage", "ContinuePlaying"] },
+    { "gameId": "6b2500c8e1b1b050adce67f9", "gameCode": "ROAD_CROSS_ULTRA", "slug": "road-cross-ultra", "cover": "/assets/zo-games/game-covers/road-cross-ultra-cover.webp", "thumb": "/assets/zo-games/game-thumbnails/road-cross-ultra-thumb.webp", "coverDims": "800x600", "thumbDims": "256x256", "usageLocations": ["HomePage", "GamesPage", "GameDetailsPage", "ContinuePlaying"] },
+    { "gameId": "6b2500c8e1b1b050adce67fb", "gameCode": "CAREER_RUSH", "slug": "career-rush", "cover": "/assets/zo-games/game-covers/career-rush-cover.webp", "thumb": "/assets/zo-games/game-thumbnails/career-rush-thumb.webp", "coverDims": "800x600", "thumbDims": "256x256", "usageLocations": ["HomePage", "GamesPage", "GameDetailsPage", "ContinuePlaying"] },
+    { "gameId": "6b2500c8e1b1b050adce67fc", "gameCode": "FRUIT_NINJA", "slug": "fruit-ninja", "cover": "/assets/zo-games/game-covers/fruit-ninja-cover.webp", "thumb": "/assets/zo-games/game-thumbnails/fruit-ninja-thumb.webp", "coverDims": "800x600", "thumbDims": "256x256", "usageLocations": ["HomePage", "GamesPage", "GameDetailsPage", "ContinuePlaying"] },
+    { "gameId": "6b2500c8e1b1b050adce67fd", "gameCode": "BALLOON_POPPING", "slug": "balloon-popping", "cover": "/assets/zo-games/game-covers/balloon-popping-cover.webp", "thumb": "/assets/zo-games/game-thumbnails/balloon-popping-thumb.webp", "coverDims": "800x600", "thumbDims": "256x256", "usageLocations": ["HomePage", "GamesPage", "GameDetailsPage", "ContinuePlaying"] },
+    { "gameId": "6b2500c8e1b1b050adce67fe", "gameCode": "ZODIAC_RUNNER", "slug": "zodiac-runner", "cover": "/assets/zo-games/game-covers/zodiac-runner-cover.webp", "thumb": "/assets/zo-games/game-thumbnails/zodiac-runner-thumb.webp", "coverDims": "800x600", "thumbDims": "256x256", "usageLocations": ["HomePage", "GamesPage", "GameDetailsPage", "ContinuePlaying"] },
+    { "gameId": "6b2500c8e1b1b050adce6800", "gameCode": "LOTTERY_NUMBERS", "slug": "lottery-numbers", "cover": "/assets/zo-games/game-covers/lottery-numbers-cover.webp", "thumb": "/assets/zo-games/game-thumbnails/lottery-numbers-thumb.webp", "coverDims": "800x600", "thumbDims": "256x256", "usageLocations": ["HomePage", "GamesPage", "GameDetailsPage", "ContinuePlaying"] },
+    { "gameId": "internal-tic-tac-toe", "gameCode": "TIC_TAC_TOE", "slug": "tic-tac-toe", "cover": "/assets/zo-games/game-covers/tic-tac-toe-cover.webp", "thumb": "/assets/zo-games/game-thumbnails/tic-tac-toe-thumb.webp", "coverDims": "800x600", "thumbDims": "256x256", "usageLocations": ["PlayGamePage", "TournamentsPage"] },
+    { "gameId": "internal-memory-match", "gameCode": "MEMORY_MATCH", "slug": "memory-match", "cover": "/assets/zo-games/game-covers/memory-match-cover.webp", "thumb": "/assets/zo-games/game-thumbnails/memory-match-thumb.webp", "coverDims": "800x600", "thumbDims": "256x256", "usageLocations": ["PlayGamePage", "TournamentsPage"] },
+    { "gameId": "internal-snakes-and-ladders", "gameCode": "SNAKES_AND_LADDERS", "slug": "snakes-and-ladders", "cover": "/assets/zo-games/game-covers/snakes-and-ladders-cover.webp", "thumb": "/assets/zo-games/game-thumbnails/snakes-and-ladders-thumb.webp", "coverDims": "800x600", "thumbDims": "256x256", "usageLocations": ["PlayGamePage", "TournamentsPage"] },
+    { "gameId": "internal-ludo", "gameCode": "LUDO", "slug": "ludo", "cover": "/assets/zo-games/game-covers/ludo-cover.webp", "thumb": "/assets/zo-games/game-thumbnails/ludo-thumb.webp", "coverDims": "800x600", "thumbDims": "256x256", "usageLocations": ["PlayGamePage", "TournamentsPage"] },
+    { "gameId": "internal-bubble-shooter", "gameCode": "BUBBLE_SHOOTER", "slug": "bubble-shooter", "cover": "/assets/zo-games/game-covers/bubble-shooter-cover.webp", "thumb": "/assets/zo-games/game-thumbnails/bubble-shooter-thumb.webp", "coverDims": "800x600", "thumbDims": "256x256", "usageLocations": ["PlayGamePage", "TournamentsPage"] }
+  ],
+  "tournaments": [
+    { "filename": "board-championship.webp", "dimensions": "800x450", "destinationPath": "/assets/zo-games/tournaments/board-championship.webp", "budgetKB": "60-120" },
+    { "filename": "arcade-showdown.webp", "dimensions": "800x450", "destinationPath": "/assets/zo-games/tournaments/arcade-showdown.webp", "budgetKB": "60-120" },
+    { "filename": "puzzle-masters.webp", "dimensions": "800x450", "destinationPath": "/assets/zo-games/tournaments/puzzle-masters.webp", "budgetKB": "60-120" },
+    { "filename": "gaming-championship.webp", "dimensions": "800x450", "destinationPath": "/assets/zo-games/tournaments/gaming-championship.webp", "budgetKB": "60-120" },
+    { "filename": "leaderboard-crest.webp", "dimensions": "800x450", "destinationPath": "/assets/zo-games/tournaments/leaderboard-crest.webp", "budgetKB": "60-120" }
+  ],
+  "fallbacks": [
+    { "filename": "default-cover.webp", "dimensions": "800x600", "destinationPath": "/assets/zo-games/fallbacks/default-cover.webp", "budgetKB": "40-90" },
+    { "filename": "default-thumb.webp", "dimensions": "256x256", "destinationPath": "/assets/zo-games/fallbacks/default-thumb.webp", "budgetKB": "10-25" }
+  ]
+}

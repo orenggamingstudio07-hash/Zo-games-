@@ -4,7 +4,7 @@ export function GameLoadingScreen({ gameName, progress = 0, statusText = 'Loadin
   return (
     <div className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-gradient-to-b from-pv-surface to-pv-bg p-6 text-center">
       <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-pv-purple to-pv-pink flex items-center justify-center shadow-[0_0_24px_rgba(139,32,232,0.55)] mb-4 animate-pulse">
-        <span className="font-gaming text-2xl font-extrabold text-pv-gold">PV</span>
+        <span className="font-gaming text-2xl font-extrabold text-pv-gold">ZO</span>
       </div>
       <h3 className="font-gaming text-xl font-extrabold text-white uppercase tracking-wide">{gameName}</h3>
       <p className="text-xs text-pv-muted mt-1 mb-5">{statusText}</p>

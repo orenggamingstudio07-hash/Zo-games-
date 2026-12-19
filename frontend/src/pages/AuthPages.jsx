@@ -20,7 +20,7 @@ export function LoginPage() {
       dispatch(setAuth(data.data));
       const w = await api.get('/wallet');
       dispatch(setDiamondBalance(w.data?.data?.diamondBalance ?? 100));
-      toast.success('Welcome back to PlayVerse!');
+      toast.success('Welcome back to ZO Games!');
       navigate('/');
     } catch (err) {
       toast.error(getApiError(err, 'Invalid credentials'));
@@ -30,18 +30,48 @@ export function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-pv-bg flex items-center justify-center p-4">
-      <div className="w-full max-w-md rounded-3xl bg-pv-surface border border-pv-border p-7 shadow-2xl">
-        <h1 className="font-gaming text-3xl font-extrabold text-center text-pv-gold">PLAYVERSE LOGIN</h1>
-        <form onSubmit={submit} className="mt-6 space-y-4">
-          <input type="text" required placeholder="Username or Email" value={identifier} onChange={(e) => setIdentifier(e.target.value)} className="w-full rounded-xl bg-pv-card border border-pv-border px-4 py-3 text-sm text-white" />
-          <input type="password" required placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)} className="w-full rounded-xl bg-pv-card border border-pv-border px-4 py-3 text-sm text-white" />
-          <button type="submit" disabled={loading} className="w-full rounded-xl bg-pv-green py-3 text-sm font-extrabold text-pv-bg">
+    <div className="min-h-screen bg-zo-bg flex items-center justify-center p-4">
+      <div className="w-full max-w-sm rounded-2xl bg-[#161B36] ring-1 ring-white/[0.06] p-6 sm:p-7">
+        <div className="flex flex-col items-center gap-3 mb-6">
+          <img
+            src="/assets/zo-games/brand/zo-games-logo.png"
+            alt="ZO Games"
+            className="h-12 w-auto object-contain select-none"
+          />
+          <h1 className="font-display text-[20px] font-bold tracking-tight text-white">
+            Sign in to your account
+          </h1>
+        </div>
+        <form onSubmit={submit} className="space-y-3.5">
+          <input
+            type="text"
+            required
+            placeholder="Username or Email"
+            value={identifier}
+            onChange={(e) => setIdentifier(e.target.value)}
+            className="w-full min-h-[44px] rounded-xl bg-[#101426] ring-1 ring-white/[0.08] px-3.5 py-2.5 text-[14px] text-white placeholder:text-zo-textMuted/70 focus:outline-none focus:ring-2 focus:ring-zo-primary"
+          />
+          <input
+            type="password"
+            required
+            placeholder="Password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            className="w-full min-h-[44px] rounded-xl bg-[#101426] ring-1 ring-white/[0.08] px-3.5 py-2.5 text-[14px] text-white placeholder:text-zo-textMuted/70 focus:outline-none focus:ring-2 focus:ring-zo-primary"
+          />
+          <button
+            type="submit"
+            disabled={loading}
+            className="w-full min-h-[44px] rounded-xl bg-zo-primary hover:bg-zo-primaryHover py-2.5 text-[14px] font-semibold text-white transition-colors disabled:opacity-60 zo-focus-ring"
+          >
             {loading ? 'Signing in...' : 'Sign In'}
           </button>
         </form>
-        <p className="mt-5 text-center text-xs text-pv-muted">
-          New to PlayVerse? <Link to="/register" className="text-pv-gold font-bold">Create Account</Link>
+        <p className="mt-5 text-center text-[13px] text-zo-textMuted">
+          New to ZO Games?{' '}
+          <Link to="/register" className="text-white font-semibold hover:underline">
+            Create Account
+          </Link>
         </p>
       </div>
     </div>
@@ -73,19 +103,58 @@ export function RegisterPage() {
   };
 
   return (
-    <div className="min-h-screen bg-pv-bg flex items-center justify-center p-4">
-      <div className="w-full max-w-md rounded-3xl bg-pv-surface border border-pv-border p-7 shadow-2xl">
-        <h1 className="font-gaming text-3xl font-extrabold text-center text-pv-gold">JOIN PLAYVERSE</h1>
-        <form onSubmit={submit} className="mt-6 space-y-4">
-          <input type="text" required minLength={3} placeholder="Username" value={username} onChange={(e) => setUsername(e.target.value)} className="w-full rounded-xl bg-pv-card border border-pv-border px-4 py-3 text-sm text-white" />
-          <input type="email" required placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} className="w-full rounded-xl bg-pv-card border border-pv-border px-4 py-3 text-sm text-white" />
-          <input type="password" required minLength={8} placeholder="Password (8+ chars)" value={password} onChange={(e) => setPassword(e.target.value)} className="w-full rounded-xl bg-pv-card border border-pv-border px-4 py-3 text-sm text-white" />
-          <button type="submit" disabled={loading} className="w-full rounded-xl bg-pv-green py-3 text-sm font-extrabold text-pv-bg">
-            {loading ? 'Creating...' : 'Create Free Account'}
+    <div className="min-h-screen bg-zo-bg flex items-center justify-center p-4">
+      <div className="w-full max-w-sm rounded-2xl bg-[#161B36] ring-1 ring-white/[0.06] p-6 sm:p-7">
+        <div className="flex flex-col items-center gap-3 mb-6">
+          <img
+            src="/assets/zo-games/brand/zo-games-logo.png"
+            alt="ZO Games"
+            className="h-12 w-auto object-contain select-none"
+          />
+          <h1 className="font-display text-[20px] font-bold tracking-tight text-white">
+            Create your account
+          </h1>
+        </div>
+        <form onSubmit={submit} className="space-y-3.5">
+          <input
+            type="text"
+            required
+            minLength={3}
+            placeholder="Username"
+            value={username}
+            onChange={(e) => setUsername(e.target.value)}
+            className="w-full min-h-[44px] rounded-xl bg-[#101426] ring-1 ring-white/[0.08] px-3.5 py-2.5 text-[14px] text-white placeholder:text-zo-textMuted/70 focus:outline-none focus:ring-2 focus:ring-zo-primary"
+          />
+          <input
+            type="email"
+            required
+            placeholder="Email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            className="w-full min-h-[44px] rounded-xl bg-[#101426] ring-1 ring-white/[0.08] px-3.5 py-2.5 text-[14px] text-white placeholder:text-zo-textMuted/70 focus:outline-none focus:ring-2 focus:ring-zo-primary"
+          />
+          <input
+            type="password"
+            required
+            minLength={8}
+            placeholder="Password (8+ chars)"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            className="w-full min-h-[44px] rounded-xl bg-[#101426] ring-1 ring-white/[0.08] px-3.5 py-2.5 text-[14px] text-white placeholder:text-zo-textMuted/70 focus:outline-none focus:ring-2 focus:ring-zo-primary"
+          />
+          <button
+            type="submit"
+            disabled={loading}
+            className="w-full min-h-[44px] rounded-xl bg-zo-primary hover:bg-zo-primaryHover py-2.5 text-[14px] font-semibold text-white transition-colors disabled:opacity-60 zo-focus-ring"
+          >
+            {loading ? 'Creating...' : 'Create Account'}
           </button>
         </form>
-        <p className="mt-5 text-center text-xs text-pv-muted">
-          Already have an account? <Link to="/login" className="text-pv-gold font-bold">Sign In</Link>
+        <p className="mt-5 text-center text-[13px] text-zo-textMuted">
+          Already have an account?{' '}
+          <Link to="/login" className="text-white font-semibold hover:underline">
+            Sign In
+          </Link>
         </p>
       </div>
     </div>

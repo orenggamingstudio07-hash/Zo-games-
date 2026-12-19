@@ -7,10 +7,12 @@ import { api, getApiError } from '../services/api';
 import { setAuth } from '../redux/store';
 import { MainLayout } from '../components/layout/MainLayout';
 import { GameArtwork } from '../components/game/GameArtwork';
+import { GameCardFoundation, Skeleton } from '../components/ui';
 import { requestAppFullscreen } from '../components/unity/GameFullscreen';
 
 export function GamesPage() {
   const [games, setGames] = useState([]);
+  const [loading, setLoading] = useState(true);
   const [params] = useSearchParams();
   const q = params.get('q') || '';
   const navigate = useNavigate();
@@ -19,10 +21,11 @@ export function GamesPage() {
   const favorites = new Set(user?.favoriteGameCodes || []);
 
   useEffect(() => {
+    setLoading(true);
     const req = q
       ? api.get(`/search?q=${encodeURIComponent(q)}`).then((r) => r.data?.data?.games || [])
       : api.get('/games').then((r) => r.data?.data || []);
-    req.then(setGames).catch(() => setGames([]));
+    req.then(setGames).catch(() => setGames([])).finally(() => setLoading(false));
   }, [q]);
 
   const toggleFavorite = async (gameCode) => {
@@ -49,68 +52,39 @@ export function GamesPage() {
 
   return (
     <MainLayout>
-      <h1 className="font-gaming text-3xl font-extrabold uppercase mb-5">
-        {q ? `Search: "${q}"` : 'All Games'}
-      </h1>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        {games.map((g) => {
-          const isFav = favorites.has(g.gameCode);
-          const isAvailable = g.enabled && !g.maintenance && g.engineImplemented;
-          return (
-            <div
-              key={g.id || g.gameCode}
-              className="rounded-2xl bg-pv-card border border-pv-border overflow-hidden hover:border-pv-purple transition flex flex-col"
-            >
-              <Link to={`/games/${g.slug}`} className="relative aspect-[4/3] block">
-                <GameArtwork gameCode={g.gameCode} name={g.name} />
-                <span
-                  className={`absolute top-2.5 left-2.5 rounded-full px-2.5 py-0.5 text-[10px] font-extrabold uppercase ${
-                    isAvailable ? 'bg-pv-green text-pv-bg' : 'bg-pv-surface/90 text-pv-gold border border-pv-gold/40'
-                  }`}
-                >
-                  {isAvailable ? 'ACTIVE' : 'COMING SOON'}
-                </span>
-              </Link>
-              <div className="p-4 flex flex-col flex-1 justify-between gap-3">
-                <div className="flex items-start justify-between gap-2">
-                  <div className="min-w-0">
-                    <Link to={`/games/${g.slug}`} className="font-bold text-base truncate block hover:text-pv-gold">
-                      {g.name}
-                    </Link>
-                    <div className="text-[11px] text-pv-muted mt-0.5">{g.category}</div>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => toggleFavorite(g.gameCode)}
-                    aria-label={isFav ? 'Remove from favorites' : 'Add to favorites'}
-                    className={`rounded-xl p-2 border transition shrink-0 ${
-                      isFav ? 'bg-pv-pink/20 border-pv-pink text-pv-pink' : 'bg-pv-surface border-pv-border text-pv-muted hover:text-white'
-                    }`}
-                  >
-                    <Heart className={`h-4 w-4 ${isFav ? 'fill-current' : ''}`} />
-                  </button>
-                </div>
+      <div className="space-y-5">
+        <div className="flex items-center justify-between gap-3">
+          <h1 className="zo-page-title text-white truncate">
+            {q ? `Search: "${q}"` : 'All Games'}
+          </h1>
+          {!loading && (
+            <span className="text-[12px] font-medium text-zo-textMuted zo-numeric shrink-0">
+              {games.length} titles
+            </span>
+          )}
+        </div>
 
-                {isAvailable ? (
-                  <Link
-                    to={`/play/${g.gameCode}`}
-                    onClick={() => requestAppFullscreen()}
-                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-pv-green py-2.5 text-xs font-extrabold uppercase text-pv-bg hover:brightness-110 transition"
-                  >
-                    <Play className="h-4 w-4 fill-current" /> Play Now
-                  </Link>
-                ) : (
-                  <Link
-                    to={`/games/${g.slug}`}
-                    className="inline-flex items-center justify-center rounded-xl bg-pv-surface border border-pv-border py-2.5 text-xs font-bold text-pv-muted"
-                  >
-                    View Details
-                  </Link>
-                )}
-              </div>
-            </div>
-          );
-        })}
+        {loading ? (
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
+            {[1, 2, 3, 4, 5, 6].map((i) => (
+              <Skeleton key={i} className="aspect-[4/3] w-full rounded-2xl" />
+            ))}
+          </div>
+        ) : (
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
+            {games.map((g) => (
+              <Link
+                key={g.id || g.gameCode}
+                to={`/games/${g.slug}`}
+                aria-label={g.name}
+                className="group block aspect-[4/3] w-full rounded-2xl overflow-hidden bg-zo-surface shadow-sm hover:scale-[1.02] active:scale-[0.98] transition-transform duration-zo-fast zo-focus-ring"
+              >
+                <GameArtwork gameCode={g.gameCode} name={g.name} preset="cover" />
+                <span className="sr-only">{g.name}</span>
+              </Link>
+            ))}
+          </div>
+        )}
       </div>
     </MainLayout>
   );
@@ -129,7 +103,11 @@ export function GameDetailsPage() {
   }, [slug]);
 
   if (!game) {
-    return <MainLayout><div className="h-64 animate-pulse rounded-2xl bg-pv-card" /></MainLayout>;
+    return (
+      <MainLayout>
+        <Skeleton className="h-64 w-full rounded-2xl" />
+      </MainLayout>
+    );
   }
 
   const isFav = favorites.has(game.gameCode);
@@ -157,24 +135,34 @@ export function GameDetailsPage() {
 
   return (
     <MainLayout>
-      <div className="rounded-3xl bg-pv-surface border border-pv-border overflow-hidden shadow-2xl">
-        <div className="h-56 sm:h-72 relative">
-          <GameArtwork gameCode={game.gameCode} name={game.name} />
-          <div className="absolute inset-0 bg-gradient-to-t from-pv-surface via-transparent to-transparent" />
+      <div className="rounded-2xl bg-[#161B36] ring-1 ring-white/[0.06] text-white overflow-hidden">
+        <div className="h-56 sm:h-72 relative bg-zo-surfaceMuted">
+          <GameArtwork gameCode={game.gameCode} name={game.name} preset="hero" />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0"
+            style={{ background: 'linear-gradient(180deg, rgba(22,27,54,0) 40%, #161B36 100%)' }}
+          />
         </div>
-        <div className="p-6 sm:p-8 space-y-4">
+        <div className="p-5 sm:p-7 space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-4">
-            <div>
-              <h1 className="font-gaming text-3xl sm:text-4xl font-extrabold uppercase">{game.name}</h1>
-              <p className="text-sm text-pv-muted mt-1">{game.description}</p>
+            <div className="min-w-0">
+              <h1 className="font-display text-[26px] sm:text-[32px] font-bold tracking-tight text-white">
+                {game.name}
+              </h1>
+              {game.description && (
+                <p className="text-[14px] text-zo-textMuted mt-1 max-w-2xl">{game.description}</p>
+              )}
             </div>
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2.5">
               <button
                 type="button"
                 onClick={toggleFavorite}
                 aria-label={isFav ? 'Remove from favorites' : 'Add to favorites'}
-                className={`rounded-2xl p-3.5 border transition ${
-                  isFav ? 'bg-pv-pink/20 border-pv-pink text-pv-pink' : 'bg-pv-card border-pv-border text-pv-muted hover:text-white'
+                className={`h-[44px] w-[44px] inline-flex items-center justify-center rounded-xl transition zo-focus-ring ${
+                  isFav
+                    ? 'bg-rose-500/15 text-rose-400 ring-1 ring-rose-500/30'
+                    : 'bg-white/[0.06] text-zo-textMuted hover:text-white'
                 }`}
               >
                 <Heart className={`h-5 w-5 ${isFav ? 'fill-current' : ''}`} />
@@ -183,27 +171,37 @@ export function GameDetailsPage() {
                 <Link
                   to={`/play/${game.gameCode}`}
                   onClick={() => requestAppFullscreen()}
-                  className="inline-flex items-center gap-2 rounded-2xl bg-pv-green px-7 py-3.5 text-sm font-extrabold uppercase text-pv-bg shadow-lg hover:brightness-110"
+                  className="min-h-[44px] inline-flex items-center gap-2 rounded-xl bg-zo-gold px-6 text-[14px] font-bold text-[#101426] hover:brightness-105 active:scale-[0.98] transition-all zo-focus-ring"
                 >
-                  <Play className="h-5 w-5 fill-current" /> Play Now
+                  <Play className="h-4 w-4 fill-current" aria-hidden="true" />
+                  <span>Play</span>
                 </Link>
               ) : (
-                <span className="rounded-2xl bg-pv-card border border-pv-gold/40 px-5 py-3 text-xs font-bold text-pv-gold">
-                  COMING SOON
+                <span className="min-h-[44px] inline-flex items-center rounded-xl bg-white/[0.06] px-4 text-[12px] font-semibold text-zo-textMuted">
+                  Coming Soon
                 </span>
               )}
             </div>
           </div>
 
-          <div className="rounded-2xl bg-pv-card p-4 border border-pv-border text-xs space-y-2">
-            <div className="font-bold text-pv-gold uppercase">How to Play</div>
-            <p className="text-pv-muted">{game.instructions}</p>
-            <div className="flex flex-wrap gap-2 pt-2">
-              {(game.supportedModes || []).map((m) => (
-                <span key={m} className="rounded-full bg-pv-active/60 px-3 py-1 font-semibold">{m.replace('_', ' ')}</span>
-              ))}
+          {game.instructions && (
+            <div className="rounded-xl bg-[#101426]/60 ring-1 ring-white/[0.05] p-4 text-[13px] space-y-2">
+              <div className="font-semibold text-white">How to Play</div>
+              <p className="text-zo-textMuted leading-relaxed">{game.instructions}</p>
+              {(game.supportedModes || []).length > 0 && (
+                <div className="flex flex-wrap gap-2 pt-1">
+                  {game.supportedModes.map((m) => (
+                    <span
+                      key={m}
+                      className="rounded-full bg-white/[0.06] px-3 py-1 text-[11px] font-medium text-zo-textMuted"
+                    >
+                      {m.replace(/_/g, ' ')}
+                    </span>
+                  ))}
+                </div>
+              )}
             </div>
-          </div>
+          )}
         </div>
       </div>
     </MainLayout>

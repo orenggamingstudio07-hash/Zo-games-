@@ -1,0 +1,250 @@
+{
+  "viewports": [
+    {
+      "name": "320x568",
+      "width": 320,
+      "height": 568,
+      "group": "mobile",
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "overflow": false
+    },
+    {
+      "name": "360x800",
+      "width": 360,
+      "height": 800,
+      "group": "mobile",
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "overflow": false
+    },
+    {
+      "name": "375x812",
+      "width": 375,
+      "height": 812,
+      "group": "mobile",
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "overflow": false
+    },
+    {
+      "name": "390x844",
+      "width": 390,
+      "height": 844,
+      "group": "mobile",
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "overflow": false
+    },
+    {
+      "name": "393x852",
+      "width": 393,
+      "height": 852,
+      "group": "mobile",
+      "scrollWidth": 393,
+      "innerWidth": 393,
+      "overflow": false
+    },
+    {
+      "name": "412x915",
+      "width": 412,
+      "height": 915,
+      "group": "mobile",
+      "scrollWidth": 412,
+      "innerWidth": 412,
+      "overflow": false
+    },
+    {
+      "name": "430x932",
+      "width": 430,
+      "height": 932,
+      "group": "mobile",
+      "scrollWidth": 430,
+      "innerWidth": 430,
+      "overflow": false
+    },
+    {
+      "name": "768x1024",
+      "width": 768,
+      "height": 1024,
+      "group": "tablet",
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "overflow": false
+    },
+    {
+      "name": "1024x768",
+      "width": 1024,
+      "height": 768,
+      "group": "tablet",
+      "scrollWidth": 1024,
+      "innerWidth": 1024,
+      "overflow": false
+    },
+    {
+      "name": "1440x900",
+      "width": 1440,
+      "height": 900,
+      "group": "desktop",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "overflow": false
+    },
+    {
+      "name": "1920x1080",
+      "width": 1920,
+      "height": 1080,
+      "group": "desktop",
+      "scrollWidth": 1920,
+      "innerWidth": 1920,
+      "overflow": false
+    }
+  ],
+  "interactions": {
+    "arcadeFiltered": true,
+    "walletOk": true,
+    "tournamentsOk": true
+  },
+  "performance": {
+    "mobile_375x812": {
+      "loadMs": 1003,
+      "lcpMs": 640,
+      "cls": 0.0004,
+      "imgKB": 3890,
+      "consoleErrorsCount": 0
+    },
+    "desktop_1440x900": {
+      "loadMs": 945,
+      "lcpMs": 596,
+      "cls": 0.0002,
+      "imgKB": 4783,
+      "consoleErrorsCount": 0
+    }
+  },
+  "games": [
+    {
+      "code": "TIC_TAC_TOE",
+      "type": "REACT",
+      "elapsedMs": 708,
+      "hasIframe": false,
+      "hasErrorText": false,
+      "overflow": false
+    },
+    {
+      "code": "MEMORY_MATCH",
+      "type": "REACT",
+      "elapsedMs": 685,
+      "hasIframe": false,
+      "hasErrorText": false,
+      "overflow": false
+    },
+    {
+      "code": "SNAKES_AND_LADDERS",
+      "type": "REACT",
+      "elapsedMs": 669,
+      "hasIframe": false,
+      "hasErrorText": false,
+      "overflow": false
+    },
+    {
+      "code": "LUDO",
+      "type": "REACT",
+      "elapsedMs": 686,
+      "hasIframe": false,
+      "hasErrorText": false,
+      "overflow": false
+    },
+    {
+      "code": "BUBBLE_SHOOTER",
+      "type": "REACT",
+      "elapsedMs": 673,
+      "hasIframe": false,
+      "hasErrorText": false,
+      "overflow": false
+    },
+    {
+      "code": "SUBWAY_SURF",
+      "type": "UNITY_WEBGL",
+      "elapsedMs": 1884,
+      "hasIframe": true,
+      "hasErrorText": false,
+      "overflow": false
+    },
+    {
+      "code": "LUDO_ONLINE",
+      "type": "UNITY_WEBGL",
+      "elapsedMs": 1979,
+      "hasIframe": true,
+      "hasErrorText": false,
+      "overflow": false
+    },
+    {
+      "code": "MONSTER_SURVIVAL",
+      "type": "UNITY_WEBGL",
+      "elapsedMs": 1922,
+      "hasIframe": true,
+      "hasErrorText": false,
+      "overflow": false
+    },
+    {
+      "code": "FLY_FOR_FUN",
+      "type": "UNITY_WEBGL",
+      "elapsedMs": 2861,
+      "hasIframe": true,
+      "hasErrorText": false,
+      "overflow": false
+    },
+    {
+      "code": "ROAD_CROSS_ULTRA",
+      "type": "UNITY_WEBGL",
+      "elapsedMs": 1932,
+      "hasIframe": true,
+      "hasErrorText": false,
+      "overflow": false
+    },
+    {
+      "code": "CAREER_RUSH",
+      "type": "UNITY_WEBGL",
+      "elapsedMs": 1950,
+      "hasIframe": true,
+      "hasErrorText": false,
+      "overflow": false
+    },
+    {
+      "code": "FRUIT_NINJA",
+      "type": "UNITY_WEBGL",
+      "elapsedMs": 2022,
+      "hasIframe": true,
+      "hasErrorText": false,
+      "overflow": false
+    },
+    {
+      "code": "BALLOON_POPPING",
+      "type": "UNITY_WEBGL",
+      "elapsedMs": 1966,
+      "hasIframe": true,
+      "hasErrorText": false,
+      "overflow": false
+    },
+    {
+      "code": "ZODIAC_RUNNER",
+      "type": "UNITY_WEBGL",
+      "elapsedMs": 1963,
+      "hasIframe": true,
+      "hasErrorText": false,
+      "overflow": false
+    },
+    {
+      "code": "LOTTERY_NUMBERS",
+      "type": "HTML5",
+      "elapsedMs": 1920,
+      "hasIframe": true,
+      "hasErrorText": false,
+      "overflow": false
+    }
+  ],
+  "screenshotCount": 25,
+  "recordings": [
+    "E:\\Zo-games-\\docs\\ui-redesign\\phase-04B-midnight-electric\\recordings\\phase-04B-mobile-midnight-electric.webm"
+  ]
+}
