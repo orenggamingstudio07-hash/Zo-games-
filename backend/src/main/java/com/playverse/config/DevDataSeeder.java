@@ -549,6 +549,49 @@ public class DevDataSeeder implements CommandLineRunner {
             });
         }
 
+        if (gameRepo.findByGameCode("SLOT").isEmpty()) {
+            Game sl = new Game();
+            sl.setGameCode("SLOT");
+            sl.setName("Billionaire Slots");
+            sl.setSlug("slot");
+            sl.setDescription(
+                    "Spin the classic casino reels, trigger bonus rounds, and hit virtual jackpots in Billionaire Slots!");
+            sl.setInstructions(
+                    "Tap SPIN to spin the reels and match symbols across paylines.");
+            sl.setCategory("CASUAL");
+            sl.setEngine("UNITY_WEBGL");
+            sl.setGameUrl("/games/slot/index.html");
+            sl.setOrientation("LANDSCAPE");
+            sl.setAspectRatio("16:10");
+            sl.setVersion("1.0.0");
+            sl.setStatus("ACTIVE");
+            sl.setUnityLoaderType("UNITY_2019");
+            sl.setUnityVersion("2019.4.41f2");
+            sl.setPracticeModeOnly(true);
+            sl.setRewardsEnabled(false);
+            sl.setLeaderboardEnabled(false);
+            sl.setMultiplayer(false);
+            sl.setFeatured(true);
+            sl.setTrending(true);
+            sl.setEnabled(true);
+            sl.setEngineImplemented(true);
+            sl.setBadge("NEW");
+            sl.setDisplayOrder(9);
+            sl.setPlayCount(0L);
+            sl.setSupportedModes(List.of("PRACTICE"));
+            sl.setCreatedAt(Instant.now());
+            sl.setUpdatedAt(Instant.now());
+            gameRepo.save(sl);
+        } else {
+            gameRepo.findByGameCode("SLOT").ifPresent(sl -> {
+                sl.setOrientation("LANDSCAPE");
+                sl.setAspectRatio("16:10");
+                sl.setGameUrl("/games/slot/index.html");
+                sl.setUpdatedAt(Instant.now());
+                gameRepo.save(sl);
+            });
+        }
+
         bannerRepo.deleteAll();
         Banner ssBanner = new Banner();
         ssBanner.setTitle("Subway Surf");

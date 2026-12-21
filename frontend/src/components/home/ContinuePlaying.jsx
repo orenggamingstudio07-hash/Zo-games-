@@ -24,8 +24,13 @@ export function ContinuePlaying({ sessions = [] }) {
               aria-label={`Play ${label}`}
               className="relative shrink-0 w-[124px] sm:w-[144px] aspect-[4/3] rounded-2xl overflow-hidden bg-zo-surface shadow-sm hover:scale-[1.02] active:scale-[0.98] transition-transform duration-zo-fast zo-focus-ring"
             >
-              <GameArtwork gameCode={s.gameCode} name={label} preset="cover" />
-              <span className="sr-only">{label}</span>
+              <GameArtwork gameCode={s.gameCode} name={label} className="h-full w-full" />
+              <div
+                aria-hidden="true"
+                className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/35 to-transparent px-2 py-1.5"
+              >
+                <div className="text-[11px] font-semibold text-white truncate">{label}</div>
+              </div>
             </Link>
           );
         })}

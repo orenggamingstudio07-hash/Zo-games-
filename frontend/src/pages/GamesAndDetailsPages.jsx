@@ -72,17 +72,49 @@ export function GamesPage() {
           </div>
         ) : (
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
-            {games.map((g) => (
-              <Link
-                key={g.id || g.gameCode}
-                to={`/games/${g.slug}`}
-                aria-label={g.name}
-                className="group block aspect-[4/3] w-full rounded-2xl overflow-hidden bg-zo-surface shadow-sm hover:scale-[1.02] active:scale-[0.98] transition-transform duration-zo-fast zo-focus-ring"
-              >
-                <GameArtwork gameCode={g.gameCode} name={g.name} preset="cover" />
-                <span className="sr-only">{g.name}</span>
-              </Link>
-            ))}
+            {games.map((g) => {
+              const isAvailable = g.engineImplemented !== false;
+              return (
+                <div
+                  key={g.id || g.gameCode}
+                  className="group rounded-2xl overflow-hidden bg-[#161B36] ring-1 ring-white/[0.06] flex flex-col shadow-sm hover:ring-zo-gold/40 transition-all"
+                >
+                  <Link
+                    to={`/games/${g.slug}`}
+                    aria-label={g.name}
+                    className="block aspect-[4/3] w-full overflow-hidden bg-zo-surface zo-focus-ring"
+                  >
+                    <GameArtwork
+                      gameCode={g.gameCode}
+                      name={g.name}
+                      thumbnail={g.thumbnail}
+                      banner={g.banner}
+                      className="h-full w-full group-hover:scale-[1.03] transition-transform duration-zo-fast"
+                    />
+                  </Link>
+                  <div className="p-3 flex items-center justify-between gap-2">
+                    <Link to={`/games/${g.slug}`} className="min-w-0 flex-1">
+                      <div className="text-[13px] font-bold text-white truncate">{g.name}</div>
+                      <div className="text-[11px] text-zo-textMuted truncate">{g.category || 'ARCADE'}</div>
+                    </Link>
+                    {isAvailable ? (
+                      <Link
+                        to={`/play/${g.gameCode}`}
+                        onClick={() => requestAppFullscreen()}
+                        className="shrink-0 inline-flex items-center gap-1 rounded-lg bg-zo-gold px-3 py-1.5 text-[12px] font-bold text-[#101426] hover:brightness-105 active:scale-[0.97] transition"
+                      >
+                        <Play className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
+                        <span>Play</span>
+                      </Link>
+                    ) : (
+                      <span className="shrink-0 rounded-lg bg-white/[0.06] px-2.5 py-1.5 text-[11px] font-semibold text-zo-textMuted">
+                        Soon
+                      </span>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
           </div>
         )}
       </div>
@@ -136,11 +168,17 @@ export function GameDetailsPage() {
   return (
     <MainLayout>
       <div className="rounded-2xl bg-[#161B36] ring-1 ring-white/[0.06] text-white overflow-hidden">
-        <div className="h-56 sm:h-72 relative bg-zo-surfaceMuted">
-          <GameArtwork gameCode={game.gameCode} name={game.name} preset="hero" />
+        <div className="h-52 sm:h-64 relative overflow-hidden bg-zo-surfaceMuted">
+          <GameArtwork
+            gameCode={game.gameCode}
+            name={game.name}
+            thumbnail={game.thumbnail}
+            banner={game.banner}
+            className="h-full w-full"
+          />
           <div
             aria-hidden="true"
-            className="absolute inset-0"
+            className="absolute inset-0 pointer-events-none"
             style={{ background: 'linear-gradient(180deg, rgba(22,27,54,0) 40%, #161B36 100%)' }}
           />
         </div>

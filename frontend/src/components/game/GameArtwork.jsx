@@ -18,6 +18,7 @@ const ARTWORK_MAP = {
   SUBWAY_SURF: { bg: 'from-amber-400 via-sky-500 to-indigo-900', shape: 'default', img: '/games/subway-surf/banner.jpg' },
   LUDO_ONLINE: { bg: 'from-rose-500 via-amber-500 to-indigo-800', shape: 'ludo', img: '/games/ludo-online/banner.jpg' },
   LOTTERY_NUMBERS: { bg: 'from-emerald-600 via-amber-500 to-purple-900', shape: 'default', img: '/games/lottery-numbers/banner.jpg' },
+  SLOT: { bg: 'from-amber-500 via-purple-700 to-fuchsia-950', shape: 'ludo' },
 };
 
 export const ARTWORK_PRESETS = {
