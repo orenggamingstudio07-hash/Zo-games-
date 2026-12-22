@@ -558,9 +558,11 @@ public class DevDataSeeder implements CommandLineRunner {
                     "Spin the classic casino reels, trigger bonus rounds, and hit virtual jackpots in Billionaire Slots!");
             sl.setInstructions(
                     "Tap SPIN to spin the reels and match symbols across paylines.");
+            sl.setThumbnail("/games/Slot/banner.jpg");
+            sl.setBanner("/games/Slot/banner.jpg");
             sl.setCategory("CASUAL");
             sl.setEngine("UNITY_WEBGL");
-            sl.setGameUrl("/games/slot/index.html");
+            sl.setGameUrl("/games/Slot/index.html");
             sl.setOrientation("LANDSCAPE");
             sl.setAspectRatio("16:10");
             sl.setVersion("1.0.0");
@@ -586,7 +588,9 @@ public class DevDataSeeder implements CommandLineRunner {
             gameRepo.findByGameCode("SLOT").ifPresent(sl -> {
                 sl.setOrientation("LANDSCAPE");
                 sl.setAspectRatio("16:10");
-                sl.setGameUrl("/games/slot/index.html");
+                sl.setThumbnail("/games/Slot/banner.jpg");
+                sl.setBanner("/games/Slot/banner.jpg");
+                sl.setGameUrl("/games/Slot/index.html");
                 sl.setUpdatedAt(Instant.now());
                 gameRepo.save(sl);
             });
