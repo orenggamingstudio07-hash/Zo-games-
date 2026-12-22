@@ -20,6 +20,7 @@ const ARTWORK_MAP = {
   LOTTERY_NUMBERS: { bg: 'from-emerald-600 via-amber-500 to-purple-900', shape: 'default', img: '/games/lottery-numbers/banner.jpg' },
   SLOT: { bg: 'from-amber-500 via-purple-700 to-fuchsia-950', shape: 'ludo', img: '/games/Slot/banner.jpg' },
   LUCKY_WHEELS: { bg: 'from-amber-500 via-rose-600 to-purple-900', shape: 'default', img: '/games/lucky-wheels/banner.jpg' },
+  BIKE_HILL_RACING: { bg: 'from-sky-500 via-amber-600 to-stone-900', shape: 'default', img: '/games/bike-hill-racing/banner.jpg' },
 };
 
 export const ARTWORK_PRESETS = {

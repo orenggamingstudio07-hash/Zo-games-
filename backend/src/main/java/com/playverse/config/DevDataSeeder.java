@@ -643,6 +643,53 @@ public class DevDataSeeder implements CommandLineRunner {
             });
         }
 
+        if (gameRepo.findByGameCode("BIKE_HILL_RACING").isEmpty()) {
+            Game bhr = new Game();
+            bhr.setGameCode("BIKE_HILL_RACING");
+            bhr.setName("Moto Hill Bike Racing");
+            bhr.setSlug("bike-hill-racing");
+            bhr.setDescription(
+                    "Race up steep mountain trails, perform mid-air stunts, and conquer rugged hills in Moto Hill Bike Racing!");
+            bhr.setInstructions(
+                    "Use gas and brake pedals or arrow keys / WASD to accelerate, balance, and reach the checkered flag.");
+            bhr.setThumbnail("/games/bike-hill-racing/banner.jpg");
+            bhr.setBanner("/games/bike-hill-racing/banner.jpg");
+            bhr.setCategory("ACTION");
+            bhr.setEngine("UNITY_WEBGL");
+            bhr.setGameUrl("/games/bike-hill-racing/index.html");
+            bhr.setOrientation("LANDSCAPE");
+            bhr.setAspectRatio("16:10");
+            bhr.setVersion("1.0.0");
+            bhr.setStatus("ACTIVE");
+            bhr.setUnityLoaderType("UNITY_2019");
+            bhr.setUnityVersion("2019.4.41f2");
+            bhr.setPracticeModeOnly(true);
+            bhr.setRewardsEnabled(false);
+            bhr.setLeaderboardEnabled(false);
+            bhr.setMultiplayer(false);
+            bhr.setFeatured(true);
+            bhr.setTrending(true);
+            bhr.setEnabled(true);
+            bhr.setEngineImplemented(true);
+            bhr.setBadge("NEW");
+            bhr.setDisplayOrder(11);
+            bhr.setPlayCount(0L);
+            bhr.setSupportedModes(List.of("PRACTICE"));
+            bhr.setCreatedAt(Instant.now());
+            bhr.setUpdatedAt(Instant.now());
+            gameRepo.save(bhr);
+        } else {
+            gameRepo.findByGameCode("BIKE_HILL_RACING").ifPresent(bhr -> {
+                bhr.setOrientation("LANDSCAPE");
+                bhr.setAspectRatio("16:10");
+                bhr.setThumbnail("/games/bike-hill-racing/banner.jpg");
+                bhr.setBanner("/games/bike-hill-racing/banner.jpg");
+                bhr.setGameUrl("/games/bike-hill-racing/index.html");
+                bhr.setUpdatedAt(Instant.now());
+                gameRepo.save(bhr);
+            });
+        }
+
         bannerRepo.deleteAll();
         Banner ssBanner = new Banner();
         ssBanner.setTitle("Subway Surf");
