@@ -596,6 +596,53 @@ public class DevDataSeeder implements CommandLineRunner {
             });
         }
 
+        if (gameRepo.findByGameCode("LUCKY_WHEELS").isEmpty()) {
+            Game lw = new Game();
+            lw.setGameCode("LUCKY_WHEELS");
+            lw.setName("Lucky Wheels");
+            lw.setSlug("lucky-wheels");
+            lw.setDescription(
+                    "Spin the prize wheel and try your luck on the bonus wheel to multiply your points in Lucky Wheels!");
+            lw.setInstructions(
+                    "Place your bet, spin the main wheel, and take a chance on the second bonus wheel for bigger rewards.");
+            lw.setThumbnail("/games/lucky-wheels/banner.jpg");
+            lw.setBanner("/games/lucky-wheels/banner.jpg");
+            lw.setCategory("CASUAL");
+            lw.setEngine("HTML5");
+            lw.setGameUrl("/games/lucky-wheels/index.html");
+            lw.setOrientation("LANDSCAPE");
+            lw.setAspectRatio("5:3");
+            lw.setVersion("1.0.0");
+            lw.setStatus("ACTIVE");
+            lw.setUnityLoaderType("HTML5");
+            lw.setPracticeModeOnly(true);
+            lw.setRewardsEnabled(false);
+            lw.setLeaderboardEnabled(false);
+            lw.setMultiplayer(false);
+            lw.setFeatured(true);
+            lw.setTrending(true);
+            lw.setEnabled(true);
+            lw.setEngineImplemented(true);
+            lw.setBadge("NEW");
+            lw.setDisplayOrder(10);
+            lw.setPlayCount(0L);
+            lw.setSupportedModes(List.of("PRACTICE"));
+            lw.setCreatedAt(Instant.now());
+            lw.setUpdatedAt(Instant.now());
+            gameRepo.save(lw);
+        } else {
+            gameRepo.findByGameCode("LUCKY_WHEELS").ifPresent(lw -> {
+                lw.setEngine("HTML5");
+                lw.setOrientation("LANDSCAPE");
+                lw.setAspectRatio("5:3");
+                lw.setThumbnail("/games/lucky-wheels/banner.jpg");
+                lw.setBanner("/games/lucky-wheels/banner.jpg");
+                lw.setGameUrl("/games/lucky-wheels/index.html");
+                lw.setUpdatedAt(Instant.now());
+                gameRepo.save(lw);
+            });
+        }
+
         bannerRepo.deleteAll();
         Banner ssBanner = new Banner();
         ssBanner.setTitle("Subway Surf");

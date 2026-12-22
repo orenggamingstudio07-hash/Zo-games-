@@ -19,6 +19,7 @@ const ARTWORK_MAP = {
   LUDO_ONLINE: { bg: 'from-rose-500 via-amber-500 to-indigo-800', shape: 'ludo', img: '/games/ludo-online/banner.jpg' },
   LOTTERY_NUMBERS: { bg: 'from-emerald-600 via-amber-500 to-purple-900', shape: 'default', img: '/games/lottery-numbers/banner.jpg' },
   SLOT: { bg: 'from-amber-500 via-purple-700 to-fuchsia-950', shape: 'ludo', img: '/games/Slot/banner.jpg' },
+  LUCKY_WHEELS: { bg: 'from-amber-500 via-rose-600 to-purple-900', shape: 'default', img: '/games/lucky-wheels/banner.jpg' },
 };
 
 export const ARTWORK_PRESETS = {
