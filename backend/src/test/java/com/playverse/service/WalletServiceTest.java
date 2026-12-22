@@ -70,4 +70,14 @@ class WalletServiceTest {
             .isInstanceOf(ApiException.class)
             .hasMessageContaining("Insufficient");
     }
+
+    @Test
+    void newWalletStartsWithZeroDiamonds() {
+        when(walletRepo.findByUserId("new-user")).thenReturn(Optional.empty());
+        when(walletRepo.save(any(Wallet.class))).thenAnswer(inv -> inv.getArgument(0));
+
+        Wallet created = walletService.getOrCreateWallet("new-user");
+        assertThat(created.getDiamondBalance()).isZero();
+        assertThat(created.getTotalEarned()).isZero();
+    }
 }

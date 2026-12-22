@@ -1,20 +1,36 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
-import { logout, toggleSound } from '../../redux/store';
+import { logout, setDiamondBalance, toggleSound } from '../../redux/store';
+import { api } from '../../services/api';
 import { MobileHeader } from './MobileHeader';
 import { DesktopHeader } from './DesktopHeader';
 import { BottomNavigation } from './BottomNavigation';
 import { NavigationDrawer } from './NavigationDrawer';
 
 export function MainLayout({ children }) {
-  const { user, diamondBalance, soundEnabled } = useSelector((s) => s.auth);
+  const { token, user, diamondBalance, soundEnabled } = useSelector((s) => s.auth);
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [headerHidden, setHeaderHidden] = useState(false);
   const menuBtnRef = useRef(null);
   const lastScrollY = useRef(0);
+
+  useEffect(() => {
+    if (!token) return;
+    let active = true;
+    api.get('/wallet')
+      .then((res) => {
+        if (active && res.data?.data?.diamondBalance != null) {
+          dispatch(setDiamondBalance(res.data.data.diamondBalance));
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [token, dispatch]);
 
   useEffect(() => {
     let ticking = false;

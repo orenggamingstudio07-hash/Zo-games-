@@ -153,6 +153,7 @@ public class AuthService {
         res.put("accessToken", access);
         res.put("refreshToken", refresh);
         res.put("user", sanitize(u));
+        res.put("diamondBalance", walletService.getOrCreateWallet(u.getId()).getDiamondBalance());
         return res;
     }
 

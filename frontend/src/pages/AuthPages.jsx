@@ -19,7 +19,7 @@ export function LoginPage() {
       const { data } = await api.post('/auth/login', { identifier, password });
       dispatch(setAuth(data.data));
       const w = await api.get('/wallet');
-      dispatch(setDiamondBalance(w.data?.data?.diamondBalance ?? 100));
+      dispatch(setDiamondBalance(w.data?.data?.diamondBalance ?? 0));
       toast.success('Welcome back to ZO Games!');
       navigate('/');
     } catch (err) {
@@ -92,8 +92,15 @@ export function RegisterPage() {
     try {
       const { data } = await api.post('/auth/register', { username, email, password });
       dispatch(setAuth(data.data));
-      dispatch(setDiamondBalance(100));
-      toast.success('Account created! 100 Diamonds credited.');
+      let bal = data.data?.diamondBalance ?? 0;
+      try {
+        const w = await api.get('/wallet');
+        bal = w.data?.data?.diamondBalance ?? bal;
+      } catch {
+        // Keep 0 starting balance
+      }
+      dispatch(setDiamondBalance(bal));
+      toast.success('Account created! Welcome to ZO Games.');
       navigate('/');
     } catch (err) {
       toast.error(getApiError(err, 'Registration failed'));

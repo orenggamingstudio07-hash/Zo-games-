@@ -38,8 +38,8 @@ public class WalletService {
         return walletRepo.findByUserId(userId).orElseGet(() -> {
             Wallet w = new Wallet();
             w.setUserId(userId);
-            w.setDiamondBalance(100L);
-            w.setTotalEarned(100L);
+            w.setDiamondBalance(0L);
+            w.setTotalEarned(0L);
             w.setTotalSpent(0L);
             w.setCreatedAt(Instant.now());
             w.setUpdatedAt(Instant.now());

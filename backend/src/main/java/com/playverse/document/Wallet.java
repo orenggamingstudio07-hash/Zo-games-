@@ -15,8 +15,8 @@ public class Wallet {
     @Indexed(unique = true)
     private String userId;
 
-    private long diamondBalance = 100;
-    private long totalEarned = 100;
+    private long diamondBalance = 0;
+    private long totalEarned = 0;
     private long totalSpent = 0;
 
     @Version
