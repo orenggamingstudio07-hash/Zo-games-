@@ -14,6 +14,9 @@ import { BubbleShooterGame } from '../games/bubble-shooter/BubbleShooterGame';
 import { LiquidSortGame } from '../games/liquid-sort/LiquidSortGame';
 import { ArrowPuzzleGame } from '../games/arrow-puzzle/ArrowPuzzleGame';
 import { KnifeHitGame } from '../games/knife-hit/KnifeHitGame';
+import { BlockBlastGame } from '../games/block-blast/BlockBlastGame';
+import { SpiralBounceGame } from '../games/spiral-bounce/SpiralBounceGame';
+import { ArcheryMasterGame } from '../games/archery-master/ArcheryMasterGame';
 import { GamePlayer } from '../components/unity/GamePlayer';
 import { GameControls } from '../components/unity/GameControls';
 import { GameResultModal } from '../components/unity/GameResultModal';
@@ -39,6 +42,9 @@ export function PlayGamePage() {
   const isLiquidSort = code === 'LIQUID_SORT';
   const isArrowPuzzle = code === 'ARROW_PUZZLE';
   const isKnifeHit = code === 'KNIFE_HIT';
+  const isBlockBlast = code === 'BLOCK_BLAST';
+  const isSpiralBounce = code === 'SPIRAL_BOUNCE';
+  const isArcheryMaster = code === 'ARCHERY_MASTER';
 
   // Internal React game state
   const [internalResult, setInternalResult] = useState(null);
@@ -48,7 +54,7 @@ export function PlayGamePage() {
   const [unityConfig, setUnityConfig] = useState(null);
   const [unitySession, setUnitySession] = useState(null);
   const [unityError, setUnityError] = useState('');
-  const [loadingSession, setLoadingSession] = useState(!isInternal && !isLiquidSort && !isArrowPuzzle && !isKnifeHit);
+  const [loadingSession, setLoadingSession] = useState(!isInternal && !isLiquidSort && !isArrowPuzzle && !isKnifeHit && !isBlockBlast && !isSpiralBounce && !isArcheryMaster);
   const [liveScore, setLiveScore] = useState(0);
   const [liveLevel, setLiveLevel] = useState(1);
   const [bridgeConnected, setBridgeConnected] = useState(false);
@@ -81,7 +87,7 @@ export function PlayGamePage() {
   }, [token]);
 
   const initUnitySession = useCallback(async (force = false) => {
-    if (isInternal || isLiquidSort || isArrowPuzzle || isKnifeHit) return;
+    if (isInternal || isLiquidSort || isArrowPuzzle || isKnifeHit || isBlockBlast || isSpiralBounce || isArcheryMaster) return;
     if (!token) {
       setLoadingSession(false);
       return;
@@ -230,6 +236,18 @@ export function PlayGamePage() {
 
   if (isKnifeHit) {
     return <KnifeHitGame onExit={() => navigate(-1)} />;
+  }
+
+  if (isBlockBlast) {
+    return <BlockBlastGame onExit={() => navigate(-1)} />;
+  }
+
+  if (isSpiralBounce) {
+    return <SpiralBounceGame onExit={() => navigate(-1)} />;
+  }
+
+  if (isArcheryMaster) {
+    return <ArcheryMasterGame onExit={() => navigate(-1)} />;
   }
 
   if (isInternal) {

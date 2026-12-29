@@ -24,6 +24,9 @@ const ARTWORK_MAP = {
   LIQUID_SORT: { bg: 'from-fuchsia-600 via-purple-700 to-cyan-500', shape: 'bubbles', img: '/images/games/liquid-sort.jpg' },
   ARROW_PUZZLE: { bg: 'from-violet-600 via-purple-700 to-indigo-900', shape: 'arrows', img: '/images/games/arrow-puzzle.jpg' },
   KNIFE_HIT: { bg: 'from-amber-600 via-rose-700 to-purple-950', shape: 'knife', img: '/images/games/knife-hit.jpg' },
+  BLOCK_BLAST: { bg: 'from-blue-600 via-indigo-700 to-purple-900', shape: 'blocks', img: '/images/games/block-blast.jpg' },
+  SPIRAL_BOUNCE: { bg: 'from-purple-600 via-fuchsia-700 to-amber-500', shape: 'spiral', img: '/images/games/spiral-bounce.jpg' },
+  ARCHERY_MASTER: { bg: 'from-emerald-600 via-green-800 to-teal-950', shape: 'archery', img: '/images/games/archery-master.jpg' },
 };
 
 export const ARTWORK_PRESETS = {
@@ -153,6 +156,34 @@ export function GameArtwork({
             <polygon points="60,64 66,86 54,86" fill="#D7E2EA" />
             <rect x="52" y="86" width="16" height="4" fill="#F7C94A" />
             <rect x="56" y="90" width="8" height="14" rx="2" fill="#1E293B" />
+          </g>
+        )}
+        {art.shape === 'blocks' && (
+          <g>
+            <rect x="24" y="24" width="22" height="22" rx="4" fill="#C066FF" stroke="#E0B0FF" strokeWidth="2" />
+            <rect x="49" y="24" width="22" height="22" rx="4" fill="#38BDF8" stroke="#93C5FD" strokeWidth="2" />
+            <rect x="24" y="49" width="22" height="22" rx="4" fill="#FFE066" stroke="#FEF08A" strokeWidth="2" />
+            <rect x="49" y="49" width="22" height="22" rx="4" fill="#FF6B6B" stroke="#FCA5A5" strokeWidth="2" />
+            <rect x="74" y="49" width="22" height="22" rx="4" fill="#C066FF" stroke="#E0B0FF" strokeWidth="2" />
+            <rect x="74" y="74" width="22" height="22" rx="4" fill="#38BDF8" stroke="#93C5FD" strokeWidth="2" />
+          </g>
+        )}
+        {art.shape === 'spiral' && (
+          <g>
+            <rect x="52" y="18" width="16" height="84" rx="6" fill="#E2E8F0" />
+            <ellipse cx="60" cy="46" rx="34" ry="10" fill="#FFCA05" stroke="#FF8A00" strokeWidth="2" />
+            <ellipse cx="60" cy="70" rx="34" ry="10" fill="#FF8A00" stroke="#171717" strokeWidth="2" />
+            <circle cx="60" cy="28" r="10" fill="#00BFFF" stroke="#FFFFFF" strokeWidth="2" />
+          </g>
+        )}
+        {art.shape === 'archery' && (
+          <g>
+            <circle cx="66" cy="60" r="32" fill="#F8FAFC" stroke="#78350F" strokeWidth="4" />
+            <circle cx="66" cy="60" r="22" fill="#0EA5E9" />
+            <circle cx="66" cy="60" r="13" fill="#EF4444" />
+            <circle cx="66" cy="60" r="6" fill="#FACC15" />
+            <line x1="20" y1="60" x2="66" y2="60" stroke="#F59E0B" strokeWidth="3.5" strokeLinecap="round" />
+            <polygon points="66,60 56,55 56,65" fill="#E2E8F0" />
           </g>
         )}
         {art.shape === 'career' && (

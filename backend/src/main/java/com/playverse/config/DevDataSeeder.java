@@ -827,6 +827,141 @@ public class DevDataSeeder implements CommandLineRunner {
             });
         }
 
+        if (gameRepo.findByGameCode("BLOCK_BLAST").isEmpty()) {
+            Game bb = new Game();
+            bb.setGameCode("BLOCK_BLAST");
+            bb.setName("Block Blast");
+            bb.setSlug("block-blast");
+            bb.setDescription("Drag and drop colorful block pieces onto the 8x8 board, clear full rows and columns, and collect sparkling diamonds across 300 levels!");
+            bb.setInstructions("Drag any of the 3 block pieces onto the 8x8 grid. Complete full rows or columns to clear blocks and collect diamond targets!");
+            bb.setThumbnail("/images/games/block-blast.jpg");
+            bb.setBanner("/images/games/block-blast.jpg");
+            bb.setCategory("PUZZLE");
+            bb.setEngine("REACT");
+            bb.setGameUrl("/play/BLOCK_BLAST");
+            bb.setOrientation("PORTRAIT");
+            bb.setAspectRatio("9:16");
+            bb.setVersion("1.0.0");
+            bb.setStatus("ACTIVE");
+            bb.setUnityLoaderType("REACT");
+            bb.setPracticeModeOnly(true);
+            bb.setRewardsEnabled(true);
+            bb.setLeaderboardEnabled(false);
+            bb.setMultiplayer(false);
+            bb.setFeatured(true);
+            bb.setTrending(true);
+            bb.setEnabled(true);
+            bb.setEngineImplemented(true);
+            bb.setBadge("NEW");
+            bb.setDisplayOrder(15);
+            bb.setPlayCount(0L);
+            bb.setSupportedModes(List.of("PRACTICE"));
+            bb.setCreatedAt(Instant.now());
+            bb.setUpdatedAt(Instant.now());
+            gameRepo.save(bb);
+        } else {
+            gameRepo.findByGameCode("BLOCK_BLAST").ifPresent(bb -> {
+                bb.setEngine("REACT");
+                bb.setOrientation("PORTRAIT");
+                bb.setAspectRatio("9:16");
+                bb.setThumbnail("/images/games/block-blast.jpg");
+                bb.setBanner("/images/games/block-blast.jpg");
+                bb.setEngineImplemented(true);
+                bb.setUpdatedAt(Instant.now());
+                gameRepo.save(bb);
+            });
+        }
+
+        if (gameRepo.findByGameCode("SPIRAL_BOUNCE").isEmpty()) {
+            Game sb = new Game();
+            sb.setGameCode("SPIRAL_BOUNCE");
+            sb.setName("Spiral Bounce");
+            sb.setSlug("spiral-bounce");
+            sb.setDescription("Hold to smash through colorful 3D spiral platforms, build fireball combos, and avoid dark danger blocks across 100 levels!");
+            sb.setInstructions("Hold anywhere (or press Space) to smash downward through colored platforms. Release before hitting dark blocks!");
+            sb.setThumbnail("/images/games/spiral-bounce.jpg");
+            sb.setBanner("/images/games/spiral-bounce.jpg");
+            sb.setCategory("ARCADE");
+            sb.setEngine("REACT");
+            sb.setGameUrl("/play/SPIRAL_BOUNCE");
+            sb.setOrientation("PORTRAIT");
+            sb.setAspectRatio("9:16");
+            sb.setVersion("1.0.0");
+            sb.setStatus("ACTIVE");
+            sb.setUnityLoaderType("REACT");
+            sb.setPracticeModeOnly(true);
+            sb.setRewardsEnabled(true);
+            sb.setLeaderboardEnabled(false);
+            sb.setMultiplayer(false);
+            sb.setFeatured(true);
+            sb.setTrending(true);
+            sb.setEnabled(true);
+            sb.setEngineImplemented(true);
+            sb.setBadge("NEW");
+            sb.setDisplayOrder(16);
+            sb.setPlayCount(0L);
+            sb.setSupportedModes(List.of("PRACTICE"));
+            sb.setCreatedAt(Instant.now());
+            sb.setUpdatedAt(Instant.now());
+            gameRepo.save(sb);
+        } else {
+            gameRepo.findByGameCode("SPIRAL_BOUNCE").ifPresent(sb -> {
+                sb.setEngine("REACT");
+                sb.setOrientation("PORTRAIT");
+                sb.setAspectRatio("9:16");
+                sb.setThumbnail("/images/games/spiral-bounce.jpg");
+                sb.setBanner("/images/games/spiral-bounce.jpg");
+                sb.setEngineImplemented(true);
+                sb.setUpdatedAt(Instant.now());
+                gameRepo.save(sb);
+            });
+        }
+
+        if (gameRepo.findByGameCode("ARCHERY_MASTER").isEmpty()) {
+            Game am = new Game();
+            am.setGameCode("ARCHERY_MASTER");
+            am.setName("Archery Master");
+            am.setSlug("archery-master");
+            am.setDescription("Draw your bow in the Green Forest! Master wind physics, moving targets, breakable boards, and the 3-Phase Forest Guardian Boss across 10 levels.");
+            am.setInstructions("Drag back with mouse or touch to aim and set bow power, then release to shoot. Account for gravity and forest wind!");
+            am.setThumbnail("/images/games/archery-master.jpg");
+            am.setBanner("/images/games/archery-master.jpg");
+            am.setCategory("ACTION");
+            am.setEngine("REACT");
+            am.setGameUrl("/play/ARCHERY_MASTER");
+            am.setOrientation("LANDSCAPE");
+            am.setAspectRatio("16:9");
+            am.setVersion("1.0.0");
+            am.setStatus("ACTIVE");
+            am.setUnityLoaderType("REACT");
+            am.setPracticeModeOnly(true);
+            am.setRewardsEnabled(true);
+            am.setLeaderboardEnabled(false);
+            am.setMultiplayer(false);
+            am.setFeatured(true);
+            am.setTrending(true);
+            am.setEnabled(true);
+            am.setEngineImplemented(true);
+            am.setBadge("NEW");
+            am.setDisplayOrder(17);
+            am.setPlayCount(0L);
+            am.setSupportedModes(List.of("PRACTICE"));
+            am.setCreatedAt(Instant.now());
+            am.setUpdatedAt(Instant.now());
+            gameRepo.save(am);
+        } else {
+            gameRepo.findByGameCode("ARCHERY_MASTER").ifPresent(am -> {
+                am.setEngine("REACT");
+                am.setOrientation("LANDSCAPE");
+                am.setAspectRatio("16:9");
+                am.setThumbnail("/images/games/archery-master.jpg");
+                am.setBanner("/images/games/archery-master.jpg");
+                am.setEngineImplemented(true);
+                am.setUpdatedAt(Instant.now());
+                gameRepo.save(am);
+            });
+        }
+
         bannerRepo.deleteAll();
         Banner ssBanner = new Banner();
         ssBanner.setTitle("Subway Surf");

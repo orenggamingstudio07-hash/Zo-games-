@@ -5,6 +5,7 @@ import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGri
 import { LayoutDashboard, Users, Gamepad2, Image, Settings, FileText, LogOut, ShieldCheck, Gem } from 'lucide-react';
 import { GameManagement } from './components/GameManagement';
 import { DiamondManagement } from './components/DiamondManagement';
+import { ArcheryAdmin } from './components/ArcheryAdmin';
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5008/api/v1';
 const adminApi = axios.create({ baseURL: API_URL });
@@ -143,6 +144,7 @@ export default function App() {
             <NavLink to="/" end className={linkCls}><LayoutDashboard className="h-4 w-4" /> Dashboard</NavLink>
             <NavLink to="/users" className={linkCls}><Users className="h-4 w-4" /> Users</NavLink>
             <NavLink to="/games" className={linkCls}><Gamepad2 className="h-4 w-4" /> Games</NavLink>
+            <NavLink to="/archery" className={linkCls}><Gamepad2 className="h-4 w-4" /> Archery Master</NavLink>
             <NavLink to="/diamonds" className={linkCls}><Gem className="h-4 w-4" /> Diamonds &amp; Rates</NavLink>
             <NavLink to="/banners" className={linkCls}><Image className="h-4 w-4" /> Banners</NavLink>
             <NavLink to="/audit" className={linkCls}><FileText className="h-4 w-4" /> Audit Logs</NavLink>
@@ -157,6 +159,7 @@ export default function App() {
             <Route path="/" element={<Dashboard />} />
             <Route path="/users" element={<AdminList title="User Management" endpoint="/admin/users" cols={[{ key: 'playerId', label: 'Player ID' }, { key: 'username', label: 'Username' }, { key: 'role', label: 'Role' }, { key: 'status', label: 'Status' }]} />} />
             <Route path="/games" element={<GameManagement adminApi={adminApi} />} />
+            <Route path="/archery" element={<ArcheryAdmin adminApi={adminApi} />} />
             <Route path="/diamonds" element={<DiamondManagement adminApi={adminApi} />} />
             <Route path="/banners" element={<AdminList title="Banner Management" endpoint="/admin/banners" cols={[{ key: 'title', label: 'Title' }, { key: 'badgeText', label: 'Badge' }, { key: 'active', label: 'Active' }]} />} />
             <Route path="/audit" element={<AdminList title="Audit Logs" endpoint="/admin/audit-logs" cols={[{ key: 'action', label: 'Action' }, { key: 'entityType', label: 'Entity' }, { key: 'createdAt', label: 'Time' }]} />} />

@@ -20,7 +20,8 @@
     "react-hot-toast": "^2.4.1",
     "react-redux": "^9.2.0",
     "react-router-dom": "^6.28.0",
-    "sockjs-client": "^1.6.1"
+    "sockjs-client": "^1.6.1",
+    "three": "^0.188.0"
   },
   "devDependencies": {
     "@testing-library/jest-dom": "^6.6.3",
