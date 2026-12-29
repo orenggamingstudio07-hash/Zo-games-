@@ -13,6 +13,7 @@ import { LudoGame } from '../games/ludo/LudoGame';
 import { BubbleShooterGame } from '../games/bubble-shooter/BubbleShooterGame';
 import { LiquidSortGame } from '../games/liquid-sort/LiquidSortGame';
 import { ArrowPuzzleGame } from '../games/arrow-puzzle/ArrowPuzzleGame';
+import { KnifeHitGame } from '../games/knife-hit/KnifeHitGame';
 import { GamePlayer } from '../components/unity/GamePlayer';
 import { GameControls } from '../components/unity/GameControls';
 import { GameResultModal } from '../components/unity/GameResultModal';
@@ -37,6 +38,7 @@ export function PlayGamePage() {
   const isInternal = INTERNAL_GAMES.has(code);
   const isLiquidSort = code === 'LIQUID_SORT';
   const isArrowPuzzle = code === 'ARROW_PUZZLE';
+  const isKnifeHit = code === 'KNIFE_HIT';
 
   // Internal React game state
   const [internalResult, setInternalResult] = useState(null);
@@ -46,7 +48,7 @@ export function PlayGamePage() {
   const [unityConfig, setUnityConfig] = useState(null);
   const [unitySession, setUnitySession] = useState(null);
   const [unityError, setUnityError] = useState('');
-  const [loadingSession, setLoadingSession] = useState(!isInternal && !isLiquidSort && !isArrowPuzzle);
+  const [loadingSession, setLoadingSession] = useState(!isInternal && !isLiquidSort && !isArrowPuzzle && !isKnifeHit);
   const [liveScore, setLiveScore] = useState(0);
   const [liveLevel, setLiveLevel] = useState(1);
   const [bridgeConnected, setBridgeConnected] = useState(false);
@@ -79,7 +81,7 @@ export function PlayGamePage() {
   }, [token]);
 
   const initUnitySession = useCallback(async (force = false) => {
-    if (isInternal || isLiquidSort || isArrowPuzzle) return;
+    if (isInternal || isLiquidSort || isArrowPuzzle || isKnifeHit) return;
     if (!token) {
       setLoadingSession(false);
       return;
@@ -224,6 +226,10 @@ export function PlayGamePage() {
 
   if (isArrowPuzzle) {
     return <ArrowPuzzleGame onExit={() => navigate(-1)} />;
+  }
+
+  if (isKnifeHit) {
+    return <KnifeHitGame onExit={() => navigate(-1)} />;
   }
 
   if (isInternal) {

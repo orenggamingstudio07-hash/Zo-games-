@@ -23,6 +23,7 @@ const ARTWORK_MAP = {
   BIKE_HILL_RACING: { bg: 'from-sky-500 via-amber-600 to-stone-900', shape: 'default', img: '/games/bike-hill-racing/banner.jpg' },
   LIQUID_SORT: { bg: 'from-fuchsia-600 via-purple-700 to-cyan-500', shape: 'bubbles', img: '/images/games/liquid-sort.jpg' },
   ARROW_PUZZLE: { bg: 'from-violet-600 via-purple-700 to-indigo-900', shape: 'arrows', img: '/images/games/arrow-puzzle.jpg' },
+  KNIFE_HIT: { bg: 'from-amber-600 via-rose-700 to-purple-950', shape: 'knife', img: '/images/games/knife-hit.jpg' },
 };
 
 export const ARTWORK_PRESETS = {
@@ -143,6 +144,15 @@ export function GameArtwork({
             <polyline points="68,26 84,40 68,54" />
             <line x1="96" y1="80" x2="38" y2="80" stroke="#FFD700" />
             <polyline points="52,66 36,80 52,94" stroke="#FFD700" />
+          </g>
+        )}
+        {art.shape === 'knife' && (
+          <g>
+            <circle cx="60" cy="48" r="26" fill="#9B6838" stroke="#F7C94A" strokeWidth="4" />
+            <circle cx="60" cy="48" r="16" fill="#D8B77D" />
+            <polygon points="60,64 66,86 54,86" fill="#D7E2EA" />
+            <rect x="52" y="86" width="16" height="4" fill="#F7C94A" />
+            <rect x="56" y="90" width="8" height="14" rx="2" fill="#1E293B" />
           </g>
         )}
         {art.shape === 'career' && (

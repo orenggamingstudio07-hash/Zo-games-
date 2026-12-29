@@ -782,6 +782,51 @@ public class DevDataSeeder implements CommandLineRunner {
             });
         }
 
+        if (gameRepo.findByGameCode("KNIFE_HIT").isEmpty()) {
+            Game kh = new Game();
+            kh.setGameCode("KNIFE_HIT");
+            kh.setName("Knife Hit");
+            kh.setSlug("knife-hit");
+            kh.setDescription("Throw knives into rotating logs across 5 Worlds and 100 Levels, dodge spikes and blades, slice apples, and defeat Bosses!");
+            kh.setInstructions("Tap anywhere or press Space to throw a knife into the rotating log. Avoid hitting existing knives or red spikes!");
+            kh.setThumbnail("/images/games/knife-hit.jpg");
+            kh.setBanner("/images/games/knife-hit.jpg");
+            kh.setCategory("ARCADE");
+            kh.setEngine("REACT");
+            kh.setGameUrl("/play/KNIFE_HIT");
+            kh.setOrientation("PORTRAIT");
+            kh.setAspectRatio("9:16");
+            kh.setVersion("1.0.0");
+            kh.setStatus("ACTIVE");
+            kh.setUnityLoaderType("REACT");
+            kh.setPracticeModeOnly(true);
+            kh.setRewardsEnabled(true);
+            kh.setLeaderboardEnabled(false);
+            kh.setMultiplayer(false);
+            kh.setFeatured(true);
+            kh.setTrending(true);
+            kh.setEnabled(true);
+            kh.setEngineImplemented(true);
+            kh.setBadge("NEW");
+            kh.setDisplayOrder(14);
+            kh.setPlayCount(0L);
+            kh.setSupportedModes(List.of("PRACTICE"));
+            kh.setCreatedAt(Instant.now());
+            kh.setUpdatedAt(Instant.now());
+            gameRepo.save(kh);
+        } else {
+            gameRepo.findByGameCode("KNIFE_HIT").ifPresent(kh -> {
+                kh.setEngine("REACT");
+                kh.setOrientation("PORTRAIT");
+                kh.setAspectRatio("9:16");
+                kh.setThumbnail("/images/games/knife-hit.jpg");
+                kh.setBanner("/images/games/knife-hit.jpg");
+                kh.setEngineImplemented(true);
+                kh.setUpdatedAt(Instant.now());
+                gameRepo.save(kh);
+            });
+        }
+
         bannerRepo.deleteAll();
         Banner ssBanner = new Banner();
         ssBanner.setTitle("Subway Surf");
