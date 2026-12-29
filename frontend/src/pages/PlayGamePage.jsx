@@ -11,6 +11,8 @@ import { MemoryMatchGame } from '../games/memory-match/MemoryMatchGame';
 import { SnakesLaddersGame } from '../games/snakes-and-ladders/SnakesLaddersGame';
 import { LudoGame } from '../games/ludo/LudoGame';
 import { BubbleShooterGame } from '../games/bubble-shooter/BubbleShooterGame';
+import { LiquidSortGame } from '../games/liquid-sort/LiquidSortGame';
+import { ArrowPuzzleGame } from '../games/arrow-puzzle/ArrowPuzzleGame';
 import { GamePlayer } from '../components/unity/GamePlayer';
 import { GameControls } from '../components/unity/GameControls';
 import { GameResultModal } from '../components/unity/GameResultModal';
@@ -33,16 +35,18 @@ export function PlayGamePage() {
 
   const code = (gameCode || '').toUpperCase();
   const isInternal = INTERNAL_GAMES.has(code);
+  const isLiquidSort = code === 'LIQUID_SORT';
+  const isArrowPuzzle = code === 'ARROW_PUZZLE';
 
   // Internal React game state
   const [internalResult, setInternalResult] = useState(null);
   const [resetKey, setResetKey] = useState(0);
 
-  // Unity WebGL game state
+  // Unity WebGL / HTML5 game state
   const [unityConfig, setUnityConfig] = useState(null);
   const [unitySession, setUnitySession] = useState(null);
   const [unityError, setUnityError] = useState('');
-  const [loadingSession, setLoadingSession] = useState(!isInternal);
+  const [loadingSession, setLoadingSession] = useState(!isInternal && !isLiquidSort && !isArrowPuzzle);
   const [liveScore, setLiveScore] = useState(0);
   const [liveLevel, setLiveLevel] = useState(1);
   const [bridgeConnected, setBridgeConnected] = useState(false);
@@ -75,7 +79,7 @@ export function PlayGamePage() {
   }, [token]);
 
   const initUnitySession = useCallback(async (force = false) => {
-    if (isInternal) return;
+    if (isInternal || isLiquidSort || isArrowPuzzle) return;
     if (!token) {
       setLoadingSession(false);
       return;
@@ -213,6 +217,14 @@ export function PlayGamePage() {
         return <div className="text-sm text-pv-muted">This game engine is coming soon!</div>;
     }
   };
+
+  if (isLiquidSort) {
+    return <LiquidSortGame onExit={() => navigate(-1)} />;
+  }
+
+  if (isArrowPuzzle) {
+    return <ArrowPuzzleGame onExit={() => navigate(-1)} />;
+  }
 
   if (isInternal) {
     return (

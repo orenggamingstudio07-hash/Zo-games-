@@ -51,7 +51,7 @@ public class HomeAndGameController {
     @GetMapping("/home")
     public ResponseEntity<ApiResponse<Map<String, Object>>> home() {
         List<Game> allGames = gameRepo.findByEnabledTrueOrderByDisplayOrderAsc();
-        List<Game> topGames = allGames.stream().limit(12).toList();
+        List<Game> topGames = allGames;
         List<Game> trending = gameRepo.findByTrendingTrueAndEnabledTrueOrderByPlayCountDesc();
         List<Map<String, Object>> socialUsers = userRepo.findTop6ByOrderByOnlineDescLastLoginAtDesc().stream()
             .map(authService::sanitize).toList();

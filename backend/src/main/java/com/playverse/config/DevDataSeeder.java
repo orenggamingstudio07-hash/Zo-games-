@@ -690,6 +690,98 @@ public class DevDataSeeder implements CommandLineRunner {
             });
         }
 
+        if (gameRepo.findByGameCode("LIQUID_SORT").isEmpty()) {
+            Game ls = new Game();
+            ls.setGameCode("LIQUID_SORT");
+            ls.setName("Liquid Sort");
+            ls.setSlug("liquid-sort");
+            ls.setDescription(
+                    "Sort vibrant colored liquids into matching glass bottles across 300 solvable puzzle levels!");
+            ls.setInstructions(
+                    "Tap a bottle to pick up its top color, then tap another bottle with matching top color or empty space to pour.");
+            ls.setThumbnail("/images/games/liquid-sort.jpg");
+            ls.setBanner("/images/games/liquid-sort.jpg");
+            ls.setCategory("PUZZLE");
+            ls.setEngine("REACT");
+            ls.setGameUrl("/play/LIQUID_SORT");
+            ls.setOrientation("PORTRAIT");
+            ls.setAspectRatio("9:16");
+            ls.setVersion("1.0.0");
+            ls.setStatus("ACTIVE");
+            ls.setUnityLoaderType("REACT");
+            ls.setPracticeModeOnly(true);
+            ls.setRewardsEnabled(true);
+            ls.setLeaderboardEnabled(false);
+            ls.setMultiplayer(false);
+            ls.setFeatured(true);
+            ls.setTrending(true);
+            ls.setEnabled(true);
+            ls.setEngineImplemented(true);
+            ls.setBadge("NEW");
+            ls.setDisplayOrder(12);
+            ls.setPlayCount(0L);
+            ls.setSupportedModes(List.of("PRACTICE"));
+            ls.setCreatedAt(Instant.now());
+            ls.setUpdatedAt(Instant.now());
+            gameRepo.save(ls);
+        } else {
+            gameRepo.findByGameCode("LIQUID_SORT").ifPresent(ls -> {
+                ls.setEngine("REACT");
+                ls.setOrientation("PORTRAIT");
+                ls.setAspectRatio("9:16");
+                ls.setThumbnail("/images/games/liquid-sort.jpg");
+                ls.setBanner("/images/games/liquid-sort.jpg");
+                ls.setEngineImplemented(true);
+                ls.setUpdatedAt(Instant.now());
+                gameRepo.save(ls);
+            });
+        }
+
+        if (gameRepo.findByGameCode("ARROW_PUZZLE").isEmpty()) {
+            Game ap = new Game();
+            ap.setGameCode("ARROW_PUZZLE");
+            ap.setName("Arrow Escape Puzzle");
+            ap.setSlug("arrow-puzzle");
+            ap.setDescription("Tap unblocked arrows in the right order to clear the board across 55 handcrafted solvable levels.");
+            ap.setInstructions("Tap an arrow whose path to the edge of the board is clear of other arrows. A blocked arrow costs 1 life!");
+            ap.setThumbnail("/images/games/arrow-puzzle.jpg");
+            ap.setBanner("/images/games/arrow-puzzle.jpg");
+            ap.setCategory("PUZZLE");
+            ap.setEngine("REACT");
+            ap.setGameUrl("/play/ARROW_PUZZLE");
+            ap.setOrientation("PORTRAIT");
+            ap.setAspectRatio("9:16");
+            ap.setVersion("1.0.0");
+            ap.setStatus("ACTIVE");
+            ap.setUnityLoaderType("REACT");
+            ap.setPracticeModeOnly(true);
+            ap.setRewardsEnabled(true);
+            ap.setLeaderboardEnabled(false);
+            ap.setMultiplayer(false);
+            ap.setFeatured(true);
+            ap.setTrending(true);
+            ap.setEnabled(true);
+            ap.setEngineImplemented(true);
+            ap.setBadge("NEW");
+            ap.setDisplayOrder(13);
+            ap.setPlayCount(0L);
+            ap.setSupportedModes(List.of("PRACTICE"));
+            ap.setCreatedAt(Instant.now());
+            ap.setUpdatedAt(Instant.now());
+            gameRepo.save(ap);
+        } else {
+            gameRepo.findByGameCode("ARROW_PUZZLE").ifPresent(ap -> {
+                ap.setEngine("REACT");
+                ap.setOrientation("PORTRAIT");
+                ap.setAspectRatio("9:16");
+                ap.setThumbnail("/images/games/arrow-puzzle.jpg");
+                ap.setBanner("/images/games/arrow-puzzle.jpg");
+                ap.setEngineImplemented(true);
+                ap.setUpdatedAt(Instant.now());
+                gameRepo.save(ap);
+            });
+        }
+
         bannerRepo.deleteAll();
         Banner ssBanner = new Banner();
         ssBanner.setTitle("Subway Surf");

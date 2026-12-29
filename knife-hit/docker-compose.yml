@@ -1,0 +1,50 @@
+services:
+  mongodb:
+    image: mongo:7
+    container_name: knife-hit-mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_DATABASE: knifehit
+    volumes:
+      - mongo_data:/data/db
+
+  backend:
+    build:
+      context: ./knife-hit-backend
+    container_name: knife-hit-backend
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATA_MONGODB_URI: ${MONGODB_URI:-mongodb://mongodb:27017/knifehit}
+      JWT_SECRET: ${JWT_SECRET:-KnifeHitSuperSecretKeyForJwtSigningMustBeAtLeast64CharsLong123456}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173,http://localhost:5174}
+      SEED_ADMIN_EMAIL: ${SEED_ADMIN_EMAIL:-admin@knifehit.app}
+      SEED_ADMIN_PASSWORD: ${SEED_ADMIN_PASSWORD:-Admin@12345}
+    depends_on:
+      - mongodb
+
+  frontend:
+    build:
+      context: ./knife-hit-frontend
+    container_name: knife-hit-frontend
+    restart: unless-stopped
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+
+  admin:
+    build:
+      context: ./knife-hit-admin
+    container_name: knife-hit-admin
+    restart: unless-stopped
+    ports:
+      - "5174:80"
+    depends_on:
+      - backend
+
+volumes:
+  mongo_data:

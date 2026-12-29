@@ -21,6 +21,8 @@ const ARTWORK_MAP = {
   SLOT: { bg: 'from-amber-500 via-purple-700 to-fuchsia-950', shape: 'ludo', img: '/games/Slot/banner.jpg' },
   LUCKY_WHEELS: { bg: 'from-amber-500 via-rose-600 to-purple-900', shape: 'default', img: '/games/lucky-wheels/banner.jpg' },
   BIKE_HILL_RACING: { bg: 'from-sky-500 via-amber-600 to-stone-900', shape: 'default', img: '/games/bike-hill-racing/banner.jpg' },
+  LIQUID_SORT: { bg: 'from-fuchsia-600 via-purple-700 to-cyan-500', shape: 'bubbles', img: '/images/games/liquid-sort.jpg' },
+  ARROW_PUZZLE: { bg: 'from-violet-600 via-purple-700 to-indigo-900', shape: 'arrows', img: '/images/games/arrow-puzzle.jpg' },
 };
 
 export const ARTWORK_PRESETS = {
@@ -133,6 +135,14 @@ export function GameArtwork({
             <circle cx="60" cy="60" r="40" fill="rgba(255,255,255,0.12)" stroke="#38BDF8" strokeWidth="3" />
             <polygon points="22,64 96,40 72,64 88,82 54,68" fill="#FFD700" stroke="#FFFFFF" strokeWidth="2.5" strokeLinejoin="round" />
             <line x1="20" y1="80" x2="46" y2="74" stroke="#65DC00" strokeWidth="4" strokeLinecap="round" />
+          </g>
+        )}
+        {art.shape === 'arrows' && (
+          <g stroke="#FFFFFF" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" fill="none">
+            <line x1="24" y1="40" x2="82" y2="40" />
+            <polyline points="68,26 84,40 68,54" />
+            <line x1="96" y1="80" x2="38" y2="80" stroke="#FFD700" />
+            <polyline points="52,66 36,80 52,94" stroke="#FFD700" />
           </g>
         )}
         {art.shape === 'career' && (
