@@ -17,6 +17,8 @@ import { KnifeHitGame } from '../games/knife-hit/KnifeHitGame';
 import { BlockBlastGame } from '../games/block-blast/BlockBlastGame';
 import { SpiralBounceGame } from '../games/spiral-bounce/SpiralBounceGame';
 import { ArcheryMasterGame } from '../games/archery-master/ArcheryMasterGame';
+import { ThreePattiGame } from '../games/three-patti/ThreePattiGame';
+import { PokerGame } from '../games/poker/PokerGame';
 import { GamePlayer } from '../components/unity/GamePlayer';
 import { GameControls } from '../components/unity/GameControls';
 import { GameResultModal } from '../components/unity/GameResultModal';
@@ -45,6 +47,8 @@ export function PlayGamePage() {
   const isBlockBlast = code === 'BLOCK_BLAST';
   const isSpiralBounce = code === 'SPIRAL_BOUNCE';
   const isArcheryMaster = code === 'ARCHERY_MASTER';
+  const isThreePatti = code === 'THREE_PATTI';
+  const isPoker = code === 'POKER';
 
   // Internal React game state
   const [internalResult, setInternalResult] = useState(null);
@@ -54,7 +58,7 @@ export function PlayGamePage() {
   const [unityConfig, setUnityConfig] = useState(null);
   const [unitySession, setUnitySession] = useState(null);
   const [unityError, setUnityError] = useState('');
-  const [loadingSession, setLoadingSession] = useState(!isInternal && !isLiquidSort && !isArrowPuzzle && !isKnifeHit && !isBlockBlast && !isSpiralBounce && !isArcheryMaster);
+  const [loadingSession, setLoadingSession] = useState(!isInternal && !isLiquidSort && !isArrowPuzzle && !isKnifeHit && !isBlockBlast && !isSpiralBounce && !isArcheryMaster && !isThreePatti && !isPoker);
   const [liveScore, setLiveScore] = useState(0);
   const [liveLevel, setLiveLevel] = useState(1);
   const [bridgeConnected, setBridgeConnected] = useState(false);
@@ -87,7 +91,7 @@ export function PlayGamePage() {
   }, [token]);
 
   const initUnitySession = useCallback(async (force = false) => {
-    if (isInternal || isLiquidSort || isArrowPuzzle || isKnifeHit || isBlockBlast || isSpiralBounce || isArcheryMaster) return;
+    if (isInternal || isLiquidSort || isArrowPuzzle || isKnifeHit || isBlockBlast || isSpiralBounce || isArcheryMaster || isThreePatti) return;
     if (!token) {
       setLoadingSession(false);
       return;
@@ -248,6 +252,14 @@ export function PlayGamePage() {
 
   if (isArcheryMaster) {
     return <ArcheryMasterGame onExit={() => navigate(-1)} />;
+  }
+
+  if (isThreePatti) {
+    return <ThreePattiGame onExit={() => navigate(-1)} />;
+  }
+
+  if (isPoker) {
+    return <PokerGame onExit={() => navigate(-1)} />;
   }
 
   if (isInternal) {

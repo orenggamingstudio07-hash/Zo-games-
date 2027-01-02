@@ -27,6 +27,7 @@ const ARTWORK_MAP = {
   BLOCK_BLAST: { bg: 'from-blue-600 via-indigo-700 to-purple-900', shape: 'blocks', img: '/images/games/block-blast.jpg' },
   SPIRAL_BOUNCE: { bg: 'from-purple-600 via-fuchsia-700 to-amber-500', shape: 'spiral', img: '/images/games/spiral-bounce.jpg' },
   ARCHERY_MASTER: { bg: 'from-emerald-600 via-green-800 to-teal-950', shape: 'archery', img: '/images/games/archery-master.jpg' },
+  THREE_PATTI: { bg: 'from-emerald-700 via-purple-800 to-amber-600', shape: 'cards' },
 };
 
 export const ARTWORK_PRESETS = {
@@ -184,6 +185,14 @@ export function GameArtwork({
             <circle cx="66" cy="60" r="6" fill="#FACC15" />
             <line x1="20" y1="60" x2="66" y2="60" stroke="#F59E0B" strokeWidth="3.5" strokeLinecap="round" />
             <polygon points="66,60 56,55 56,65" fill="#E2E8F0" />
+          </g>
+        )}
+        {art.shape === 'cards' && (
+          <g>
+            <rect x="22" y="28" width="34" height="50" rx="6" fill="#FFFFFF" stroke="#FFD700" strokeWidth="2.5" transform="rotate(-10 39 53)" />
+            <rect x="44" y="22" width="34" height="50" rx="6" fill="#FFFFFF" stroke="#FFD700" strokeWidth="2.5" />
+            <rect x="66" y="28" width="34" height="50" rx="6" fill="#FFFFFF" stroke="#FFD700" strokeWidth="2.5" transform="rotate(10 83 53)" />
+            <text x="61" y="54" textAnchor="middle" fill="#E11D48" fontSize="22" fontWeight="bold">♠</text>
           </g>
         )}
         {art.shape === 'career' && (

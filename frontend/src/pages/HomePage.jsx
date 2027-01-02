@@ -5,7 +5,6 @@ import { MainLayout } from '../components/layout/MainLayout';
 import { HeroCarousel } from '../components/home/HeroCarousel';
 import { ContinuePlaying } from '../components/home/ContinuePlaying';
 import { BentoGameShowcase } from '../components/home/BentoGameShowcase';
-import { TournamentSection } from '../components/home/TournamentSection';
 import { ErrorState, Skeleton } from '../components/ui';
 
 export function HomePage() {
@@ -104,8 +103,6 @@ export function HomePage() {
           firstBannerPath={home?.banners?.[0]?.redirectPath || ''}
           loading={catLoading}
         />
-
-        <TournamentSection tournaments={home?.tournaments || []} />
       </div>
     </MainLayout>
   );

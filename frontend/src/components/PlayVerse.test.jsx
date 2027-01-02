@@ -23,7 +23,7 @@ describe('PlayVerse UI & Games', () => {
         </MemoryRouter>
       </Provider>
     );
-    expect(screen.getAllByText('PLAYVERSE').length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(/PlayVerse/i).length).toBeGreaterThanOrEqual(1);
     expect(screen.getByText('Content')).toBeInTheDocument();
   });
 

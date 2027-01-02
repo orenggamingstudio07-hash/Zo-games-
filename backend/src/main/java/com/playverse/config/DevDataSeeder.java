@@ -962,6 +962,96 @@ public class DevDataSeeder implements CommandLineRunner {
             });
         }
 
+        if (gameRepo.findByGameCode("THREE_PATTI").isEmpty()) {
+            Game tp = new Game();
+            tp.setGameCode("THREE_PATTI");
+            tp.setName("Three Patti");
+            tp.setSlug("three-patti");
+            tp.setDescription("Multiplayer Teen Patti card game for 2-6 players! Play Blind or Seen, Chaal, Side Show, Show, and All-In with smart table limits.");
+            tp.setInstructions("Join or create a table, place Blind or Seen bets, request a Side Show, or go All-In to win the pot!");
+            tp.setCategory("BOARD");
+            tp.setEngine("REACT");
+            tp.setGameUrl("/play/THREE_PATTI");
+            tp.setOrientation("LANDSCAPE");
+            tp.setAspectRatio("16:9");
+            tp.setThumbnail("/images/games/three-patti.jpg");
+            tp.setBanner("/images/games/three-patti.jpg");
+            tp.setVersion("1.0.0");
+            tp.setStatus("ACTIVE");
+            tp.setUnityLoaderType("REACT");
+            tp.setPracticeModeOnly(false);
+            tp.setRewardsEnabled(true);
+            tp.setLeaderboardEnabled(false);
+            tp.setMultiplayer(true);
+            tp.setFeatured(true);
+            tp.setTrending(true);
+            tp.setEnabled(true);
+            tp.setEngineImplemented(true);
+            tp.setBadge("NEW");
+            tp.setDisplayOrder(18);
+            tp.setPlayCount(0L);
+            tp.setSupportedModes(List.of("MULTIPLAYER", "PRIVATE_ROOM"));
+            tp.setCreatedAt(Instant.now());
+            tp.setUpdatedAt(Instant.now());
+            gameRepo.save(tp);
+        } else {
+            gameRepo.findByGameCode("THREE_PATTI").ifPresent(tp -> {
+                tp.setEngine("REACT");
+                tp.setOrientation("LANDSCAPE");
+                tp.setAspectRatio("16:9");
+                tp.setThumbnail("/images/games/three-patti.jpg");
+                tp.setBanner("/images/games/three-patti.jpg");
+                tp.setMultiplayer(true);
+                tp.setEngineImplemented(true);
+                tp.setUpdatedAt(Instant.now());
+                gameRepo.save(tp);
+            });
+        }
+
+        if (gameRepo.findByGameCode("POKER").isEmpty()) {
+            Game pk = new Game();
+            pk.setGameCode("POKER");
+            pk.setName("Poker");
+            pk.setSlug("poker");
+            pk.setDescription("Texas Hold'em Poker for 2-9 players! Pre-Flop, Flop, Turn & River with Main + Side Pots, AI Bots, and Private Tables.");
+            pk.setInstructions("Post Small/Big Blinds, Check, Call, Bet, Raise or go All-In to make the best 5-card Texas Hold'em hand.");
+            pk.setCategory("BOARD");
+            pk.setEngine("REACT");
+            pk.setGameUrl("/play/POKER");
+            pk.setOrientation("LANDSCAPE");
+            pk.setAspectRatio("16:9");
+            pk.setThumbnail("/images/games/three-patti.jpg");
+            pk.setBanner("/images/games/three-patti.jpg");
+            pk.setVersion("1.0.0");
+            pk.setStatus("ACTIVE");
+            pk.setUnityLoaderType("REACT");
+            pk.setPracticeModeOnly(false);
+            pk.setRewardsEnabled(true);
+            pk.setLeaderboardEnabled(false);
+            pk.setMultiplayer(true);
+            pk.setFeatured(true);
+            pk.setTrending(true);
+            pk.setEnabled(true);
+            pk.setEngineImplemented(true);
+            pk.setBadge("NEW");
+            pk.setDisplayOrder(19);
+            pk.setPlayCount(0L);
+            pk.setSupportedModes(List.of("MULTIPLAYER", "PRIVATE_ROOM"));
+            pk.setCreatedAt(Instant.now());
+            pk.setUpdatedAt(Instant.now());
+            gameRepo.save(pk);
+        } else {
+            gameRepo.findByGameCode("POKER").ifPresent(pk -> {
+                pk.setEngine("REACT");
+                pk.setOrientation("LANDSCAPE");
+                pk.setAspectRatio("16:9");
+                pk.setMultiplayer(true);
+                pk.setEngineImplemented(true);
+                pk.setUpdatedAt(Instant.now());
+                gameRepo.save(pk);
+            });
+        }
+
         bannerRepo.deleteAll();
         Banner ssBanner = new Banner();
         ssBanner.setTitle("Subway Surf");

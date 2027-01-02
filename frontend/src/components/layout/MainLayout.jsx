@@ -91,21 +91,49 @@ export function MainLayout({ children }) {
         {children}
       </main>
 
-      <footer className="hidden lg:block border-t border-zo-border bg-zo-surface py-6 text-[12px] text-zo-textMuted">
-        <div className="mx-auto flex w-full max-w-[1280px] flex-wrap items-center justify-between gap-4 px-6">
-          <div className="flex items-center gap-2">
-            <span className="font-sans text-[15px] font-extrabold text-zo-navy">ZO Games</span>
-            <span className="text-zo-border">•</span>
-            <span>PLAYVERSE</span>
+      <footer className="border-t border-zo-border bg-[#0F131D] pt-8 pb-24 lg:pb-8 text-[13px] text-zo-textMuted">
+        <div className="mx-auto w-full max-w-[1280px] px-4 lg:px-6 space-y-6">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+            <div className="space-y-2">
+              <div className="flex items-center gap-2">
+                <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-purple-500 to-amber-400 text-xs font-black text-slate-950">
+                  PV
+                </span>
+                <span className="font-display text-[16px] font-extrabold tracking-tight text-white">
+                  PlayVerse
+                </span>
+              </div>
+              <p className="text-[12px] leading-relaxed text-zo-textMuted max-w-xs">
+                Instant arcade, puzzle, and 3D browser games. Play anytime, unlock levels, and earn virtual Diamonds.
+              </p>
+            </div>
+
+            <div className="space-y-2">
+              <div className="text-[11px] font-bold uppercase tracking-wider text-white/80">Explore</div>
+              <div className="grid grid-cols-2 gap-y-1.5 gap-x-4 text-[12px]">
+                <Link to="/" className="hover:text-white transition">Home</Link>
+                <Link to="/games" className="hover:text-white transition">All Games</Link>
+                <Link to="/leaderboard" className="hover:text-white transition">Leaderboards</Link>
+                <Link to="/wallet" className="hover:text-white transition">Diamonds</Link>
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <div className="text-[11px] font-bold uppercase tracking-wider text-white/80">Support &amp; Legal</div>
+              <div className="flex flex-wrap gap-x-4 gap-y-1.5 text-[12px]">
+                <Link to="/support" className="hover:text-white transition">About Us</Link>
+                <Link to="/support" className="hover:text-white transition">Help Center</Link>
+                <Link to="/support" className="hover:text-white transition">Community Guidelines</Link>
+                <Link to="/support" className="hover:text-white transition">Privacy Policy</Link>
+                <Link to="/support" className="hover:text-white transition">Terms &amp; Conditions</Link>
+              </div>
+            </div>
           </div>
-          <div className="flex flex-wrap gap-5">
-            <Link to="/support" className="hover:text-zo-text">About Us</Link>
-            <Link to="/support" className="hover:text-zo-text">Help Center</Link>
-            <Link to="/support" className="hover:text-zo-text">Community Guidelines</Link>
-            <Link to="/support" className="hover:text-zo-text">Privacy Policy</Link>
-            <Link to="/support" className="hover:text-zo-text">Terms &amp; Conditions</Link>
+
+          <div className="border-t border-white/[0.06] pt-4 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
+            <span>© {new Date().getFullYear()} PlayVerse • ZO Games. All rights reserved.</span>
+            <span>Virtual diamonds have no cash value.</span>
           </div>
-          <div>© {new Date().getFullYear()} ZO Games. Virtual diamonds have no cash value.</div>
         </div>
       </footer>
 
