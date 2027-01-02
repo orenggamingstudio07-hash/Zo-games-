@@ -49,8 +49,8 @@ export function PokerGame({ onExit }) {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-[#0b0a18] via-[#120e29] to-[#090a12] text-white flex flex-col">
-      <header className="bg-gradient-to-r from-[#2e1065] via-[#4c1d95] to-[#1e1b4b] border-b border-purple-400/20 px-3 sm:px-5 py-2.5 shadow-lg">
+    <div className="min-h-dvh lg:h-dvh lg:overflow-hidden bg-gradient-to-b from-[#0b0a18] via-[#120e29] to-[#090a12] text-white flex flex-col">
+      <header className="bg-gradient-to-r from-[#2e1065] via-[#4c1d95] to-[#1e1b4b] border-b border-purple-400/20 px-3 sm:px-5 py-1.5 sm:py-2 shadow-lg shrink-0">
         <div className="mx-auto max-w-6xl flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <button

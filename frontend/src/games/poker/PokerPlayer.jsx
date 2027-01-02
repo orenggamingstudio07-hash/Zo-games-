@@ -42,14 +42,9 @@ export function PokerPlayer({
 
         <div className="min-w-0 text-left leading-tight">
           <div className="flex items-center gap-1">
-            <span className="text-[10px] sm:text-[11px] font-extrabold text-white truncate max-w-[68px] sm:max-w-[84px]">
+            <span className="text-[10px] sm:text-[11px] font-extrabold text-white truncate max-w-[78px] sm:max-w-[96px]">
               {seat.username}{isMe ? ' (You)' : ''}
             </span>
-            {seat.playerType === 'BOT' && (
-              <span className="rounded bg-cyan-500/25 border border-cyan-400/40 px-1 text-[8px] font-black text-cyan-200">
-                AI
-              </span>
-            )}
           </div>
           <div className="inline-flex items-center gap-0.5 text-[9px] sm:text-[10px] font-bold text-cyan-300">
             <Gem className="h-2.5 w-2.5 shrink-0" />

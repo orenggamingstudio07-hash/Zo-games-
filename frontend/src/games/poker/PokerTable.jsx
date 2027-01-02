@@ -1,11 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
-import { Copy, Loader2, LogOut, Play, PlusCircle, Users } from 'lucide-react';
-import toast from 'react-hot-toast';
+import { Loader2, LogOut, PlusCircle, Users } from 'lucide-react';
 import { PokerPlayer } from './PokerPlayer';
 import { CommunityCards } from './CommunityCards';
 import { PotDisplay } from './PotDisplay';
 import { BettingControls } from './BettingControls';
-import { ActionHistory } from './ActionHistory';
 import { PokerGameResult } from './PokerGameResult';
 import { PokerSoundFX } from './sound';
 
@@ -27,10 +25,10 @@ export function PokerTable({
   const matchmakeStartRef = useRef(onMatchmakeStart);
   matchmakeStartRef.current = onMatchmakeStart;
 
-  const isQuickMatch = table?.name === "Quick Hold'em" && table?.status === 'WAITING';
+  const isWaiting = table?.status === 'WAITING';
 
   useEffect(() => {
-    if (!isQuickMatch) {
+    if (!isWaiting) {
       matchStartedRef.current = false;
       setMatchSec(10);
       return undefined;
@@ -51,7 +49,7 @@ export function PokerTable({
       });
     }, 1000);
     return () => clearInterval(timer);
-  }, [table?.id, table?.status, isQuickMatch]);
+  }, [table?.id, table?.status, isWaiting]);
 
   useEffect(() => {
     if (!table?.turnDeadline || table.status !== 'PLAYING') {
@@ -92,34 +90,78 @@ export function PokerTable({
     prevRef.current = { status: table.status, street: table.street, isMyTurn };
   }, [table.status, table.street, table.lastWinners, isMyTurn, soundEnabled, user?.id]);
 
-  if (isQuickMatch) {
+  if (isWaiting) {
+    const progressPct = Math.round(((10 - matchSec) / 10) * 100);
+    const displaySlots = Array.from({ length: Math.max(4, seats.length) }, (_, idx) => seats[idx] || null);
+
     return (
       <div className="flex-1 flex items-center justify-center p-4">
-        <div className="max-w-md w-full pk-wood-rim rounded-[30px] p-1.5 shadow-2xl">
-          <div className="pk-felt rounded-[24px] border border-amber-400/35 p-6 sm:p-8 text-center space-y-5">
-            <div className="mx-auto h-20 w-20 rounded-full bg-black/45 border-2 border-amber-400/50 flex items-center justify-center relative">
-              <Loader2 className="h-16 w-16 text-amber-400/40 animate-spin absolute" />
-              <span className="text-2xl font-black text-amber-300">{matchSec}s</span>
-            </div>
-            <div>
-              <div className="text-xs font-extrabold uppercase tracking-widest text-emerald-300">
-                Quick Hold&apos;em Matchmaking
+        <div className="max-w-lg w-full pk-wood-rim rounded-[32px] p-1.5 shadow-2xl">
+          <div className="pk-felt rounded-[26px] border border-white/15 p-6 sm:p-8 text-center space-y-5">
+            <div className="flex flex-col items-center gap-3">
+              <div className="relative h-20 w-20 rounded-full bg-black/45 border-2 border-amber-400/50 flex flex-col items-center justify-center">
+                <Loader2 className="h-16 w-16 text-amber-400/40 animate-spin absolute" />
+                <span className="text-2xl font-black text-amber-300 leading-none">{matchSec}s</span>
               </div>
-              <h2 className="text-xl font-black text-white mt-1">Finding Poker Players...</h2>
+              <div>
+                <div className="inline-flex items-center gap-1.5 rounded-full bg-black/40 border border-white/10 px-3 py-0.5 text-[10px] font-extrabold uppercase tracking-widest text-emerald-200">
+                  <Users className="h-3 w-3 text-amber-300" /> Quick Match • Blinds {table.smallBlind}/{table.bigBlind}
+                </div>
+                <h2 className="text-xl sm:text-2xl font-black text-white mt-2">
+                  Finding Players...
+                </h2>
+                <p className="text-xs text-emerald-100/80 mt-0.5">
+                  Matching you with players at the table
+                </p>
+              </div>
             </div>
-            <div className="flex flex-wrap justify-center gap-1.5">
-              {seats.map((s) => (
-                <span key={s.userId} className="rounded-xl bg-black/40 border border-emerald-400/35 px-3 py-1 text-xs font-bold text-white">
-                  {s.username}{s.userId === user?.id ? ' (You)' : ''}
-                </span>
-              ))}
+
+            <div className="h-1.5 w-full rounded-full bg-black/45 overflow-hidden border border-white/10">
+              <div
+                className="h-full bg-gradient-to-r from-emerald-400 via-amber-300 to-amber-400 transition-all duration-700"
+                style={{ width: `${Math.max(8, progressPct)}%` }}
+              />
             </div>
+
+            <div className="grid grid-cols-2 gap-2.5 text-left">
+              {displaySlots.map((s, idx) =>
+                s ? (
+                  <div
+                    key={s.userId}
+                    className="rounded-2xl bg-black/45 border border-emerald-400/40 px-3 py-2.5 flex items-center gap-2.5 shadow"
+                  >
+                    <div className="h-8 w-8 rounded-full bg-gradient-to-br from-cyan-400 to-purple-500 text-xs font-black text-slate-950 flex items-center justify-center shrink-0">
+                      {(s.username || 'P')[0].toUpperCase()}
+                    </div>
+                    <div className="min-w-0">
+                      <div className="text-xs font-extrabold text-white truncate">
+                        {s.username}{s.userId === user?.id ? ' (You)' : ''}
+                      </div>
+                      <div className="text-[10px] font-bold text-emerald-300">Ready</div>
+                    </div>
+                  </div>
+                ) : (
+                  <div
+                    key={`slot-${idx}`}
+                    className="rounded-2xl bg-black/25 border border-dashed border-white/15 px-3 py-2.5 flex items-center gap-2.5 animate-pulse"
+                  >
+                    <div className="h-8 w-8 rounded-full bg-white/10 flex items-center justify-center shrink-0">
+                      <Loader2 className="h-3.5 w-3.5 text-slate-400 animate-spin" />
+                    </div>
+                    <div className="text-[11px] font-semibold text-slate-300/75">
+                      Searching...
+                    </div>
+                  </div>
+                )
+              )}
+            </div>
+
             <button
               type="button"
               onClick={onLeave}
-              className="w-full rounded-xl bg-black/45 border border-white/15 py-2.5 text-xs font-bold text-slate-200 hover:bg-black/65"
+              className="w-full rounded-xl bg-black/45 border border-white/15 py-2.5 text-xs font-bold text-slate-200 hover:bg-black/65 transition"
             >
-              Cancel &amp; Refund Buy-In
+              Cancel Matchmaking
             </button>
           </div>
         </div>
@@ -127,29 +169,17 @@ export function PokerTable({
     );
   }
 
-  const copyCode = () => {
-    if (!table.tableCode) return;
-    navigator.clipboard?.writeText(table.tableCode).then(() => toast.success('Table code copied!'));
-  };
-
   // Split seats cleanly around the oval table (supports 2-9 seats)
   const otherSeats = seats.filter((s) => s.userId !== user?.id);
   const topSeats = otherSeats.slice(0, Math.ceil(otherSeats.length / 2));
   const sideOrBottomOther = otherSeats.slice(Math.ceil(otherSeats.length / 2));
 
   return (
-    <div className="flex-1 flex flex-col justify-between gap-2.5 p-2.5 sm:p-4 max-w-6xl w-full mx-auto">
+    <div className="flex-1 min-h-0 flex flex-col justify-between gap-2 p-2 sm:p-3 max-w-6xl w-full mx-auto">
       {/* Top Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-white/5 border border-white/10 px-3.5 py-2 text-xs">
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-white/5 border border-white/10 px-3 py-1.5 text-xs shrink-0">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="font-black text-white">{table.name}</span>
-          <button
-            type="button"
-            onClick={copyCode}
-            className="inline-flex items-center gap-1 rounded-lg bg-purple-500/25 border border-purple-400/35 px-2 py-0.5 text-[11px] font-bold text-purple-200"
-          >
-            Code: {table.tableCode} <Copy className="h-3 w-3" />
-          </button>
+          <span className="font-black text-white">{table.name || 'Quick Match'}</span>
           <span className="rounded-lg bg-emerald-500/15 border border-emerald-400/30 px-2 py-0.5 text-[11px] font-bold text-emerald-200">
             Blinds {table.smallBlind}/{table.bigBlind}
           </span>
@@ -187,8 +217,8 @@ export function PokerTable({
       </div>
 
       {/* Oval Felt Table */}
-      <div className="pk-wood-rim rounded-[56px] sm:rounded-[130px] p-2 sm:p-3.5 shadow-2xl">
-        <div className="pk-felt relative rounded-[48px] sm:rounded-[118px] border-2 border-amber-400/35 px-3 py-4 sm:px-8 sm:py-6 flex flex-col justify-between min-h-[410px] sm:min-h-[465px]">
+      <div className="pk-wood-rim rounded-[44px] sm:rounded-[100px] p-1.5 sm:p-2.5 shadow-2xl flex-1 min-h-0 flex flex-col">
+        <div className="pk-felt relative rounded-[38px] sm:rounded-[92px] border-2 border-amber-400/35 px-3 py-2.5 sm:px-6 sm:py-3.5 flex-1 min-h-0 flex flex-col justify-between gap-1.5">
           {/* Top Opponent Seats */}
           <div className="flex flex-wrap items-start justify-around gap-2 sm:gap-4">
             {topSeats.map((s) => (
@@ -308,8 +338,6 @@ export function PokerTable({
           onAction?.(act, amt);
         }}
       />
-
-      <ActionHistory log={table.actionLog || []} />
 
       <PokerGameResult
         table={table}

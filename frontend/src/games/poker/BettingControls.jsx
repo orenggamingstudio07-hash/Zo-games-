@@ -27,7 +27,7 @@ export function BettingControls({ table, mySeat, isMyTurn, busy, onAction }) {
   const canAllIn = isMyTurn && !busy && mySeat.stack > 0;
 
   return (
-    <div className="rounded-2xl bg-[#110e24]/95 border border-purple-500/35 px-3 py-2.5 shadow-[0_10px_35px_rgba(0,0,0,0.6)] space-y-2.5">
+    <div className="rounded-2xl bg-[#110e24]/95 border border-purple-500/35 px-3 py-2 shadow-[0_10px_35px_rgba(0,0,0,0.6)] space-y-1.5 shrink-0">
       <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold">
         <div className="flex items-center gap-2">
           <span className={`h-2 w-2 rounded-full ${isMyTurn ? 'bg-emerald-400 animate-ping' : 'bg-slate-500'}`} />

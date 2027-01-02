@@ -1020,8 +1020,8 @@ public class DevDataSeeder implements CommandLineRunner {
             pk.setGameUrl("/play/POKER");
             pk.setOrientation("LANDSCAPE");
             pk.setAspectRatio("16:9");
-            pk.setThumbnail("/images/games/three-patti.jpg");
-            pk.setBanner("/images/games/three-patti.jpg");
+            pk.setThumbnail("/images/games/poker.jpg");
+            pk.setBanner("/images/games/poker.jpg");
             pk.setVersion("1.0.0");
             pk.setStatus("ACTIVE");
             pk.setUnityLoaderType("REACT");
@@ -1045,6 +1045,8 @@ public class DevDataSeeder implements CommandLineRunner {
                 pk.setEngine("REACT");
                 pk.setOrientation("LANDSCAPE");
                 pk.setAspectRatio("16:9");
+                pk.setThumbnail("/images/games/poker.jpg");
+                pk.setBanner("/images/games/poker.jpg");
                 pk.setMultiplayer(true);
                 pk.setEngineImplemented(true);
                 pk.setUpdatedAt(Instant.now());
